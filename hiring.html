@@ -160,14 +160,14 @@
             transform: translateY(-1px);
         }
 
-        /* Hero Section matching index.html royal purple gradient */
+        /* Hero Section matching YC Warm Off-White & Flame Orange theme */
         .hero {
             padding: 90px 0 65px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #F5F4EF;
+            color: #1A1A1A;
             position: relative;
             overflow: hidden;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid #E5E4DE;
         }
 
         .hero::before {
@@ -177,7 +177,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            background: radial-gradient(circle at 80% 30%, rgba(240, 90, 34, 0.06) 0%, transparent 55%);
             pointer-events: none;
         }
 
@@ -193,14 +193,13 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
             padding: 7px 18px;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 700;
-            color: #ffd700;
+            color: #F05A22;
             margin-bottom: 20px;
             letter-spacing: 0.5px;
         }
@@ -211,19 +210,18 @@
             line-height: 1.18;
             letter-spacing: -0.5px;
             margin-bottom: 18px;
+            color: #0F172A;
         }
 
         .hero-highlight {
-            background: linear-gradient(90deg, #ffd700 0%, #ff8c00 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #F05A22;
             display: inline-block;
             font-weight: 800;
         }
 
         .hero-desc {
             font-size: 1.15rem;
-            color: rgba(255, 255, 255, 0.95);
+            color: #475569;
             max-width: 720px;
             margin: 0 auto 32px;
             line-height: 1.6;
@@ -244,7 +242,7 @@
             justify-content: center;
             gap: 10px;
             padding: 13px 26px;
-            border-radius: 10px;
+            border-radius: 6px;
             font-size: 0.96rem;
             font-weight: 700;
             text-decoration: none;
@@ -258,10 +256,10 @@
         }
 
         .hero-cta-btn.primary {
-            background: #ff6b35;
+            background: #EA5823;
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35);
+            border: none;
+            box-shadow: 0 6px 16px rgba(234, 88, 35, 0.25);
         }
 
         .hero-cta-btn.primary:hover {
@@ -271,17 +269,17 @@
         }
 
         .hero-cta-btn.secondary {
-            background: rgba(255, 255, 255, 0.16);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            background: #ffffff;
+            color: #0F172A;
+            border: 1.5px solid #CBD5E1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
         }
 
         .hero-cta-btn.secondary:hover {
-            background: rgba(255, 255, 255, 0.26);
+            background: #F8FAFC;
+            border-color: #94A3B8;
             transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
         }
 
         /* Modern User-Centric Benefit Cards */
@@ -295,11 +293,12 @@
         }
 
         .benefit-card {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            border-radius: 14px;
+            background: #FBF9F5;
+            border: 1px solid #E5E4DE;
+            border-radius: 8px;
             padding: 14px 16px;
-            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            color: #1A1A1A;
             display: flex;
             align-items: center;
             gap: 14px;
@@ -307,35 +306,35 @@
         }
 
         .benefit-card:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: #ffffff;
             transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-color: #EA5823;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
         }
 
         .benefit-icon-box {
             width: 42px;
             height: 42px;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffd700;
+            color: #EA5823;
             flex-shrink: 0;
         }
 
         .benefit-title {
             font-size: 0.92rem;
             font-weight: 700;
-            color: #ffffff;
+            color: #1A1A1A;
             margin-bottom: 2px;
         }
 
         .benefit-sub {
             font-size: 0.77rem;
-            color: rgba(255, 255, 255, 0.85);
+            color: #475569;
             line-height: 1.35;
         }
 
@@ -1086,7 +1085,7 @@
             <nav>
                 <a href="index.html" class="logo">
                     <img src="assets/logo.svg" alt="Tech Indro Logo">
-                    <span class="logo-text">TECH INDRO</span>
+                    <span class="logo-text" style="font-family: 'Calibri', sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 1px;">TECH INDRO</span>
                     <span class="jiva-nav-pill">
                         <span class="jiva-status-dot"></span>
                         JIVA AI HR

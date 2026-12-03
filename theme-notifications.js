@@ -33,64 +33,86 @@
         }
     }
 
-    // 2. Notification Center State
-    const DEFAULT_NOTIFICATIONS = [
-        {
-            id: 'notif-1',
-            category: 'streak',
-            title: '🔥 Keep Your 7-Day Streak Alive!',
-            message: 'You have only 4 hours left today to complete your Daily Quiz & preserve your 2,450 XP bonus.',
-            time: '2 hours ago',
-            read: false,
-            actionText: 'Solve Daily Quiz',
-            actionUrl: 'quiz.html',
-            icon: 'flame',
-            iconColor: '#ef4444'
-        },
-        {
-            id: 'notif-2',
-            category: 'course',
-            title: '🚀 Module 3 Live: Gemini Multi-Agent Pipelines',
-            message: 'New hands-on coding lab uploaded in AI Systems. Test your code in the IndroLabs runtime.',
-            time: '5 hours ago',
-            read: false,
-            actionText: 'Open IndroLabs',
-            actionUrl: 'cyber-playground.html',
-            icon: 'code-2',
-            iconColor: '#8b5cf6'
-        },
-        {
-            id: 'notif-3',
-            category: 'announcement',
-            title: '🏆 TSOC 2026 Cohort Applications Open',
-            message: 'Apply for the ₹50,000 summer stipend & 1-on-1 industry mentorship cohort.',
-            time: '1 day ago',
-            read: false,
-            actionText: 'Apply for TSOC',
-            actionUrl: 'tsoc.html',
-            icon: 'award',
-            iconColor: '#ff6b35'
+    // 2. Notification Center State (Real API-backed, zero fake items)
+    let liveNotifications = [];
+
+    function getReadIds() {
+        try {
+            const raw = localStorage.getItem('tech_indro_read_notif_ids');
+            return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            return [];
         }
-    ];
+    }
+
+    function addReadIds(ids) {
+        const merged = Array.from(new Set([...getReadIds(), ...ids])).slice(-200);
+        localStorage.setItem('tech_indro_read_notif_ids', JSON.stringify(merged));
+    }
+
+    function formatRelativeTime(isoStr) {
+        if (!isoStr) return 'Just now';
+        const diffMs = Date.now() - new Date(isoStr).getTime();
+        if (isNaN(diffMs) || diffMs < 60000) return 'Just now';
+        const mins = Math.floor(diffMs / 60000);
+        if (mins < 60) return `${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `${hrs}h ago`;
+        const days = Math.floor(hrs / 24);
+        return `${days}d ago`;
+    }
 
     function getNotifications() {
-        try {
-            const stored = localStorage.getItem('tech_indro_notifications');
-            return stored ? JSON.parse(stored) : DEFAULT_NOTIFICATIONS;
-        } catch (e) {
-            return DEFAULT_NOTIFICATIONS;
-        }
+        const readSet = new Set(getReadIds());
+        return liveNotifications.map(n => ({
+            ...n,
+            read: Boolean(n.read || readSet.has(n.id)),
+            time: n.time || formatRelativeTime(n.createdAt),
+            actionUrl: n.link || n.actionUrl || null,
+            actionText: n.actionText || (n.link ? 'View' : null),
+            icon: n.icon || (n.category === 'jobs' ? 'briefcase' : n.category === 'certificate' ? 'award' : 'bell'),
+            iconColor: n.iconColor || '#EA5823'
+        }));
     }
 
     function saveNotifications(notifs) {
-        localStorage.setItem('tech_indro_notifications', JSON.stringify(notifs));
+        liveNotifications = notifs;
         updateNotificationUI();
     }
 
+    async function fetchRealNotifications() {
+        try {
+            localStorage.removeItem('tech_indro_notifications');
+            const res = await fetch('/api/notifications', { credentials: 'include' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && Array.isArray(data.notifications)) {
+                liveNotifications = data.notifications;
+                updateNotificationUI();
+            }
+        } catch (e) {
+            // Keep empty if offline
+        }
+    }
+
     window.markAllNotificationsRead = function () {
-        const notifs = getNotifications().map(n => ({ ...n, read: true }));
-        saveNotifications(notifs);
+        const ids = liveNotifications.map(n => n.id).filter(Boolean);
+        addReadIds(ids);
+        liveNotifications = liveNotifications.map(n => ({ ...n, read: true }));
+        updateNotificationUI();
+        fetch('/api/notifications/read', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ markAll: true })
+        }).catch(() => {});
     };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', fetchRealNotifications);
+    } else {
+        fetchRealNotifications();
+    }
 
     window.toggleNotificationDropdown = function (e) {
         if (e) e.stopPropagation();

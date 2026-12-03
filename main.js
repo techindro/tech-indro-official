@@ -409,7 +409,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!btn.closest('#authFooter') && !btn.classList.contains('back-home')) {
                     btn.innerHTML = `Dashboard (${user.name ? user.name.split(' ')[0] : 'Student'})`;
                     btn.href = 'dashboard.html';
-                    btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                    btn.style.background = '#EA5823';
+                    btn.style.borderColor = '#EA5823';
+                    btn.style.color = '#ffffff';
                     btn.style.color = '#ffffff';
                 }
             });

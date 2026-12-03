@@ -342,11 +342,13 @@ function csrfMiddleware(req, res, next) {
     const fullPath = req.originalUrl || req.path || '';
     if (fullPath.startsWith('/api/payments/webhook') || 
         fullPath.startsWith('/api/payments/razorpay/webhook') ||
+        fullPath.includes('/payments/razorpay/create-order') ||
         fullPath.includes('/payments/razorpay/verify') ||
         fullPath.startsWith('/api/kroki') || req.path === '/kroki' ||
         fullPath.startsWith('/api/chat') || req.path === '/chat' ||
         fullPath.startsWith('/api/ai/') || req.path.startsWith('/ai/') ||
-        fullPath.startsWith('/api/inspiro')) {
+        fullPath.startsWith('/api/inspiro') ||
+        fullPath.startsWith('/api/notifications')) {
         return next();
     }
 
@@ -462,6 +464,18 @@ function requireAuth(req, res, next) {
 
     req.user = decoded;
     next();
+}
+
+function optionalAuth(req) {
+    let token = null;
+    const authHeader = req.headers['authorization'];
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+        token = authHeader.substring(7).trim();
+    } else if (req.cookies && req.cookies.techIndroToken) {
+        token = req.cookies.techIndroToken;
+    }
+    if (!token) return null;
+    return verifyToken(token);
 }
 
 function requireRole(...allowedRoles) {
@@ -7738,6 +7752,108 @@ process.on('SIGTERM', () => {
 process.on('SIGINT', () => {
     console.log('SIGINT received: closing server gracefully.');
     process.exit(0);
+});
+
+// Real-time Notifications API (derived from live DB state, no fake/mock items)
+app.get('/api/notifications', (req, res) => {
+    try {
+        const user = optionalAuth(req);
+        const db = readDB();
+        const readSet = new Set(Array.isArray(db.readNotifications) ? db.readNotifications : []);
+        const items = [];
+
+        // 1. Persisted real event notifications (filtered by userId/email or global)
+        if (Array.isArray(db.notifications)) {
+            for (const n of db.notifications) {
+                if (!n || !n.id) continue;
+                if (!n.userId || (user && (n.userId === user.id || n.userId === user.email))) {
+                    items.push({
+                        id: n.id,
+                        category: n.category || 'system',
+                        title: n.title,
+                        message: n.message,
+                        link: n.link || null,
+                        createdAt: n.createdAt || new Date().toISOString(),
+                        read: Boolean(n.read || readSet.has(n.id))
+                    });
+                }
+            }
+        }
+
+        // 2. Latest synced jobs feed metadata (real timestamp from jobsMeta)
+        if (db.jobsMeta && db.jobsMeta.lastFetchedAt && Array.isArray(db.jobs) && db.jobs.length > 0) {
+            const latestJob = db.jobs[0];
+            const id = `jobs-sync-${db.jobsMeta.lastFetchedAt}`;
+            items.push({
+                id,
+                category: 'jobs',
+                title: `${db.jobs.length} Live Tech Jobs & Internships Synced`,
+                message: latestJob && latestJob.title
+                    ? `Latest: ${latestJob.title}${latestJob.company ? ' at ' + latestJob.company : ''}.`
+                    : 'Fresh opportunities available in JIVA Hiring & Jobs.',
+                link: 'hiring.html',
+                createdAt: db.jobsMeta.lastFetchedAt,
+                read: readSet.has(id)
+            });
+        }
+
+        // 3. User's own verified certificates (only if logged in)
+        if (user && Array.isArray(db.certificates)) {
+            const userCerts = db.certificates.filter(c =>
+                (c.email && user.email && c.email.toLowerCase() === user.email.toLowerCase()) ||
+                (c.studentName && user.name && c.studentName.toLowerCase() === user.name.toLowerCase())
+            );
+            for (const cert of userCerts.slice(0, 3)) {
+                const id = `cert-${cert.certId}`;
+                items.push({
+                    id,
+                    category: 'certificate',
+                    title: `Certificate Verified: ${cert.courseName || 'Tech Indro'}`,
+                    message: `Certificate ID ${cert.certId} is verified on the ledger.`,
+                    link: 'certificate-verify.html',
+                    createdAt: cert.verifiedAt || cert.issueDate || new Date().toISOString(),
+                    read: readSet.has(id)
+                });
+            }
+        }
+
+        items.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        const unreadCount = items.filter(i => !i.read).length;
+        return res.json({ success: true, notifications: items, unreadCount });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message, notifications: [], unreadCount: 0 });
+    }
+});
+
+app.post('/api/notifications/read', (req, res) => {
+    try {
+        const { ids, markAll } = req.body || {};
+        const db = readDB();
+        if (!Array.isArray(db.readNotifications)) db.readNotifications = [];
+        const readSet = new Set(db.readNotifications);
+
+        if (markAll) {
+            if (Array.isArray(db.notifications)) {
+                db.notifications.forEach(n => { if (n && n.id) { n.read = true; readSet.add(n.id); } });
+            }
+            if (db.jobsMeta && db.jobsMeta.lastFetchedAt) {
+                readSet.add(`jobs-sync-${db.jobsMeta.lastFetchedAt}`);
+            }
+        } else if (Array.isArray(ids)) {
+            ids.forEach(id => {
+                if (typeof id === 'string' && id) readSet.add(id);
+            });
+            if (Array.isArray(db.notifications)) {
+                db.notifications.forEach(n => { if (n && ids.includes(n.id)) n.read = true; });
+            }
+        }
+
+        db.readNotifications = Array.from(readSet).slice(-200);
+        writeDB(db);
+        return res.json({ success: true });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: err.message });
+    }
 });
 
 // Export or Start Server

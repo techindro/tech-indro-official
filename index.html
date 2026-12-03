@@ -7,7 +7,7 @@
     <title>Tech Indro - India's #1 AI & Robotics Learning Platform</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="shortcut icon" href="favicon.ico">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Source+Serif+4:ital,opsz,wght@1,8..60,600;1,8..60,700&display=swap">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="theme-notifications.js"></script>
     <script src="posthog-analytics.js" defer></script>
@@ -37,10 +37,10 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: white;
+            background: #F5F4EF;
             z-index: 1000;
             padding: 0.8rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #E5E4DE;
         }
 
         nav {
@@ -95,29 +95,32 @@
         }
 
         .login-btn {
-            background: #ff6b35;
-            color: white;
+            background: #EA5823;
+            color: #ffffff;
             padding: 8px 20px;
-            border: none;
+            border: 1px solid #EA5823;
             border-radius: 6px;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
         }
 
         .login-btn:hover {
-            background: #e55a2b;
+            background: #EA5823;
+            border-color: #EA5823;
+            color: #ffffff;
             transform: translateY(-1px);
         }
 
-        /* Hero Section - Tech Indro */
+        /* Hero Section - Tech Indro (YC Editorial Warm Off-White & Flame Orange) */
         .hero {
-            padding: 120px 0 60px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 155px 0 75px;
+            background: #F5F4EF;
+            color: #1A1A1A;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid #E5E4DE;
         }
 
         .hero::before {
@@ -127,13 +130,14 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            background: radial-gradient(circle at 80% 30%, rgba(240, 90, 34, 0.06) 0%, transparent 55%);
+            pointer-events: none;
         }
 
         .hero-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 4rem;
             align-items: center;
             position: relative;
             z-index: 2;
@@ -155,31 +159,40 @@
         }
 
         .hero-subtitle {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             margin-bottom: 2rem;
-            opacity: 0.95;
-            line-height: 1.5;
+            color: #475569;
+            line-height: 1.6;
         }
 
         .hero-stats {
             display: flex;
             gap: 2rem;
             margin-bottom: 2rem;
+            align-items: center;
         }
 
         .hero-stat {
-            text-align: center;
+            text-align: left;
+            padding-right: 2rem;
+            border-right: 1px solid #E2D9C8;
+        }
+
+        .hero-stat:last-child {
+            border-right: none;
+            padding-right: 0;
         }
 
         .hero-stat h3 {
             font-size: 1.8rem;
-            color: #ffd700;
+            color: #0F172A;
             margin-bottom: 0.2rem;
         }
 
         .hero-stat p {
             font-size: 0.9rem;
-            opacity: 0.8;
+            color: #475569;
+            font-weight: 500;
         }
 
         .hero-cta {
@@ -601,21 +614,29 @@
         /* CTA Section */
         .cta-section {
             padding: 4rem 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: #FAF7F2;
+            color: #0F172A;
             text-align: center;
+            border-top: 1px solid #EAE3D5;
         }
 
         .cta-content h2 {
             font-size: 2.5rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 1rem;
+            color: #0F172A;
         }
 
         .cta-content p {
             font-size: 1.2rem;
             margin-bottom: 2rem;
-            opacity: 0.9;
+            color: #475569;
+        }
+
+        .cta-section .btn-secondary {
+            background: #ffffff;
+            color: #0F172A;
+            border: 1.5px solid #CBD5E1;
         }
 
         /* Footer */
@@ -1292,35 +1313,25 @@
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
-                        <!-- Daily Tech Byte Live Pill in Hero -->
-                        <a href="daily-byte.html" class="daily-byte-hero-pill" aria-label="Daily Tech Byte: Squash Today's 1-Min Bug. Click to open challenge." style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(12px); padding: 7px 16px; border-radius: 999px; margin-bottom: 1.2rem; cursor: pointer; text-decoration: none; transition: all 0.25s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.24)'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.16)'; this.style.transform='translateY(0)'">
-                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #ff6b35; color: white;">
-                                <i data-lucide="flame" style="width: 13px; height: 13px;"></i>
-                            </span>
-                            <span style="font-weight: 700; font-size: 0.9rem; color: #ffffff;">Daily Tech Byte: Squash Today's 1-Min Bug</span>
-                            <span style="background: rgba(254, 207, 0, 0.25); color: #ffd700; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(254, 207, 0, 0.5);">LIVE</span>
-                            <i data-lucide="arrow-right" style="width: 14px; height: 14px; color: #ffffff;"></i>
-                        </a>
-
-                        <h1>India's First <span style="color: #FECF00; font-weight: 800;">AI-</span><br>
-                        <span style="background: linear-gradient(90deg, #FFC400 0%, #FF8D00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; font-weight: 800; color: #FDA801;">Powered</span> Learning<br>
+                        <h1 style="color: #1A1A1A;">India's First <span style="color: #EA5823; font-weight: 800;">AI-</span><br>
+                        <span style="color: #EA5823; font-weight: 800; white-space: nowrap;">Powered Learning</span><br>
                         Platform</h1>
                         <p class="hero-subtitle">Master in-demand tech skills from scratch. Guided by 24/7 personal AI assistants. <b>Built for everyone — no laptop or tech background required.</b></p>
                         
                         <div class="hero-stats">
 
                             <div class="hero-stat">
-                                <div class="hero-stat-number" role="text" style="font-size: 1.8rem; font-weight: 800; color: #ffd700; margin-bottom: 0.2rem;">100%</div>
+                                <div class="hero-stat-number" role="text" style="font-size: 1.8rem; font-weight: 800; color: #1A1A1A; margin-bottom: 0.2rem;">100%</div>
                                 <p>Hands-On</p>
                             </div>
 
                             <a href="ai-mentor.html" class="hero-stat" style="text-decoration: none; display: block; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" title="Try 24/7 AI Mentor" aria-label="Explore 24/7 AI Mentors">
-                                <div class="hero-stat-number" role="text" style="font-size: 1.8rem; font-weight: 800; color: #ffd700; margin-bottom: 0.2rem;">24/7</div>
-                                <p style="color: #ffd700; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px;">AI Mentors <i data-lucide="arrow-right" style="width: 14px; height: 14px; stroke: #ffd700;"></i></p>
+                                <div class="hero-stat-number" role="text" style="font-size: 1.8rem; font-weight: 800; color: #1A1A1A; margin-bottom: 0.2rem;">24/7</div>
+                                <p style="color: #1A1A1A; font-weight: 600; display: flex; align-items: center; gap: 4px;">AI Mentors <i data-lucide="arrow-right" style="width: 14px; height: 14px; stroke: #EA5823;"></i></p>
                             </a>
 
                             <div class="hero-stat">
-                                <div class="hero-stat-number" role="text" style="font-size: 1.8rem; font-weight: 800; color: #ffd700; margin-bottom: 0.2rem;">Free</div>
+                                <div class="hero-stat-number" role="text" style="font-size: 1.8rem; font-weight: 800; color: #1A1A1A; margin-bottom: 0.2rem;">Free</div>
                                 <p>To Start</p>
                             </div>
 
@@ -1328,27 +1339,21 @@
 
                         
 
-                        <div class="hero-cta">
-                            <a href="programs.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;"><i data-lucide="rocket" style="width: 18px; height: 18px;"></i> Start Learning Free</a>
-                            <a href="ai-mentor.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px;"><i data-lucide="bot" style="width: 18px; height: 18px;"></i> 24/7 AI Mentor</a>
+                        <div class="hero-cta" style="display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 2.25rem;">
+                            <a href="programs.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 6px; white-space: nowrap; background: #EA5823; color: #ffffff; border: none; box-shadow: 0 6px 16px rgba(234, 88, 35, 0.24);"><i data-lucide="rocket" style="width: 18px; height: 18px;"></i> Start Learning Free</a>
+                            <a href="ai-mentor.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 6px; white-space: nowrap; background: #ffffff; color: #1A1A1A; border: 1px solid #CBD5E1;"><i data-lucide="bot" style="width: 18px; height: 18px;"></i> 24/7 AI Mentor</a>
+                            <a href="ai-mentor.html?mode=voice" title="Voice AI Mentor" aria-label="Voice AI Mentor" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 6px; background: #EA5823; color: #ffffff; text-decoration: none; box-shadow: 0 6px 16px rgba(234, 88, 35, 0.24); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'"><i data-lucide="mic" style="width: 20px; height: 20px;"></i></a>
+                            <a href="ai-mentor.html" title="Chat with AI Mentor" aria-label="Chat with AI Mentor" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 6px; background: #EA5823; color: #ffffff; text-decoration: none; box-shadow: 0 6px 16px rgba(234, 88, 35, 0.24); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></a>
                         </div>
-                        
-                        <p style="font-size: 0.95rem; margin-top: 1.5rem; display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; flex-wrap: wrap; color: rgba(255, 255, 255, 0.92);">
-                            <span style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="star" style="width: 16px; height: 16px; color: #ffd700; fill: #ffd700;"></i> 4.9/5 Rating</span> | 
-                            <span style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="target" style="width: 16px; height: 16px; color: #ffd700;"></i> 100% Job Assistance</span> | 
-                            <span style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="smartphone" style="width: 16px; height: 16px; color: #ffffff;"></i> Learn on Mobile</span>
-                        </p>
                     </div>
                     <div class="hero-image fade-in">
-                        <div role="button" tabindex="0" aria-label="Watch Demo Class Video" onclick="openDemoModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDemoModal();}" style="background: rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); width: 100%; max-width: 500px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                            <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
-                                <div style="width: 60px; height: 60px; border-radius: 50%; background: #ff6b35; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M5 3L19 12L5 21V3Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
+                        <div role="button" tabindex="0" aria-label="Watch Demo Class Video" onclick="openDemoModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDemoModal();}" style="background: #FBF9F5; border-radius: 14px; padding: 20px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06); border: 1px solid #E5E4DE; width: 100%; max-width: 500px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+                            <div style="width: 64px; height: 64px; border-radius: 8px; background: #EA5823; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; box-shadow: 0 10px 24px rgba(234, 88, 35, 0.28);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M6 4L20 12L6 20V4Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
                             </div>
-                            <span style="color: white; font-weight: 600; font-size: 1.1rem;">Watch Demo Class</span>
+                            <span style="color: #1A1A1A; font-weight: 700; font-size: 1.05rem;">Watch Demo Class</span>
                         </div>
                     </div>
                 </div>
@@ -3454,22 +3459,22 @@
                 
                 <div class="adv-batch-container">
                     
-                    <!-- Batch 1 -->
+                    <!-- Batch 1: Entrepreneurship -->
                     <div class="adv-batch-card fade-in">
-                        <div class="adv-batch-badge" style="color: #ef4444;">STARTING SOON</div>
-                        <div class="adv-batch-img" style="background-image: url('assets/mnc-cracker-batch.jpg');" role="img" aria-label="MNC Placements & Software Engineering Batch Thumbnail"></div>
+                        <div class="adv-batch-badge" style="color: #f59e0b;">POPULAR</div>
+                        <div class="adv-batch-img" style="background-image: url('assets/founder-batch.jpg');" role="img" aria-label="Founder's 0-to-1 Batch Thumbnail"></div>
                         <div class="adv-batch-content">
-                            <h3>Zero to One: Placements</h3>
+                            <h3>0-to-1 Entrepreneurship</h3>
                             <div class="adv-batch-meta">
-                                <span><i data-lucide="calendar" style="width: 18px; height: 18px; color: #4f46e5;"></i> 15 Aug</span>
-                                <span><i data-lucide="bot" style="width: 18px; height: 18px; color: #4f46e5;"></i> AI Mentor</span>
+                                <span><i data-lucide="calendar" style="width: 18px; height: 18px; color: #f59e0b;"></i> Next Week</span>
+                                <span><i data-lucide="bot" style="width: 18px; height: 18px; color: #f59e0b;"></i> AI Mentor</span>
                             </div>
-                            <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">Target Top Product-Based Companies. Full Stack + DSA + CS Core concepts.</p>
+                            <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">Master Sales, Digital Marketing, and building a high-growth startup from scratch.</p>
                             <a href="programs.html" class="adv-batch-btn">Explore Batch</a>
                         </div>
                     </div>
 
-                    <!-- Batch 2 -->
+                    <!-- Batch 2: Hackathon -->
                     <div class="adv-batch-card fade-in">
                         <div class="adv-batch-badge" style="color: #10b981;">ENROLLING • POPULAR</div>
                         <div class="adv-batch-img" style="background-image: url('assets/hackathon-winner-batch.jpg');" role="img" aria-label="Hackathon Winner Arena Thumbnail"></div>
@@ -3484,17 +3489,17 @@
                         </div>
                     </div>
 
-                    <!-- Batch 3 -->
+                    <!-- Batch 3: Jobs / Placements -->
                     <div class="adv-batch-card fade-in">
-                        <div class="adv-batch-badge" style="color: #f59e0b;">POPULAR</div>
-                        <div class="adv-batch-img" style="background-image: url('assets/founder-batch.jpg');" role="img" aria-label="Founder's 0-to-1 Batch Thumbnail"></div>
+                        <div class="adv-batch-badge" style="color: #ef4444;">STARTING SOON</div>
+                        <div class="adv-batch-img" style="background-image: url('assets/mnc-cracker-batch.jpg');" role="img" aria-label="MNC Placements & Software Engineering Batch Thumbnail"></div>
                         <div class="adv-batch-content">
-                            <h3>0-to-1 Entrepreneurship</h3>
+                            <h3>Zero to One: Placements</h3>
                             <div class="adv-batch-meta">
-                                <span><i data-lucide="calendar" style="width: 18px; height: 18px; color: #f59e0b;"></i> Next Week</span>
-                                <span><i data-lucide="bot" style="width: 18px; height: 18px; color: #f59e0b;"></i> AI Mentor</span>
+                                <span><i data-lucide="calendar" style="width: 18px; height: 18px; color: #4f46e5;"></i> 15 Aug</span>
+                                <span><i data-lucide="bot" style="width: 18px; height: 18px; color: #4f46e5;"></i> AI Mentor</span>
                             </div>
-                            <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">Master Sales, Digital Marketing, and building a high-growth startup from scratch.</p>
+                            <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">Target Top Product-Based Companies. Full Stack + DSA + CS Core concepts.</p>
                             <a href="programs.html" class="adv-batch-btn">Explore Batch</a>
                         </div>
                     </div>
@@ -3942,58 +3947,7 @@
         </section>
 
         <!-- Inspiro: Student Peer-to-Peer Network & Social Feed -->
-        <section class="container fade-in" style="margin-top: 4.5rem; margin-bottom: 3rem;">
-            <div style="background: linear-gradient(135deg, #180d08 0%, #261209 50%, #431407 100%); border-radius: 30px; padding: 3.5rem 4rem; position: relative; overflow: hidden; border: 1.5px solid rgba(255, 107, 53, 0.35); box-shadow: 0 25px 60px rgba(234, 88, 12, 0.2); color: white;">
-                <div style="display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 3rem; align-items: center; position: relative; z-index: 2;">
-                    <div>
-                        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 107, 53, 0.15); border: 1px solid rgba(255, 107, 53, 0.4); border-radius: 999px; padding: 6px 16px; margin-bottom: 1.2rem;">
-                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #ff6b35; box-shadow: 0 0 10px #ff6b35; display: inline-block;"></span>
-                            <span style="font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #ff8c5a;">STUDENT SOCIAL &amp; P2P CHAT NETWORK</span>
-                        </div>
-                        <h2 style="font-size: 2.3rem; font-weight: 800; line-height: 1.25; margin-bottom: 1rem; color: #ffffff;">
-                            Inspiro: Chat 1-on-1 &amp; Share Code on the Student Feed
-                        </h2>
-                        <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem; max-width: 580px;">
-                            Tech Indro's dedicated developer network. Message fellow engineering peers directly, exchange syntax-highlighted code, showcase your projects, and collaborate in real time.
-                        </p>
-                        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                            <a href="inspiro.html" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #ff6b35 0%, #ea580c 100%); color: #ffffff; font-weight: 800; padding: 14px 26px; border-radius: 12px; text-decoration: none; font-size: 1rem; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 12px 28px rgba(255, 107, 53, 0.55)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 24px rgba(255, 107, 53, 0.4)'">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                                Open Inspiro P2P Chat
-                            </a>
-                            <a href="inspiro.html" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; font-weight: 700; padding: 14px 22px; border-radius: 12px; text-decoration: none; font-size: 0.95rem; backdrop-filter: blur(10px);">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
-                                Explore Developer Feed
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Right preview mini card mockup -->
-                    <div style="background: rgba(20, 16, 24, 0.88); border: 1px solid rgba(255, 107, 53, 0.25); border-radius: 20px; padding: 1.5rem; backdrop-filter: blur(16px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);">
-                        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 12px;">
-                            <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="position: relative;">
-                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover;" alt="Priya Patel">
-                                    <span style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #ff6b35; border-radius: 50%; border: 2px solid #141018;"></span>
-                                </div>
-                                <div>
-                                    <div style="font-size: 0.9rem; font-weight: 700; color: #ffffff;">Priya Patel</div>
-                                    <div style="font-size: 0.72rem; color: #ff8c5a;">Online • Forward Deployed Engineer</div>
-                                </div>
-                            </div>
-                            <span style="background: rgba(255, 107, 53, 0.15); color: #ff8c5a; border: 1px solid rgba(255, 107, 53, 0.3); font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;">P2P Encrypted</span>
-                        </div>
-                        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
-                            <div style="align-self: flex-start; background: #261f22; color: #e2e8f0; padding: 8px 12px; border-radius: 12px 12px 12px 2px; max-width: 85%;">
-                                Hey! How is the VPC container rollout going?
-                            </div>
-                            <div style="align-self: flex-end; background: linear-gradient(135deg, #ea580c, #c2410c); color: #ffffff; padding: 8px 12px; border-radius: 12px 12px 2px 12px; max-width: 85%; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);">
-                                Deployed with Helm and verified zero-downtime healthz checks!
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        
 
         <!-- Coding Ninjas Style: CodeStudio Daily Problem of the Day (POTD) -->
         <section class="codestudio-section container fade-in" style="margin-top: 5rem; margin-bottom: 4rem;">
@@ -4171,411 +4125,20 @@
                     <span style="font-size: 3.5rem; line-height: 1; color: #ff6b35; font-family: Georgia, serif; font-weight: bold;">“</span>
                 </div>
                 
-                <blockquote style="font-size: 1.65rem; font-weight: 700; line-height: 1.5; color: #0f172a; margin: 0 0 2.5rem; letter-spacing: -0.3px; font-style: normal; max-width: 950px;">
+                <blockquote style="font-family: 'Source Serif 4', Georgia, serif; font-size: 1.65rem; font-weight: 700; line-height: 1.5; color: #0f172a; margin: 0 0 2.5rem; letter-spacing: -0.3px; font-style: italic; max-width: 950px;">
                     AI is not replacing humans, it's augmenting capabilities. Together, humans and AI can achieve the impossible.
                 </blockquote>
                 
                 <div style="display: flex; align-items: center; gap: 16px;">
                     <img src="assets/shubham-patel.jpg" alt="Shubham Patel" loading="eager" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Shubham+Patel&background=ff6b35&color=fff&size=128';" style="width: 65px; height: 65px; border-radius: 50%; object-fit: cover; border: 3px solid #ff6b35; box-shadow: 0 4px 15px rgba(255, 107, 53, 0.35);">
                     <div>
-                        <h4 style="margin: 0; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Shubham Patel</h4>
-                        <p style="margin: 3px 0 0; font-size: 0.95rem; color: #ff6b35; font-weight: 700;">Founder & CEO, Tech Indro</p>
+                        <h4 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 1.3rem; font-weight: 800; color: #0f172a;">Shubham Patel</h4>
+                        <p style="margin: 3px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 0.95rem; color: #ff6b35; font-weight: 700;">Founder & Lead Engineer, Tech Indro</p>
                     </div>
                 </div>
             </div>
         </section>
 
-
-        <!-- ═══════════════════════════════════════════════════════════
-             AR / VR IMMERSIVE LEARNING SECTION
-        ═══════════════════════════════════════════════════════════ -->
-        <section class="container fade-in" id="ar-vr-section" style="margin-top: 4.5rem; margin-bottom: 4.5rem;">
-            <style>
-                /* ── AR/VR Hero Card - Clean & Concise ── */
-                .arvr-hero {
-                    background: #ffffff;
-                    border: 1.5px solid #e2e8f0;
-                    border-radius: 28px;
-                    overflow: hidden;
-                    position: relative;
-                    padding: 3.5rem 3rem;
-                    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.05);
-                }
-                .arvr-hero::before {
-                    content: '';
-                    position: absolute;
-                    top: 0; left: 0; right: 0;
-                    height: 4px;
-                    background: linear-gradient(90deg, #ff6b35, #f59e0b, #6366f1, #0284c7);
-                }
-                .arvr-hero::after {
-                    content: '';
-                    position: absolute;
-                    top: -60px;
-                    right: -60px;
-                    width: 320px;
-                    height: 320px;
-                    background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%);
-                    border-radius: 50%;
-                    pointer-events: none;
-                }
-
-                /* Section Badge */
-                .arvr-badge {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 8px;
-                    background: #fff7ed;
-                    border: 1px solid #fed7aa;
-                    color: #ea580c;
-                    padding: 6px 16px;
-                    border-radius: 30px;
-                    font-size: 0.78rem;
-                    font-weight: 800;
-                    letter-spacing: 0.8px;
-                    text-transform: uppercase;
-                    margin-bottom: 1.25rem;
-                    position: relative;
-                    z-index: 1;
-                }
-                .arvr-badge-dot {
-                    width: 8px;
-                    height: 8px;
-                    border-radius: 50%;
-                    background: #ea580c;
-                    box-shadow: 0 0 8px #ea580c;
-                    animation: pulse-dot 2s ease infinite;
-                }
-                @keyframes pulse-dot {
-                    0%, 100% { transform: scale(1); opacity: 1; }
-                    50% { transform: scale(1.4); opacity: 0.7; }
-                }
-
-                /* Heading */
-                .arvr-heading {
-                    font-size: 2.75rem;
-                    font-weight: 900;
-                    color: #0f172a;
-                    line-height: 1.2;
-                    letter-spacing: -0.5px;
-                    position: relative;
-                    z-index: 1;
-                    margin: 0 0 1rem;
-                }
-                .arvr-heading span.highlight-orange {
-                    background: linear-gradient(135deg, #ff6b35, #ea580c);
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    background-clip: text;
-                }
-                .arvr-heading span.highlight-indigo {
-                    color: #6366f1;
-                }
-                .arvr-sub {
-                    font-size: 1.05rem;
-                    color: #64748b;
-                    max-width: 600px;
-                    line-height: 1.7;
-                    position: relative;
-                    z-index: 1;
-                    margin-bottom: 2rem;
-                }
-
-                /* Tab Pills */
-                .arvr-tabs {
-                    display: flex;
-                    gap: 0.65rem;
-                    flex-wrap: wrap;
-                    margin-bottom: 2.25rem;
-                    position: relative;
-                    z-index: 1;
-                }
-                .arvr-tab {
-                    padding: 10px 22px;
-                    border-radius: 12px;
-                    border: 1.5px solid #e2e8f0;
-                    background: #f8fafc;
-                    color: #475569;
-                    font-weight: 700;
-                    font-size: 0.9rem;
-                    cursor: pointer;
-                    transition: all 0.25s ease;
-                    font-family: inherit;
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 8px;
-                }
-                .arvr-tab:hover {
-                    background: #ffffff;
-                    border-color: #cbd5e1;
-                    color: #0f172a;
-                    transform: translateY(-1px);
-                }
-                .arvr-tab.active {
-                    background: linear-gradient(135deg, #ff6b35, #ea580c);
-                    border-color: #ff6b35;
-                    color: #ffffff;
-                    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.35);
-                    transform: translateY(-1px);
-                }
-
-                /* Visual Preview Box */
-                .arvr-preview-card {
-                    background: #ffffff;
-                    border: 1.5px solid #e2e8f0;
-                    border-radius: 24px;
-                    padding: 2.25rem;
-                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
-                    position: relative;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    text-align: center;
-                    min-width: 300px;
-                    max-width: 360px;
-                    transition: all 0.3s ease;
-                }
-                .arvr-headset-badge {
-                    width: 76px;
-                    height: 76px;
-                    border-radius: 22px;
-                    background: linear-gradient(135deg, #ff6b35, #ea580c);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.35);
-                    margin-bottom: 1.25rem;
-                    position: relative;
-                    transition: all 0.3s ease;
-                }
-                .arvr-headset-badge::after {
-                    content: '';
-                    position: absolute;
-                    inset: -6px;
-                    border-radius: 28px;
-                    border: 1.5px dashed rgba(255, 107, 53, 0.4);
-                    animation: spin-badge 15s linear infinite;
-                }
-                @keyframes spin-badge {
-                    0% { transform: rotate(0deg); }
-                    100% { transform: rotate(360deg); }
-                }
-
-                /* CTA Buttons */
-                .arvr-cta {
-                    display: flex;
-                    gap: 1rem;
-                    flex-wrap: wrap;
-                    position: relative;
-                    z-index: 1;
-                }
-                .arvr-btn-primary {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 10px;
-                    background: linear-gradient(135deg, #ff6b35, #ea580c);
-                    color: #ffffff;
-                    padding: 13px 28px;
-                    border-radius: 12px;
-                    font-weight: 700;
-                    font-size: 0.95rem;
-                    text-decoration: none;
-                    border: none;
-                    cursor: pointer;
-                    font-family: inherit;
-                    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.35);
-                    transition: all 0.25s ease;
-                }
-                .arvr-btn-primary:hover {
-                    background: #e55a2b;
-                    transform: translateY(-2px);
-                    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.45);
-                    color: #ffffff;
-                }
-                .arvr-btn-outline {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 10px;
-                    background: #ffffff;
-                    color: #1e293b;
-                    padding: 13px 26px;
-                    border-radius: 12px;
-                    font-weight: 700;
-                    font-size: 0.95rem;
-                    text-decoration: none;
-                    border: 1.5px solid #cbd5e1;
-                    cursor: pointer;
-                    font-family: inherit;
-                    transition: all 0.25s ease;
-                }
-                .arvr-btn-outline:hover {
-                    border-color: #ff6b35;
-                    color: #ff6b35;
-                    background: #fff7ed;
-                    transform: translateY(-2px);
-                }
-
-                @media (max-width: 768px) {
-                    .arvr-heading { font-size: 2rem; }
-                    .arvr-hero { padding: 2.25rem 1.5rem; }
-                    .arvr-preview-card { width: 100%; min-width: auto; }
-                }
-            </style>
-
-            <!-- Main AR/VR Hero Card (Clean & Focused) -->
-            <div class="arvr-hero">
-
-                <!-- Row: Text + Interactive Preview Showcase -->
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2.5rem;">
-                    <div style="flex: 1; min-width: 300px;">
-                        <div class="arvr-badge">
-                            <span class="arvr-badge-dot"></span>
-                            COMING SOON • PLATFORM LABS
-                        </div>
-                        <h3 class="arvr-heading">
-                            Future of Learning: <span class="highlight-orange">AR / VR</span> &amp; <span class="highlight-indigo">XR Labs</span>
-                        </h3>
-                        <p class="arvr-sub">
-                            We are building interactive 3D spatial environments to complement Tech Indro's live robotics, AI, IoT, and cybersecurity curriculum. Learn theory on screen, test implementations in spatial 3D.
-                        </p>
-
-                        <!-- Tab Switcher -->
-                        <div class="arvr-tabs">
-                            <button class="arvr-tab active" onclick="switchArvrTab('ar', this)" id="tab-ar">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                                Augmented Reality
-                            </button>
-                            <button class="arvr-tab" onclick="switchArvrTab('vr', this)" id="tab-vr">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                                Virtual Reality
-                            </button>
-                            <button class="arvr-tab" onclick="switchArvrTab('mr', this)" id="tab-mr">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                Mixed Reality
-                            </button>
-                        </div>
-
-                        <!-- CTA Buttons -->
-                        <div class="arvr-cta">
-                            <a href="support.html" class="arvr-btn-primary">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 12 19.79 19.79 0 0 1 1.12 3.38 2 2 0 0 1 3.1 1.12h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
-                                Register Early Interest
-                            </a>
-                            <a href="programs.html" class="arvr-btn-outline">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                                Explore Live Programs
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Right Side: Interactive Preview Showcase -->
-                    <div class="arvr-preview-card" id="arvrPreviewCard">
-                        <div class="arvr-headset-badge" id="arvrBadgeIcon">
-                            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                        </div>
-                        <h4 style="margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; color: #0f172a;" id="arvrPreviewTitle">WebXR Spatial Engine</h4>
-                        <p style="margin: 0 0 1.25rem; font-size: 0.85rem; color: #64748b; max-width: 250px; line-height: 1.5;" id="arvrPreviewDesc">Runs directly in Chrome, Edge, and mobile browsers.</p>
-                        
-                        <!-- Floating Tech Feature Chips (with clean spacing) -->
-                        <div style="display: flex; flex-direction: column; gap: 8px; width: 100%;" id="arvrPreviewChips">
-                            <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: #334155; gap: 12px;">
-                                <span style="display: flex; align-items: center; gap: 8px;">
-                                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; flex-shrink: 0;"></span>
-                                    Zero Headset Setup
-                                </span>
-                                <span style="color: #059669; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; flex-shrink: 0;">BROWSER</span>
-                            </div>
-                            <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: #334155; gap: 12px;">
-                                <span style="display: flex; align-items: center; gap: 8px;">
-                                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #6366f1; flex-shrink: 0;"></span>
-                                    Spatial 3D Audio
-                                </span>
-                                <span style="color: #4f46e5; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; flex-shrink: 0;">IMMERSIVE</span>
-                            </div>
-                            <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: #334155; gap: 12px;">
-                                <span style="display: flex; align-items: center; gap: 8px;">
-                                    <span style="width: 8px; height: 8px; border-radius: 50%; background: #ff6b35; flex-shrink: 0;"></span>
-                                    Course Project Sync
-                                </span>
-                                <span style="color: #ea580c; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; flex-shrink: 0;">AUTO</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <script>
-            const arvrTabData = {
-                ar: {
-                    title: "WebXR Spatial Engine",
-                    desc: "Runs directly in Chrome, Edge, and mobile browsers.",
-                    bg: "linear-gradient(135deg, #ff6b35, #ea580c)",
-                    icon: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-                    chips: [
-                        { dot: "#10b981", text: "Zero Headset Setup", badge: "BROWSER", badgeColor: "#059669" },
-                        { dot: "#6366f1", text: "Spatial 3D Audio", badge: "IMMERSIVE", badgeColor: "#4f46e5" },
-                        { dot: "#ff6b35", text: "Course Project Sync", badge: "AUTO", badgeColor: "#ea580c" }
-                    ]
-                },
-                vr: {
-                    title: "Immersive VR Metaverse",
-                    desc: "Virtual lecture theaters & zero-gravity space simulations.",
-                    bg: "linear-gradient(135deg, #6366f1, #4f46e5)",
-                    icon: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
-                    chips: [
-                        { dot: "#6366f1", text: "360° Classroom Theater", badge: "SPATIAL", badgeColor: "#4f46e5" },
-                        { dot: "#0284c7", text: "ISRO Space & Orbit Sim", badge: "PHYSICS", badgeColor: "#0284c7" },
-                        { dot: "#ea580c", text: "Multi-Screen Cloud IDE", badge: "IN-VR", badgeColor: "#ea580c" }
-                    ]
-                },
-                mr: {
-                    title: "Spatial Mixed Reality",
-                    desc: "Blend real desk workspace with 3D digital twins & robotics.",
-                    bg: "linear-gradient(135deg, #0284c7, #0369a1)",
-                    icon: '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-                    chips: [
-                        { dot: "#0284c7", text: "3D Portfolio Showcase", badge: "WEBGL", badgeColor: "#0284c7" },
-                        { dot: "#f59e0b", text: "Industrial PLC Automation", badge: "INDUSTRY", badgeColor: "#d97706" },
-                        { dot: "#10b981", text: "Drone Swarm Mesh", badge: "REAL-TIME", badgeColor: "#059669" }
-                    ]
-                }
-            };
-
-            function switchArvrTab(tab, btn) {
-                document.querySelectorAll('.arvr-tab').forEach(t => t.classList.remove('active'));
-                if (btn) btn.classList.add('active');
-
-                const data = arvrTabData[tab];
-                if (!data) return;
-
-                const badge = document.getElementById('arvrBadgeIcon');
-                const title = document.getElementById('arvrPreviewTitle');
-                const desc = document.getElementById('arvrPreviewDesc');
-                const chips = document.getElementById('arvrPreviewChips');
-
-                if (badge) {
-                    badge.style.background = data.bg;
-                    badge.innerHTML = data.icon;
-                }
-                if (title) title.textContent = data.title;
-                if (desc) desc.textContent = data.desc;
-                if (chips) {
-                    chips.innerHTML = data.chips.map(c => `
-                        <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: #334155; gap: 12px;">
-                            <span style="display: flex; align-items: center; gap: 8px;">
-                                <span style="width: 8px; height: 8px; border-radius: 50%; background: ${c.dot}; flex-shrink: 0;"></span>
-                                ${c.text}
-                            </span>
-                            <span style="color: ${c.badgeColor}; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px; flex-shrink: 0;">${c.badge}</span>
-                        </div>
-                    `).join('');
-                }
-            }
-        </script>
 
         <!-- CTA Section -->
         <section class="cta-section">
@@ -5010,7 +4573,7 @@
                 </a>
 
                 <!-- 0. AR/VR Immersive Labs -->
-                <a href="#ar-vr-section" class="drawer-card" onclick="closeNavDrawer()">
+                <a href="isro-lab.html" class="drawer-card" onclick="closeNavDrawer()">
                     <div class="drawer-card-icon" style="background: linear-gradient(135deg, #ff6b35, #ea580c);">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
