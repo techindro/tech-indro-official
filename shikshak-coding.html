@@ -218,43 +218,90 @@
     <script>
         lucide.createIcons();
         let step = 1;
+        let pyodideInstance = null;
+        let pyodideLoading = null;
 
-        // Note on safe code execution: 
-        // In a real application, NEVER use eval() for user-submitted code in production!
-        // You should send the code to a secure backend sandbox (like Docker container) 
-        // or use an in-browser Python interpreter like Pyodide to safely execute code.
-        
-        function runCode() {
-            const code = document.getElementById('codeInput').value.trim();
+        async function getPyodide() {
+            if (pyodideInstance) return pyodideInstance;
+            if (pyodideLoading) return pyodideLoading;
+
+            pyodideLoading = (async () => {
+                if (!window.loadPyodide) {
+                    await new Promise((resolve, reject) => {
+                        const s = document.createElement('script');
+                        s.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js';
+                        s.onload = resolve;
+                        s.onerror = () => reject(new Error('Failed to load Python runtime (Pyodide).'));
+                        document.head.appendChild(s);
+                    });
+                }
+                pyodideInstance = await window.loadPyodide();
+                return pyodideInstance;
+            })();
+
+            return pyodideLoading;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        async function runCode() {
+            const rawCode = document.getElementById('codeInput').value;
+            const code = rawCode
+                .split('\n')
+                .filter(line => !line.trim().startsWith('#'))
+                .join('\n')
+                .trim();
             const output = document.getElementById('consoleOutput');
             const history = document.getElementById('chatHistory');
-            
+
             output.innerHTML += "<br>> Executing Python script...";
-            
-            // Simulating basic Python variable assignment check
-            // We use simple string matching here for the prototype demonstration
-            if (step === 1 && code.replace(/\s+/g, '') === "score=100") {
-                setTimeout(() => {
-                    output.innerHTML += "<br>> <span style='color: #10b981;'>SUCCESS! Variable created in memory.</span>";
-                    
-                    // Trigger AI congratulation and next question
-                    const aiBubble = document.createElement('div');
-                    aiBubble.className = 'bubble bubble-ai';
-                    aiBubble.innerHTML = "Wow! Aapne uspehi apna pehla variable banaya. 🎉<br><br>Ab ek sawal: Agar main <code>score = score + 5</code> likhoo, to score ki naya value kya hogi?";
-                    history.appendChild(aiBubble);
-                    history.scrollTop = history.scrollHeight;
-                    step = 2; // Move to next step of the lesson
-                }, 800);
-            } else if (step === 1) {
-                setTimeout(() => {
-                    output.innerHTML += "<br>> <span style='color: #ef4444;'>SyntaxError: Make sure you typed exactly: score = 100</span>";
-                    
-                    const aiBubble = document.createElement('div');
-                    aiBubble.className = 'bubble bubble-ai';
-                    aiBubble.innerHTML = "Koi baat nahi! Try writing exactly: <code>score = 100</code> on a new line.";
-                    history.appendChild(aiBubble);
-                    history.scrollTop = history.scrollHeight;
-                }, 800);
+            output.scrollTop = output.scrollHeight;
+
+            if (!code) {
+                output.innerHTML += "<br>> <span style='color: #f59e0b;'>Please write some Python code first.</span>";
+                output.scrollTop = output.scrollHeight;
+                return;
+            }
+
+            try {
+                if (!pyodideInstance) {
+                    output.innerHTML += "<br>> <span style='color: #9ca3af;'>Loading Python runtime...</span>";
+                    output.scrollTop = output.scrollHeight;
+                }
+                const pyodide = await getPyodide();
+
+                let stdoutBuf = [];
+                let stderrBuf = [];
+                pyodide.setStdout({ batched: (msg) => stdoutBuf.push(msg) });
+                pyodide.setStderr({ batched: (msg) => stderrBuf.push(msg) });
+
+                await pyodide.runPythonAsync(rawCode);
+
+                if (stdoutBuf.length) {
+                    output.innerHTML += "<br>" + stdoutBuf.map(line => escapeHtml(line)).join("<br>");
+                }
+                if (stderrBuf.length) {
+                    output.innerHTML += "<br><span style='color: #ef4444;'>" + stderrBuf.map(line => escapeHtml(line)).join("<br>") + "</span>";
+                }
+                output.innerHTML += "<br>> <span style='color: #10b981;'>Executed successfully!</span>";
+
+                if (step === 1 && code.replace(/\s+/g, '') === "score=100") {
+                    if (history) {
+                        const aiBubble = document.createElement('div');
+                        aiBubble.className = 'bubble bubble-ai';
+                        aiBubble.innerHTML = "Wow! Aapne uspehi apna pehla variable banaya. 🎉<br><br>Ab ek sawal: Agar main <code>score = score + 5</code> likhoo, to score ki naya value kya hogi?";
+                        history.appendChild(aiBubble);
+                        history.scrollTop = history.scrollHeight;
+                    }
+                    step = 2;
+                }
+            } catch (err) {
+                output.innerHTML += "<br>> <span style='color: #ef4444;'>" + escapeHtml(err.message || String(err)) + "</span>";
             }
             output.scrollTop = output.scrollHeight;
         }
@@ -280,6 +327,7 @@
         function askAI() {
             const input = document.getElementById('chatInput');
             const history = document.getElementById('chatHistory');
+            if (!input || !history) return;
             const msg = input.value.trim();
             if(!msg) return;
 
