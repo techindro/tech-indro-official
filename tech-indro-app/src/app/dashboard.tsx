@@ -300,7 +300,7 @@ export default function DashboardScreen() {
             <View style={{ backgroundColor: colors.primaryDark + '33', paddingHorizontal: 7, paddingVertical: 2, borderRadius: BorderRadius.full, borderWidth: 1, borderColor: colors.primary + '44', marginRight: 4 }}>
               <Text style={{ fontSize: 10, fontWeight: '700', color: colors.primary, letterSpacing: 0.5 }}>LEARNER HUB</Text>
             </View>
-            <NotificationBell unreadCount={3} />
+            <NotificationBell />
             <ThemeToggleBtn />
             <TouchableOpacity style={[styles.menuDotBtn, { backgroundColor: colors.card, borderColor: colors.border }]} onPress={() => setMenuVisible(true)}>
               <Ionicons name="ellipsis-vertical" size={20} color={colors.text} />

@@ -238,7 +238,7 @@ export default function HomeScreen() {
                 <Text style={styles.navAuthBtnText}>{user ? user.name.split(' ')[0] : 'Login / Sign Up'}</Text>
               </TouchableOpacity>
             )}
-            <NotificationBell unreadCount={3} />
+            <NotificationBell />
             <ThemeToggleBtn />
             <TouchableOpacity
               style={[
