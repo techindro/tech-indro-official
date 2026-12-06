@@ -1,5 +1,5 @@
 /**
- * TSOC Screen — Tech Indro Summer of Code
+ * TSOC Screen — TECH INDRO Season of Code
  * Elite 3-month open source fellowship with stipends, mentorship, and real projects
  */
 import React, { useState } from 'react';
@@ -219,7 +219,7 @@ export default function TSOCScreen() {
               <Text style={{ fontSize: 11, fontWeight: '700', color: '#FBBF24', letterSpacing: 0.5 }}>BATCH OF 2026</Text>
             </View>
           </View>
-          <Text style={styles.heroTitle}>TECH INDRO Summer of Code</Text>
+          <Text style={styles.heroTitle}>TECH INDRO Season of Code</Text>
           <Text style={styles.heroSubtitle}>
             India’s Premier Open Source Fellowship. Build real high-impact software under world-class engineers.
           </Text>

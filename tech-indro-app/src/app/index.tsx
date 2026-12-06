@@ -662,7 +662,7 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Motu & Patlu Gamified Coding Spotlight Banner */}
+        {/* Bittu & Chittu Gamified Coding Spotlight Banner */}
         <View style={{ paddingHorizontal: 16, marginTop: 12 }}>
           <TouchableOpacity
             onPress={() => router.push('/motu-patlu' as any)}
@@ -694,14 +694,14 @@ export default function HomeScreen() {
                   <View style={{ flex: 1 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                       <Text style={{ fontSize: 14.5, fontWeight: '800', color: isDark ? '#fb923c' : '#c2410c' }}>
-                        Motu &amp; Patlu Coding Quest
+                        Bittu &amp; Chittu Coding Quest
                       </Text>
                       <View style={{ backgroundColor: '#ea580c', paddingHorizontal: 6, paddingVertical: 1.5, borderRadius: 6 }}>
                         <Text style={{ fontSize: 9.5, fontWeight: '800', color: '#fff' }}>5 MIN/DAY</Text>
                       </View>
                     </View>
                     <Text style={{ fontSize: 11.5, color: isDark ? '#cbd5e1' : '#7c2d12', marginTop: 1 }} numberOfLines={1}>
-                      Bite-sized puzzles, Samosa XP streak &amp; real character voice mentors!
+                      Bite-sized puzzles, Chai XP streak &amp; real character voice mentors!
                     </Text>
                   </View>
                 </View>

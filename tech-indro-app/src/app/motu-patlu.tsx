@@ -1,5 +1,5 @@
 /**
- * Motu & Patlu: Bite-Sized Gamified Coding Quest
+ * Bittu & Chittu: Bite-Sized Gamified Coding Quest
  * Clean Architecture Screen Orchestrator
  *
  * Designed with a Duolingo-style winding S-curve learning path, 3D tactile buttons,
@@ -45,8 +45,8 @@ export default function MotuPatluGameScreen() {
     setActiveTierId,
     activeMascotKey,
     streakDays,
-    samosaXp,
-    samosas,
+    chaiXp,
+    chai,
     unlockedIndex,
     currentTier,
     activeMascot,
@@ -136,8 +136,8 @@ export default function MotuPatluGameScreen() {
       {/* 1. DUOLINGO TOP STATS BAR */}
       <DuoTopStatsBar
         streakDays={streakDays}
-        samosaXp={samosaXp}
-        samosas={samosas}
+        chaiXp={chaiXp}
+        chai={chai}
         isDark={isDark}
         onBack={handleBack}
       />
@@ -191,10 +191,10 @@ export default function MotuPatluGameScreen() {
                 {idx === 2 && (
                   <DuoMascotBalloon
                     avatar={require('../../assets/images/characters/motu-character.png')}
-                    name="Motu (Coding Hero)"
+                    name="Bittu (Coding Hero)"
                     speech="Khaali pet dimaag nahi chalta! Jaldi se variables aur math logic puzzles solve karo!"
                     accentColor="#EA580C"
-                    voiceText="Khaali pet mere dimaag ki batti nahi jalti! Samosa khao aur mast code banao!"
+                    voiceText="Khaali pet mere dimaag ki batti nahi jalti! Chai khao aur mast code banao!"
                     voiceSpeaker="arvind"
                     isDark={isDark}
                     onPlayVoice={handleVoiceDialogue}
@@ -204,7 +204,7 @@ export default function MotuPatluGameScreen() {
                 {idx === 5 && (
                   <DuoMascotBalloon
                     avatar={require('../../assets/images/characters/patlu-character.jpg')}
-                    name="Patlu (Logic Master)"
+                    name="Chittu (Logic Master)"
                     speech="Smart algorithm se har problem solve hoti hai! Loops aur conditions par focus rakho!"
                     accentColor="#0284C7"
                     voiceText="Idea! Coding problem ka smart algorithm mil gaya! Code logic se chalta hai!"
@@ -217,10 +217,10 @@ export default function MotuPatluGameScreen() {
                 {idx === 8 && (
                   <DuoMascotBalloon
                     avatar={require('../../assets/images/characters/chingam-character.jpg')}
-                    name="Inspector Chingam"
+                    name="Hawa Singh"
                     speech="Syntax police on duty! Closing parenthesis aur quotes ka dhyan rakhein!"
                     accentColor="#16A34A"
-                    voiceText="Chingam ke ilaqe me koi syntax error bach nahi sakta!"
+                    voiceText="Hawa Singh ke ilaqe me koi syntax error bach nahi sakta!"
                     voiceSpeaker="arvind"
                     isDark={isDark}
                     onPlayVoice={handleVoiceDialogue}
@@ -278,7 +278,7 @@ export default function MotuPatluGameScreen() {
         lesson={playingLesson}
         activeLessonIndex={activeLessonIndex}
         totalLessons={lessons.length}
-        samosas={samosas}
+        chai={chai}
         activeMascot={activeMascot}
         selectedBlocks={selectedBlocks}
         selectedOption={selectedOption}

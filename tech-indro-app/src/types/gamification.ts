@@ -47,8 +47,8 @@ export interface LevelTier {
 
 export interface GamificationProgress {
   streakDays: number;
-  samosaXp: number;
-  samosas: number;
+  chaiXp: number;
+  chai: number;
   unlockedByTier: Record<LevelTierId, number>;
   claimedChests: Record<string, boolean>;
   activeMascotKey: MascotId;

@@ -33,12 +33,12 @@ export const ChestRewardModal: React.FC<ChestRewardModalProps> = React.memo(
             </Text>
 
             <Text style={styles.subtitle}>
-              Aapne milestone challenge paar kiya! Furfuri Nagar bonus Samosa XP rewarded!
+              Aapne milestone challenge paar kiya! Turkpur bonus Chai XP rewarded!
             </Text>
 
             <View style={styles.xpPill}>
               <Ionicons name="diamond" size={20} color="#1CB0F6" />
-              <Text style={styles.xpText}>+{rewardAmount} Samosa XP</Text>
+              <Text style={styles.xpText}>+{rewardAmount} Chai XP</Text>
             </View>
 
             <TouchableOpacity

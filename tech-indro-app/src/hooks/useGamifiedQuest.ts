@@ -11,7 +11,7 @@ import { playIndicVoice, stopAnyVoice } from '@/services/api';
 
 const STORAGE_KEYS = {
   MASCOT: 'tech_indro_mascot',
-  XP: 'tech_indro_samosa_xp',
+  XP: 'tech_indro_chai_xp',
   PROGRESS: 'tech_indro_tier_progress',
   CHESTS: 'tech_indro_claimed_chests',
 } as const;
@@ -20,8 +20,8 @@ export function useGamifiedQuest() {
   const [activeTierId, setActiveTierId] = useState<LevelTierId>('basic');
   const [activeMascotKey, setActiveMascotKey] = useState<MascotId>('motu');
   const [streakDays, setStreakDays] = useState<number>(5);
-  const [samosaXp, setSamosaXp] = useState<number>(320);
-  const [samosas, setSamosas] = useState<number>(5); // Lives/Hearts
+  const [chaiXp, setChaiXp] = useState<number>(320);
+  const [chai, setChai] = useState<number>(5); // Lives/Hearts
 
   const [unlockedByTier, setUnlockedByTier] = useState<Record<LevelTierId, number>>({
     basic: 0,
@@ -83,7 +83,7 @@ export function useGamifiedQuest() {
         }
         if (savedXp) {
           const parsed = parseInt(savedXp, 10);
-          if (!isNaN(parsed)) setSamosaXp(parsed);
+          if (!isNaN(parsed)) setChaiXp(parsed);
         }
         if (savedProgress) {
           setUnlockedByTier((prev) => ({ ...prev, ...JSON.parse(savedProgress) }));
@@ -179,8 +179,8 @@ export function useGamifiedQuest() {
     setIsAnswered(true);
 
     if (correct) {
-      const newXp = samosaXp + 25;
-      setSamosaXp(newXp);
+      const newXp = chaiXp + 25;
+      setChaiXp(newXp);
       AsyncStorage.setItem(STORAGE_KEYS.XP, newXp.toString()).catch(() => {});
 
       // Unlock next node if active
@@ -208,7 +208,7 @@ export function useGamifiedQuest() {
         }, 1200);
       }
     } else {
-      setSamosas((prev) => Math.max(0, prev - 1));
+      setChai((prev) => Math.max(0, prev - 1));
       playIndicVoice({
         text: `${activeMascot.name} says: Arrey dhyan se socho! Fir se try karo!`,
         language: 'hi',
@@ -222,7 +222,7 @@ export function useGamifiedQuest() {
     playingLesson,
     selectedBlocks,
     selectedOption,
-    samosaXp,
+    chaiXp,
     activeLessonIndex,
     unlockedIndex,
     lessons.length,
@@ -270,7 +270,7 @@ export function useGamifiedQuest() {
         return next;
       });
 
-      setSamosaXp((prev) => {
+      setChaiXp((prev) => {
         const next = prev + bonusXp;
         AsyncStorage.setItem(STORAGE_KEYS.XP, next.toString()).catch(() => {});
         return next;
@@ -285,8 +285,8 @@ export function useGamifiedQuest() {
     setActiveTierId,
     activeMascotKey,
     streakDays,
-    samosaXp,
-    samosas,
+    chaiXp,
+    chai,
     unlockedIndex,
     currentTier,
     activeMascot,

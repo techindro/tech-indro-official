@@ -23,7 +23,7 @@ interface LessonModalProps {
   lesson: Lesson;
   activeLessonIndex: number;
   totalLessons: number;
-  samosas: number;
+  chai: number;
   activeMascot: Mascot;
   selectedBlocks: string[];
   selectedOption: string | null;
@@ -46,7 +46,7 @@ export const LessonModal: React.FC<LessonModalProps> = React.memo(
     lesson,
     activeLessonIndex,
     totalLessons,
-    samosas,
+    chai,
     activeMascot,
     selectedBlocks,
     selectedOption,
@@ -103,7 +103,7 @@ export const LessonModal: React.FC<LessonModalProps> = React.memo(
             {/* Lives Counter */}
             <View style={styles.livesRow}>
               <Ionicons name="heart" size={22} color="#FF4B4B" />
-              <Text style={styles.livesCount}>{samosas}</Text>
+              <Text style={styles.livesCount}>{chai}</Text>
             </View>
           </View>
 

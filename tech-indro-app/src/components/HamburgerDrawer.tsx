@@ -257,7 +257,7 @@ export default function HamburgerDrawer({ visible, onClose }: HamburgerDrawerPro
               <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
             </TouchableOpacity>
 
-            {/* Motu & Patlu Gamified Coding Quest */}
+            {/* Bittu & Chittu Gamified Coding Quest */}
             <TouchableOpacity
               style={[
                 styles.toolRow,
@@ -271,11 +271,11 @@ export default function HamburgerDrawer({ visible, onClose }: HamburgerDrawerPro
               </View>
               <View style={styles.toolInfo}>
                 <View style={styles.toolTitleRow}>
-                  <Text style={[styles.toolTitle, { color: colors.text }]}>Motu &amp; Patlu Coding</Text>
+                  <Text style={[styles.toolTitle, { color: colors.text }]}>Bittu &amp; Chittu Coding</Text>
                   <Text style={[styles.toolMiniBadge, { color: '#ea580c' }]}>5 Min/Day</Text>
                 </View>
                 <Text style={[styles.toolDesc, { color: colors.textMuted }]}>
-                  Gamified puzzles, voice mentors &amp; Samosa XP
+                  Gamified puzzles, voice mentors &amp; Chai XP
                 </Text>
               </View>
               <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />

@@ -9,14 +9,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 interface DuoTopStatsBarProps {
   streakDays: number;
-  samosaXp: number;
-  samosas: number;
+  chaiXp: number;
+  chai: number;
   isDark: boolean;
   onBack: () => void;
 }
 
 export const DuoTopStatsBar: React.FC<DuoTopStatsBarProps> = React.memo(
-  ({ streakDays, samosaXp, samosas, isDark, onBack }) => {
+  ({ streakDays, chaiXp, chai, isDark, onBack }) => {
     return (
       <View
         style={[
@@ -58,16 +58,16 @@ export const DuoTopStatsBar: React.FC<DuoTopStatsBarProps> = React.memo(
             <Text style={[styles.statValue, { color: '#FF9600' }]}>{streakDays}</Text>
           </View>
 
-          {/* Samosa XP Gems */}
+          {/* Chai XP Gems */}
           <View style={[styles.statBadge, styles.gemsBg]}>
             <Ionicons name="diamond" size={16} color="#1CB0F6" />
-            <Text style={[styles.statValue, { color: '#1CB0F6' }]}>{samosaXp}</Text>
+            <Text style={[styles.statValue, { color: '#1CB0F6' }]}>{chaiXp}</Text>
           </View>
 
           {/* Lives / Hearts */}
           <View style={[styles.statBadge, styles.heartsBg]}>
             <Ionicons name="heart" size={17} color="#FF4B4B" />
-            <Text style={[styles.statValue, { color: '#FF4B4B' }]}>{samosas}</Text>
+            <Text style={[styles.statValue, { color: '#FF4B4B' }]}>{chai}</Text>
           </View>
 
           {/* Super / Pro Shield */}

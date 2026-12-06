@@ -80,7 +80,7 @@ export const GuidebookModal: React.FC<GuidebookModalProps> = React.memo(
               >
                 <Text style={styles.syntaxTitle}>1. Output &amp; Variables</Text>
                 <Text style={styles.syntaxCode}>
-                  print("Hello World"){"\n"}hero_name = "Motu"
+                  print("Hello World"){"\n"}hero_name = "Bittu"
                 </Text>
                 <Text style={styles.syntaxDesc}>
                   Use print() to output data to the screen. Variable names must start with a letter or underscore.
@@ -98,7 +98,7 @@ export const GuidebookModal: React.FC<GuidebookModalProps> = React.memo(
               >
                 <Text style={styles.syntaxTitle}>2. Conditionals (if-else)</Text>
                 <Text style={styles.syntaxCode}>
-                  if samosas &gt; 0:{"\n"}    print("Happy Motu!")
+                  if chai &gt; 0:{"\n"}    print("Happy Bittu!")
                 </Text>
                 <Text style={styles.syntaxDesc}>
                   Python uses 4 spaces (indentation) to define code blocks inside if, for, while, and def statements.

@@ -42,12 +42,12 @@ export const StageCelebrationModal: React.FC<StageCelebrationModalProps> = React
             </Text>
 
             <Text style={styles.subtitle}>
-              Aapne sabhi 10 puzzles complete kar liye! Motu, Patlu aur Furfuri Nagar team aapko salute karti hai!
+              Aapne sabhi 10 puzzles complete kar liye! Bittu, Chittu aur Turkpur team aapko salute karti hai!
             </Text>
 
             <View style={styles.xpRow}>
               <Ionicons name="trophy" size={24} color="#F59E0B" />
-              <Text style={styles.xpText}>+125 Samosa XP Master Badge</Text>
+              <Text style={styles.xpText}>+125 Chai XP Master Badge</Text>
             </View>
 
             {nextTier && (
