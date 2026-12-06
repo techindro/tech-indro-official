@@ -347,6 +347,7 @@ function csrfMiddleware(req, res, next) {
         fullPath.startsWith('/api/kroki') || req.path === '/kroki' ||
         fullPath.startsWith('/api/chat') || req.path === '/chat' ||
         fullPath.startsWith('/api/ai/') || req.path.startsWith('/ai/') ||
+        fullPath.startsWith('/api/tts/') ||
         fullPath.startsWith('/api/inspiro') ||
         fullPath.startsWith('/api/notifications')) {
         return next();
@@ -7126,7 +7127,7 @@ let INSPIRO_PEERS = [
     {
         id: "peer_bittu",
         name: "Bittu Kumar",
-        role: "Motu-Patlu Coding Explorer",
+        role: "Bittu-Chittu Coding Explorer",
         college: "Tech Indro Academy",
         avatar: "assets/motu-character.jpg",
         status: "online",
@@ -7134,20 +7135,20 @@ let INSPIRO_PEERS = [
         program: "Bite-Sized Coding Quest",
         badge: "Streak Master",
         unread: 1,
-        bio: "Samosa aur code dono mast chahiye! 14-day daily coding streak going strong."
+        bio: "Chai aur code dono mast chahiye! 14-day daily coding streak going strong."
     },
     {
         id: "peer_chingam",
-        name: "Inspector Chingam",
+        name: "Hawa Singh",
         role: "Cyber & Security Guardian",
-        college: "Furfuri Nagar Cyber Cell",
+        college: "Turkpur Cyber Cell",
         avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
         status: "online",
         lastSeen: "Online now",
         program: "Ethical Hacking & Defense",
         badge: "Security Officer",
         unread: 0,
-        bio: "Chingam ke chungal se koi bug nahi bach sakta! Network security & buffer overflow mentor."
+        bio: "Hawa Singh ke chungal se koi bug nahi bach sakta! Network security & buffer overflow mentor."
     },
     {
         id: "peer_ananya",
@@ -7263,14 +7264,14 @@ async def robust_client_ping(service_url: str, retries: int = 5):
             peerId: "peer_bittu"
         },
         timestamp: "4 hours ago",
-        title: "Motu & Patlu 14-Day Streak Completed! Samosa celebration session",
-        content: "Finished the Binary Search Tree quest and earned 250 IndroGems! Motu said: 'Code hamesha dimaag aur logic se chalta hai, samose se nahi!' Join my study circle if you're preparing for TCS CodeVita or SIH 2026!",
+        title: "Bittu & Chittu 14-Day Streak Completed! Chai celebration session",
+        content: "Finished the Binary Search Tree quest and earned 250 IndroGems! Bittu said: 'Code hamesha dimaag aur logic se chalta hai, chai se nahi!' Join my study circle if you're preparing for TCS CodeVita or SIH 2026!",
         tags: ["#MotuPatluCoding", "#100DaysOfCode", "#StudentLife"],
         likes: 95,
         isLiked: true,
         commentsCount: 22,
         comments: [
-            { author: "Inspector Chingam", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", text: "Shabash Bittu! Yahi discipline rahegi toh top company crack hogi!", time: "3h ago" }
+            { author: "Hawa Singh", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80", text: "Shabash Bittu! Yahi discipline rahegi toh top company crack hogi!", time: "3h ago" }
         ]
     }
 ];
@@ -7637,9 +7638,9 @@ Keep it concise (1 to 2 sentences maximum). If they ask technical doubts or ques
             return "Hey! Analyzing user cohorts right now. Drop your dataset or problem statement, let's explore the insights together!";
         }
     } else if (peerId === "peer_bittu") {
-        return "Wah bhai! Samosa khao aur code likho! Daily Byte streak todna mat, IndroGems collect karke top leaderboard par aana hai!";
+        return "Wah bhai! Chai khao aur code likho! Daily Byte streak todna mat, IndroGems collect karke top leaderboard par aana hai!";
     } else if (peerId === "peer_chingam") {
-        return "Chingam ke chungal se koi security flaw nahi bach sakta! Always sanitize your inputs, check for SQL injection, and implement robust rate-limiting!";
+        return "Hawa Singh ke chungal se koi security flaw nahi bach sakta! Always sanitize your inputs, check for SQL injection, and implement robust rate-limiting!";
     }
 
     return "Hey! Sahi observation hai. Let's collaborate and build something awesome on Tech Indro!";
@@ -7740,22 +7741,75 @@ app.use((err, req, res, next) => {
 });
 
 // 404 Handler for undefined API routes
-app.use('/api', (req, res) => {
-    res.status(404).json({ error: `API endpoint '${req.originalUrl}' not found.`, success: false });
+app.get('/api/inspiro/users', (req, res) => {
+    try {
+        const db = readDB();
+        const users = Array.isArray(db.users) ? db.users : [];
+        const safeUsers = users.map(u => ({
+            id: u.id,
+            name: u.name || 'Student',
+            role: u.role || 'student',
+            createdAt: u.createdAt || null
+        }));
+        return res.json({ success: true, users: safeUsers });
+    } catch (err) {
+        return res.status(500).json({ success: false, users: [], error: err.message });
+    }
 });
 
-// Graceful Shutdown Handlers
-process.on('SIGTERM', () => {
-    console.log('SIGTERM received: closing server gracefully.');
-    process.exit(0);
-});
-process.on('SIGINT', () => {
-    console.log('SIGINT received: closing server gracefully.');
-    process.exit(0);
-});
+// Real-time Notifications API (derived from live DB state + Google News RSS, no fake/mock items)
+let cachedNewsItems = [];
+let lastNewsFetchAt = 0;
+const NEWS_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
-// Real-time Notifications API (derived from live DB state, no fake/mock items)
-app.get('/api/notifications', (req, res) => {
+async function fetchGoogleNewsTopic(idPrefix, category, label, query) {
+    try {
+        const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
+        const resp = await fetch(url, { signal: AbortSignal.timeout(5000) });
+        if (!resp.ok) return null;
+        const xml = await resp.text();
+        const itemMatch = xml.match(/<item>([\s\S]*?)<\/item>/);
+        if (!itemMatch) return null;
+        const itemXml = itemMatch[1];
+        const rawTitle = (itemXml.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/) || itemXml.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
+        const link = (itemXml.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
+        const pubDate = (itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || '';
+        const cleanTitle = rawTitle.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+        if (!cleanTitle || !link) return null;
+        const isoDate = pubDate && !isNaN(new Date(pubDate).getTime()) ? new Date(pubDate).toISOString() : new Date().toISOString();
+        return {
+            id: `${idPrefix}-${isoDate.slice(0, 10)}`,
+            category,
+            title: `${label}: ${cleanTitle}`,
+            message: 'Live update via Google News (India). Click View to read full story.',
+            link: link.trim(),
+            createdAt: isoDate
+        };
+    } catch {
+        return null;
+    }
+}
+
+async function getDailyGoogleNewsNotifications() {
+    if (Date.now() - lastNewsFetchAt < NEWS_CACHE_TTL_MS && cachedNewsItems.length > 0) {
+        return cachedNewsItems;
+    }
+    const results = await Promise.all([
+        fetchGoogleNewsTopic('gnews-tech-in', 'tech', 'Tech & AI (India)', 'technology AI startups India'),
+        fetchGoogleNewsTopic('gnews-tech-global', 'tech', 'Global Tech & AI', 'NVIDIA Google Amazon OpenAI Anthropic AI model'),
+        fetchGoogleNewsTopic('gnews-market-in', 'market', 'Indian Market (NSE/BSE)', 'NSE BSE Sensex Nifty stock market India'),
+        fetchGoogleNewsTopic('gnews-market-global', 'market', 'Global Markets', 'NASDAQ S&P 500 global stock market'),
+        fetchGoogleNewsTopic('gnews-ipo', 'ipo', 'IPO Watch', 'IPO stock market India global')
+    ]);
+    const valid = results.filter(Boolean);
+    if (valid.length > 0) {
+        cachedNewsItems = valid;
+        lastNewsFetchAt = Date.now();
+    }
+    return cachedNewsItems;
+}
+
+app.get('/api/notifications', async (req, res) => {
     try {
         const user = optionalAuth(req);
         const db = readDB();
@@ -7817,6 +7871,15 @@ app.get('/api/notifications', (req, res) => {
             }
         }
 
+        // 4. Daily Google News RSS (Tech, Stock Market, IPO — real headlines, no fake)
+        const newsItems = await getDailyGoogleNewsNotifications();
+        for (const news of newsItems) {
+            items.push({
+                ...news,
+                read: readSet.has(news.id)
+            });
+        }
+
         items.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         const unreadCount = items.filter(i => !i.read).length;
         return res.json({ success: true, notifications: items, unreadCount });
@@ -7854,6 +7917,21 @@ app.post('/api/notifications/read', (req, res) => {
     } catch (err) {
         return res.status(500).json({ success: false, error: err.message });
     }
+});
+
+
+app.use('/api', (req, res) => {
+    res.status(404).json({ error: `API endpoint '${req.originalUrl}' not found.`, success: false });
+});
+
+// Graceful Shutdown Handlers
+process.on('SIGTERM', () => {
+    console.log('SIGTERM received: closing server gracefully.');
+    process.exit(0);
+});
+process.on('SIGINT', () => {
+    console.log('SIGINT received: closing server gracefully.');
+    process.exit(0);
 });
 
 // Export or Start Server

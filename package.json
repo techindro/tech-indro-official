@@ -38,6 +38,7 @@
     "jsonwebtoken": "^9.0.3",
     "kafkajs": "^2.2.4",
     "mongoose": "^9.11.1",
+    "nodemailer": "^10.6.3",
     "pg": "^8.23.1"
   }
 }

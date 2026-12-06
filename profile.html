@@ -393,7 +393,7 @@
             </a>
             <ul class="nav-links" style="display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0;">
                 <li><a href="dashboard.html" style="text-decoration: none; color: var(--text-sub); font-weight: 700; font-size: 0.92rem;"><i data-lucide="layout-dashboard" style="width: 16px; height: 16px; vertical-align: middle;"></i> Dashboard</a></li>
-                <li><a href="bittu.html" style="text-decoration: none; color: var(--text-sub); font-weight: 700; font-size: 0.92rem;"><i data-lucide="gamepad-2" style="width: 16px; height: 16px; vertical-align: middle;"></i> Motu &amp; Patlu Coding</a></li>
+                <li><a href="bittu.html" style="text-decoration: none; color: var(--text-sub); font-weight: 700; font-size: 0.92rem;"><i data-lucide="gamepad-2" style="width: 16px; height: 16px; vertical-align: middle;"></i> Bittu &amp; Chittu Coding</a></li>
                 <li><a href="programs.html" style="text-decoration: none; color: var(--text-sub); font-weight: 700; font-size: 0.92rem;"><i data-lucide="book-open" style="width: 16px; height: 16px; vertical-align: middle;"></i> Courses</a></li>
                 <li><a href="profile.html" style="text-decoration: none; color: var(--primary-orange); font-weight: 800; font-size: 0.92rem;"><i data-lucide="user" style="width: 16px; height: 16px; vertical-align: middle;"></i> My Profile</a></li>
                 <li><button onclick="handleLogout()" style="background: none; border: 1.5px solid var(--border-color); border-radius: 8px; padding: 6px 14px; font-weight: 700; cursor: pointer; color: var(--text-sub); display: flex; align-items: center; gap: 6px;"><i data-lucide="log-out" style="width: 15px; height: 15px;"></i> Logout</button></li>
@@ -427,7 +427,7 @@
                 </div>
 
                 <p id="profileDisplayBio" style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 24px;">
-                    Motu &amp; Patlu Coding Explorer. Mastering modern engineering with Tech Indro!
+                    Bittu &amp; Chittu Coding Explorer. Mastering modern engineering with Tech Indro!
                 </p>
 
                 <!-- Stats summary -->
@@ -500,7 +500,7 @@
 
                     <div class="form-group">
                         <label class="form-label" for="inputHeadline">Headline / Bio</label>
-                        <textarea id="inputHeadline" class="form-textarea" rows="2" placeholder="e.g., Passionate student exploring Python, Machine Learning and Data Structures with Motu & Patlu!"></textarea>
+                        <textarea id="inputHeadline" class="form-textarea" rows="2" placeholder="e.g., Passionate student exploring Python, Machine Learning and Data Structures with Bittu & Chittu!"></textarea>
                     </div>
 
                     <div class="form-row-2">
@@ -597,21 +597,21 @@
                 Or Choose an Official Avatar:
             </div>
             <div class="avatar-presets-grid">
-                <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/motu-character.jpg', 'Motu', this)">
-                    <img src="assets/motu-character.jpg" alt="Motu">
-                    <div class="preset-avatar-name">Motu</div>
+                <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/motu-character.jpg', 'Bittu', this)">
+                    <img src="assets/motu-character.jpg" alt="Bittu">
+                    <div class="preset-avatar-name">Bittu</div>
                 </div>
-                <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/patlu-character.jpg', 'Patlu', this)">
-                    <img src="assets/patlu-character.jpg" alt="Patlu">
-                    <div class="preset-avatar-name">Patlu</div>
+                <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/patlu-character.jpg', 'Chittu', this)">
+                    <img src="assets/patlu-character.jpg" alt="Chittu">
+                    <div class="preset-avatar-name">Chittu</div>
                 </div>
                 <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/dr-jhatka-character.jpg', 'Dr. Jhatka', this)">
                     <img src="assets/dr-jhatka-character.jpg" alt="Dr. Jhatka">
                     <div class="preset-avatar-name">Dr. Jhatka</div>
                 </div>
-                <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/chingam-character.jpg', 'Chingam', this)">
-                    <img src="assets/chingam-character.jpg" alt="Chingam">
-                    <div class="preset-avatar-name">Chingam</div>
+                <div class="preset-avatar-card" onclick="selectPresetAvatar('assets/chingam-character.jpg', 'Hawa Singh', this)">
+                    <img src="assets/chingam-character.jpg" alt="Hawa Singh">
+                    <div class="preset-avatar-name">Hawa Singh</div>
                 </div>
             </div>
 
@@ -681,7 +681,7 @@
             const email = user.email || 'student@techindro.com';
             const phone = user.phone || '';
             const avatar = user.avatar || user.photo || 'assets/motu-character.jpg';
-            const bio = user.bio || user.headline || 'Motu & Patlu Coding Explorer. Mastering modern engineering with Tech Indro!';
+            const bio = user.bio || user.headline || 'Bittu & Chittu Coding Explorer. Mastering modern engineering with Tech Indro!';
             const college = user.college || '';
             const github = user.github || '';
             const linkedin = user.linkedin || '';
@@ -697,14 +697,14 @@
             const isPro = localStorage.getItem('bittu_is_pro') === 'true' || user.role === 'pro';
             const badgeEl = document.getElementById('profileRoleBadge');
             if (isPro) {
-                badgeEl.innerHTML = '<i data-lucide="crown" style="width: 14px; height: 14px; fill: #ffd700; color: #ffd700;"></i> MOTU &amp; PATLU PRO PASS';
+                badgeEl.innerHTML = '<i data-lucide="crown" style="width: 14px; height: 14px; fill: #ffd700; color: #ffd700;"></i> Bittu &amp; Chittu PRO PASS';
                 badgeEl.style.background = 'linear-gradient(135deg, rgba(147, 51, 234, 0.15), rgba(99, 102, 241, 0.15))';
                 badgeEl.style.color = '#9333ea';
             } else {
                 badgeEl.innerHTML = '<i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Free Student';
             }
 
-            // Sync Motu-Patlu stats from bittu_stats
+            // Sync Bittu-Chittu stats from bittu_stats
             try {
                 const bittuStats = JSON.parse(localStorage.getItem('bittu_stats') || '{"xp": 1150, "streak": 7, "gems": 450, "completed": {}}');
                 document.getElementById('profileXpVal').innerHTML = `<i data-lucide="zap" style="width: 18px; height: 18px; fill: #ff9600;"></i> ${bittuStats.xp || 1150}`;

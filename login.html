@@ -248,7 +248,12 @@
                             <label class="form-label" for="password" style="margin-bottom: 0;">Password</label>
                             <a href="#" style="font-size: 0.8rem; color: #ff6b35; text-decoration: none;">Forgot?</a>
                         </div>
-                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                        <div style="position: relative; display: flex; align-items: center;">
+                            <input type="password" id="password" class="form-input" placeholder="••••••••" style="padding-right: 42px;" required>
+                            <button type="button" onclick="togglePasswordVisibility('password', this)" aria-label="Toggle password visibility" style="position: absolute; right: 12px; background: none; border: none; color: #64748b; cursor: pointer; display: flex; align-items: center; padding: 4px;">
+                                <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+                            </button>
+                        </div>
                     </div>
                     
                     <button type="submit" class="auth-btn" id="loginBtn">Sign In to Dashboard</button>
@@ -291,7 +296,12 @@
                 
                 <div class="form-group">
                     <label class="form-label" for="regPassword" style="margin-bottom: 0.5rem;">Password</label>
-                    <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <input type="password" id="regPassword" class="form-input" placeholder="••••••••" style="padding-right: 42px;" required>
+                        <button type="button" onclick="togglePasswordVisibility('regPassword', this)" aria-label="Toggle password visibility" style="position: absolute; right: 12px; background: none; border: none; color: #64748b; cursor: pointer; display: flex; align-items: center; padding: 4px;">
+                            <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+                        </button>
+                    </div>
                 </div>
                 
                 <button type="submit" class="auth-btn" id="registerBtn">Create Account</button>
@@ -306,6 +316,14 @@
     </div>
 
     <script>
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" style="width: 18px; height: 18px;"></i>`;
+            if (window.lucide) window.lucide.createIcons();
+        }
         lucide.createIcons();
 
         // UI Toggle Logic

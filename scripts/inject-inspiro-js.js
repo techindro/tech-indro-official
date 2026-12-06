@@ -504,7 +504,7 @@ class FocalLoss(nn.Module):
                 college: "Tech Indro Academy",
                 time: "4h ago",
                 img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
-                caption: "Day 14 Motu-Patlu Streak Complete! Samosa party with 250 IndroCoins earned. Keep the hustle alive! 😋",
+                caption: "Day 14 Bittu-Chittu Streak Complete! Chai party with 250 IndroCoins earned. Keep the hustle alive! 😋",
                 code: null
             },
             {
@@ -691,7 +691,7 @@ class FocalLoss(nn.Module):
                 "🔥 Rohan Verma completed today's PySpark 10M rows benchmark!",
                 "🚀 Ananya Sen fine-tuned a custom Vision Transformer on Tech Indro Labs!",
                 "🍕 Bittu Kumar completed a 14-day Daily Byte streak!",
-                "🛡️ Inspector Chingam closed a buffer overflow CTF room."
+                "🛡️ Hawa Singh closed a buffer overflow CTF room."
             ];
 
             setInterval(() => {

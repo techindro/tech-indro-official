@@ -11,7 +11,8 @@
         body {
             background: #020617;
             color: white;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             transition: background 2s ease;
         }
@@ -202,7 +203,8 @@
             border-radius: 50%;
             box-shadow: inset -25px -25px 40px rgba(0,0,0,0.7), 0 0 50px rgba(96, 165, 250, 0.4);
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             display: none; opacity: 0;
             animation: float-obj 15s ease-in-out infinite;
         }
@@ -385,8 +387,8 @@
         .msg.rohini { background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.3); border-top-left-radius: 2px; align-self: flex-start; color: #f1f5f9; }
         .msg.user { background: linear-gradient(135deg, #3b82f6, #2563eb); border-top-right-radius: 2px; align-self: flex-end; color: white; }
         
-        .chat-input-area { padding: 1.5rem; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 1rem; }
-        .chat-input-area input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); padding: 1rem 1.5rem; border-radius: 30px; color: white; font-size: 1rem; }
+        .chat-input-area { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; flex-shrink: 0; padding: 1rem 1.5rem; background: #1e293b; border-top: 2px solid #38bdf8; display: flex; gap: 1rem; box-shadow: 0 -8px 30px rgba(0,0,0,0.6); }
+        .chat-input-area input { flex: 1; background: #ffffff; border: 2px solid #38bdf8; padding: 0.9rem 1.4rem; border-radius: 30px; color: #0f172a; font-size: 1rem; font-weight: 500; }
         .chat-input-area input:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
         .send-btn { background: #38bdf8; border: none; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; transition: 0.3s; }
         .send-btn:hover { transform: scale(1.1); background: #0ea5e9; }

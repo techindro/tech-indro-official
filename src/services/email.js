@@ -1,46 +1,49 @@
 /**
- * Tech Indro Resend Email Service
- * High-performance email dispatch via Resend REST API (Vercel & Node compatible)
+ * Tech Indro Brevo Email Service
+ * Email dispatch via Brevo REST API (https://api.brevo.com/v3/smtp/email)
  */
 
-const RESEND_API_URL = 'https://api.resend.com/emails';
+const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email';
 
 async function sendEmail({ to, subject, html, text }) {
-    const apiKey = process.env.RESEND_API_KEY;
-    const fromAddress = process.env.EMAIL_FROM || 'Tech Indro <onboarding@resend.dev>';
+    const apiKey = process.env.BREVO_API_KEY;
+    const senderEmail = process.env.BREVO_SENDER_EMAIL || 'shubhamkumarpatel45@gmail.com';
+    const senderName = process.env.BREVO_SENDER_NAME || 'Tech Indro';
 
     if (!apiKey) {
-        console.warn('[Resend] RESEND_API_KEY not configured in environment variables.');
-        return { success: false, error: 'RESEND_API_KEY is missing' };
+        console.warn('[Brevo] BREVO_API_KEY not configured in environment variables.');
+        return { success: false, error: 'BREVO_API_KEY is missing' };
     }
 
     try {
-        const response = await fetch(RESEND_API_URL, {
+        const recipients = (Array.isArray(to) ? to : [to]).map(email => ({ email: String(email).trim() }));
+        const response = await fetch(BREVO_API_URL, {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${apiKey}`,
-                'Content-Type': 'application/json'
+                'api-key': apiKey,
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
             },
             body: JSON.stringify({
-                from: fromAddress,
-                to: Array.isArray(to) ? to : [to],
+                sender: { name: senderName, email: senderEmail },
+                to: recipients,
                 subject,
-                html,
-                text: text || subject
+                htmlContent: html,
+                textContent: text || subject
             })
         });
 
         const data = await response.json();
 
         if (!response.ok) {
-            console.error('[Resend] Error sending email:', data);
+            console.error('[Brevo] Error sending email:', data);
             return { success: false, error: data.message || 'Failed to send email', details: data };
         }
 
-        console.log(`[Resend] Email sent successfully to ${to} (ID: ${data.id})`);
-        return { success: true, id: data.id };
+        console.log(`[Brevo] Email sent successfully to ${to} (ID: ${data.messageId})`);
+        return { success: true, id: data.messageId };
     } catch (err) {
-        console.error('[Resend] Network / Dispatch error:', err.message);
+        console.error('[Brevo] Network / Dispatch error:', err.message);
         return { success: false, error: err.message };
     }
 }
