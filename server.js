@@ -7741,6 +7741,16 @@ app.use((err, req, res, next) => {
 });
 
 // 404 Handler for undefined API routes
+app.get('/sitemap.xml', (req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.sendFile(path.join(__dirname, 'sitemap.xml'));
+});
+
+app.get('/robots.txt', (req, res) => {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.sendFile(path.join(__dirname, 'robots.txt'));
+});
+
 app.get('/api/inspiro/users', (req, res) => {
     try {
         const db = readDB();

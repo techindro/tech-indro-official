@@ -1,6 +1,4 @@
-# Tech Indro Educational Platform - Robots Policy
 User-agent: *
 Allow: /
 
-# Canonical Sitemap
-Sitemap: https://tech-indro-website.vercel.app/sitemap.xml
+Sitemap: https://techindro.com/sitemap.xml
