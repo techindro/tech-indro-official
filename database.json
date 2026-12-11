@@ -84,6 +84,829 @@
   },
   "jobs": [
     {
+      "id": "adzuna_1797008810528_8v64pe",
+      "title": "R&D Senior Software Engineer",
+      "company": "ABB",
+      "location": "Bangalore, Karnataka",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5998657694?se=6I-sP4X18RGwbZj3Qv3f3w&utm_medium=api&utm_source=440a82d2&v=8CACE117F20DC8DE5D4B32AB9D0866E2E01582DA",
+      "source": "adzuna",
+      "snippet": "This job is with ABB, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. At ABB, we help indust",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T05:03:45Z",
+      "fetchedAt": "2026-12-11T17:06:50.528Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=abb.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008810529_x4rgum",
+      "title": "Engineer, Application Development (.Net)",
+      "company": "Colt Technology Services",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5998657696?se=6I-sP4X18RGwbZj3Qv3f3w&utm_medium=api&utm_source=440a82d2&v=70124E3CDBF94A79C5FF88B549BD0DA4AFF58079",
+      "source": "adzuna",
+      "snippet": "This job is with Colt Technology Services, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. W",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T05:03:45Z",
+      "fetchedAt": "2026-12-11T17:06:50.529Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=colttechnologyservices.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797008810529_8juj3z",
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "location": "Yerwada, Pune",
+      "salary": "₹1600K – ₹1600K",
+      "url": "https://www.adzuna.in/details/5993596822?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "As a Custom Software Engineering Lead, a typical day involves overseeing the technical direction and architectural design of bespoke software solutions. This role requires guiding teams through the en",
+      "type": "Full-time",
+      "postedAt": "2026-12-08T00:28:57Z",
+      "fetchedAt": "2026-12-11T17:06:50.529Z",
+      "opportunityType": "job",
+      "companyLogo": "/assets/logos/mit.svg",
+      "companyTier": "research-institutes",
+      "companyTierLabel": "Elite Research Institutes & Universities",
+      "companyTierBadge": "Elite Research Lab",
+      "companyTierIcon": "landmark",
+      "companyTierColor": "#7c3aed",
+      "companyTierBg": "rgba(124, 58, 237, 0.1)",
+      "companyTierBorder": "rgba(124, 58, 237, 0.3)",
+      "educationTags": [
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008810529_x1vwlz",
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "location": "Egmore Nungambakkam, Chennai",
+      "salary": "₹1424K – ₹1424K",
+      "url": "https://www.adzuna.in/details/5996418351?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "The UiPath Automation Developer / Expert identifies, assesses, designs and delivers automation opportunities using UiPath and complementary AI capabilities. The role owns assigned automations end to e",
+      "type": "Full-time",
+      "postedAt": "2026-12-10T00:37:58Z",
+      "fetchedAt": "2026-12-11T17:06:50.529Z",
+      "opportunityType": "job",
+      "companyLogo": "/assets/logos/mit.svg",
+      "companyTier": "research-institutes",
+      "companyTierLabel": "Elite Research Institutes & Universities",
+      "companyTierBadge": "Elite Research Lab",
+      "companyTierIcon": "landmark",
+      "companyTierColor": "#7c3aed",
+      "companyTierBg": "rgba(124, 58, 237, 0.1)",
+      "companyTierBorder": "rgba(124, 58, 237, 0.3)",
+      "educationTags": [
+        "global-elite",
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "Global Elite",
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "Global Elite (MIT/Stanford/ETH)",
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797008810529_xgsoc4",
+      "title": "Software Engineer",
+      "company": "h2o.ai",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5984821232?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "H2O.ai is on a mission to democratize AI for Good. As the world’s leading agentic AI company, H2O.ai converges Generative and Predictive AI to help enterprises and public sector agencies develop purpo",
+      "type": "Full-time",
+      "postedAt": "2026-12-01T20:18:13Z",
+      "fetchedAt": "2026-12-11T17:06:50.529Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=h2oai.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008810529_ldpm6h",
+      "title": "Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "location": "Richmond Town, Bangalore",
+      "salary": "₹100K – ₹4600K",
+      "url": "https://www.adzuna.in/details/5988436810?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Typically 3-5 years of software engineering experience, or equivalent practical experience. Were open to candidates with different experience levels who can demonstrate relevant skills. Experience bui",
+      "type": "Full-time",
+      "postedAt": "2026-12-04T00:27:57Z",
+      "fetchedAt": "2026-12-11T17:06:50.529Z",
+      "opportunityType": "job",
+      "companyLogo": "/assets/logos/mit.svg",
+      "companyTier": "research-institutes",
+      "companyTierLabel": "Elite Research Institutes & Universities",
+      "companyTierBadge": "Elite Research Lab",
+      "companyTierIcon": "landmark",
+      "companyTierColor": "#7c3aed",
+      "companyTierBg": "rgba(124, 58, 237, 0.1)",
+      "companyTierBorder": "rgba(124, 58, 237, 0.3)",
+      "educationTags": [
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008810529_kptk14",
+      "title": "Software Engineer",
+      "company": "Tekwissen India",
+      "location": "India",
+      "salary": "₹29K – ₹2880K",
+      "url": "https://www.adzuna.in/details/5993596775?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Overview TekWissen Group is a workforce management provider throughout India and many other countries in the world. The below job opportunity is to one of our clients who is a leading industrial techn",
+      "type": "Full-time",
+      "postedAt": "2026-12-08T00:28:51Z",
+      "fetchedAt": "2026-12-11T17:06:50.529Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=tekwissenindia.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008812969_fnfy57",
+      "title": "AI Developer",
+      "company": "embIND Embitel Technologies",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5998147100?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "About the Company Embitel Technologies is a Volkswagen AG (VW) Group Company. VW is a German multinational automotive manufacturing corporation headquartered in Wolfsburg, Germany. VW is one of the wo",
+      "type": "Full-time",
+      "postedAt": "2026-12-10T22:31:24Z",
+      "fetchedAt": "2026-12-11T17:06:52.969Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=embindembiteltechnologies.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797008815235_ocyn5y",
+      "title": "Full Stack Developer",
+      "company": "Weekday AI",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5996371818?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "'   :   -   (  -. ) Experience: 4 yrs Location: Goa As a Full Stack Developer, you will build and maintain responsive web applications using Next.js, React.js, Python, JavaScript, TypeScript, a",
+      "type": "Full-time",
+      "postedAt": "2026-12-10T00:09:00Z",
+      "fetchedAt": "2026-12-11T17:06:55.235Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=weekdayai.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008815235_o2fklr",
+      "title": "Full Stack Developer",
+      "company": "Apna",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5670538431?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "We are looking for a passionate Full Stack Software Developer with strong experience in building scalable web applications. The ideal candidate should be comfortable working across both frontend and b",
+      "type": "Full-time",
+      "postedAt": "2026-03-18T15:48:35Z",
+      "fetchedAt": "2026-12-11T17:06:55.235Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=apna.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008815235_f62mpz",
+      "title": "Full Stack Developer",
+      "company": "SMARTER START SOLUTIONS PVT LTD",
+      "location": "Goregaon East, Mumbai",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5970900950?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "SmarterStart (smarterstart.in) is an AI-first workforce and compliance platform for India's frontline — We help organizations hire, train and supervise frontline workforce at scale: skill assessments",
+      "type": "Full-time",
+      "postedAt": "2026-11-19T06:42:28Z",
+      "fetchedAt": "2026-12-11T17:06:55.235Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=smarterstartsolutionspvtltd.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797008817586_g7kpki",
+      "title": "MGR II ENTERPRISE ARCHITECTURE",
+      "company": "TE Connectivity",
+      "location": "Bangalore, Karnataka",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5998657674?se=iqxIRIX18RGZ4fgIh98yOg&utm_medium=api&utm_source=440a82d2&v=5524F7270567A468F9BF41188B06B301D53E6B11",
+      "source": "adzuna",
+      "snippet": "This job is with TE Connectivity, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. At TE, you",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T05:03:44Z",
+      "fetchedAt": "2026-12-11T17:06:57.586Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=teconnectivity.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008817586_3a6hay",
+      "title": "Senior Specialist, Product Success – Forecasting Products",
+      "company": "MSD",
+      "location": "Hyderabad, Telangana",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5996304531?se=iqxIRIX18RGZ4fgIh98yOg&utm_medium=api&utm_source=440a82d2&v=E167C8384437A402519EACA99C5577D37B90FCF7",
+      "source": "adzuna",
+      "snippet": "This job is with MSD, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Job Description The Op",
+      "type": "Full-time",
+      "postedAt": "2026-12-09T23:02:49Z",
+      "fetchedAt": "2026-12-11T17:06:57.586Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=msd.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008817586_pmkq4k",
+      "title": "Data Scientist - Data Science  GenAl",
+      "company": "UptimeAI",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5838428692?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Data Scientist About UptimeAI: UptimeAI provides AI reasoning agents that help industrial operations teams make goal-oriented, real-time decisions. Industrial facilities are rich in data but constrain",
+      "type": "Full-time",
+      "postedAt": "2026-08-12T20:39:41Z",
+      "fetchedAt": "2026-12-11T17:06:57.586Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=uptimeai.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008817587_30t6jn",
+      "title": "Sr. Data Scientist, Data Science",
+      "company": "Cardinal Health",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5994801567?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Senior Data/Machine Learning Scientist Headquartered in Dublin, Ohio, Cardinal Health, Inc. (NYSE: CAH) is a global, integrated healthcare services and products company connecting patients, providers,",
+      "type": "Full-time",
+      "postedAt": "2026-12-08T22:25:53Z",
+      "fetchedAt": "2026-12-11T17:06:57.587Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=cardinalhealth.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797008817587_637u6m",
+      "title": "Data Scientist",
+      "company": "Zorba Consulting India",
+      "location": "India",
+      "salary": "₹500K – ₹2500K",
+      "url": "https://www.adzuna.in/details/5998961276?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "About the Opportunity - Sigmoid Analytics is a leading Data solutions company backed by Sequoia Capital, offering end-to-end data value chain solutions across Data Science, Data Engineering, and Data",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T09:49:41Z",
+      "fetchedAt": "2026-12-11T17:06:57.587Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=zorbaconsultingindia.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797008826175_cvjxeq",
+      "title": "Undergrad Intern Commercial Data Science",
+      "company": "Amgen",
+      "location": "Hyderabad, Telangana",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5999920199?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Career Category Operations Job Description Amgen harnesses the best of biology and technology to fight the world’s toughest diseases, and make people’s lives easier, fuller and longer. We discover, de",
+      "type": "Internship",
+      "postedAt": "2026-12-11T22:21:23Z",
+      "fetchedAt": "2026-12-11T17:07:06.175Z",
+      "opportunityType": "internship",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=amgen.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "remotive_1797008800502_72rc1m",
+      "title": "Inside Sales Contractor",
+      "company": "Credit Wellness, LLC",
+      "location": "Worldwide",
+      "salary": "OTE $25k - $35k",
+      "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540",
+      "source": "remotive",
+      "snippet": "About Us\nWe are a financial services start up focusing on helping to improve consumer credit profiles. We are currently seeking KPI driven sales representatives looking to earn up to 45K in their firs",
+      "type": "full-time",
+      "postedAt": "2026-12-08T21:48:02",
+      "fetchedAt": "2026-12-11T17:06:40.502Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=cred.club&sz=128",
+      "companyTier": "startups",
+      "companyTierLabel": "High-Growth Startups",
+      "companyTierBadge": "High-Growth Startup",
+      "companyTierIcon": "trending-up",
+      "companyTierColor": "#059669",
+      "companyTierBg": "rgba(5, 150, 105, 0.1)",
+      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "top-asian"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Top Asian"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Top Asian (NUS/NTU)"
+      ]
+    },
+    {
+      "id": "remotive_1797008800504_3r35i7",
+      "title": "Tier III Service Desk Engineer",
+      "company": "Unio Digital",
+      "location": "Worldwide",
+      "salary": null,
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "source": "remotive",
+      "snippet": "Unió Digital is an Arizona-based managed service provider (MSP) delivering Managed IT Services, Low Voltage Cabling, Access Control, Video Surveillance, and Intrusion Services. We believe technology s",
+      "type": "full-time",
+      "postedAt": "2026-12-07T01:10:52",
+      "fetchedAt": "2026-12-11T17:06:40.504Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=uniodigital.com&sz=128",
+      "companyTier": "startups",
+      "companyTierLabel": "High-Growth Startups",
+      "companyTierBadge": "High-Growth Startup",
+      "companyTierIcon": "trending-up",
+      "companyTierColor": "#059669",
+      "companyTierBg": "rgba(5, 150, 105, 0.1)",
+      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "top-asian"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Top Asian"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Top Asian (NUS/NTU)"
+      ]
+    },
+    {
+      "id": "remotive_1797008800504_29fwwu",
+      "title": "Freelance Writer",
+      "company": "IAPWE",
+      "location": "Worldwide",
+      "salary": "$50-$75 /hour",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+      "source": "remotive",
+      "snippet": "Our organization is seeking content writers to create articles and blog posts on a variety of topics.\n \nThe rate of pay is $20 per 100 words (this comes out to approximately $100 per article or $50 pe",
+      "type": "freelance",
+      "postedAt": "2026-12-04T16:53:08",
+      "fetchedAt": "2026-12-11T17:06:40.504Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=iapwe.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "remotive_1797008800504_iawf3c",
+      "title": "Freelance Copywriter",
+      "company": "Coalition Technologies",
+      "location": "Worldwide",
+      "salary": "$20k -$35k",
+      "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+      "source": "remotive",
+      "snippet": "CT Marketing Agency is seeking skilled Freelance Copywriters to write high-quality, SEO-driven content for eCommerce and lead generation websites. This is a freelance, project-based writing role.\n \nTh",
+      "type": "freelance",
+      "postedAt": "2026-12-02T20:02:27",
+      "fetchedAt": "2026-12-11T17:06:40.504Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=coalitiontechnologies.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "remotive_1797008800505_gdl93g",
+      "title": "Tech Lead Full-Stack Rails Engineer",
+      "company": "Mitre Media",
+      "location": "USA, Canada, USA timezones",
+      "salary": "$170k - $200k",
+      "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746",
+      "source": "remotive",
+      "snippet": "About Mitre Media\nMitre Media is redefining FinTech with AI-driven tools that empower millions of investors. Our portfolio, including Dividend.com and MutualFunds.com, leverages LLMs to deliver novel",
+      "type": "full-time",
+      "postedAt": "2026-11-14T20:33:53",
+      "fetchedAt": "2026-12-11T17:06:40.505Z",
+      "opportunityType": "job",
+      "companyLogo": "/assets/logos/mit.svg",
+      "companyTier": "research-institutes",
+      "companyTierLabel": "Elite Research Institutes & Universities",
+      "companyTierBadge": "Elite Research Lab",
+      "companyTierIcon": "landmark",
+      "companyTierColor": "#7c3aed",
+      "companyTierBg": "rgba(124, 58, 237, 0.1)",
+      "companyTierBorder": "rgba(124, 58, 237, 0.3)",
+      "educationTags": [
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "remotive_1797008800505_fzkynp",
+      "title": "Remote Office Assistant",
+      "company": "Coalition Technologies",
+      "location": "Worldwide",
+      "salary": "$35,3k- $52k",
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+      "source": "remotive",
+      "snippet": "Coalition Technologies is seeking a reliable, detail-oriented, and highly organized Remote Office Assistant to support administrative, bookkeeping, billing, reporting, data entry, and internal operati",
+      "type": "Internship",
+      "postedAt": "2026-11-11T20:17:48",
+      "fetchedAt": "2026-12-11T17:06:40.505Z",
+      "opportunityType": "internship",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=coalitiontechnologies.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "remotive_1797008800505_gmwqxl",
+      "title": "Senior Data Engineer",
+      "company": "Lemon.io",
+      "location": "LATAM, Europe, USA, Canada, APAC",
+      "salary": null,
+      "url": "https://remotive.com/remote-jobs/data/senior-data-engineer-2091137",
+      "source": "remotive",
+      "snippet": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 compan",
+      "type": "full-time",
+      "postedAt": "2026-11-11T18:39:59",
+      "fetchedAt": "2026-12-11T17:06:40.505Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=lemonio.com&sz=128",
+      "companyTier": "startups",
+      "companyTierLabel": "High-Growth Startups",
+      "companyTierBadge": "High-Growth Startup",
+      "companyTierIcon": "trending-up",
+      "companyTierColor": "#059669",
+      "companyTierBg": "rgba(5, 150, 105, 0.1)",
+      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "top-asian"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Top Asian"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Top Asian (NUS/NTU)"
+      ]
+    },
+    {
+      "id": "remotive_1797008800505_fpyudf",
+      "title": "Senior React Full-stack Developer",
+      "company": "Lemon.io",
+      "location": "LATAM, Europe, USA, Canada, APAC",
+      "salary": null,
+      "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091136",
+      "source": "remotive",
+      "snippet": "Lemon.io helps companies in the US and Europe hire experienced engineers, from funded startups to teams like Klarna, Retool, and Pinterest. We’ve been doing this since 2015, and more than 1,500 compan",
+      "type": "full-time",
+      "postedAt": "2026-11-10T14:25:05",
+      "fetchedAt": "2026-12-11T17:06:40.505Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=lemonio.com&sz=128",
+      "companyTier": "startups",
+      "companyTierLabel": "High-Growth Startups",
+      "companyTierBadge": "High-Growth Startup",
+      "companyTierIcon": "trending-up",
+      "companyTierColor": "#059669",
+      "companyTierBg": "rgba(5, 150, 105, 0.1)",
+      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "top-asian"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Top Asian"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Top Asian (NUS/NTU)"
+      ]
+    },
+    {
       "id": "adzuna_1796479596113_96zpch",
       "title": "Software Engineer",
       "company": "Morningstar",
@@ -15996,825 +16819,14 @@
       ],
       "companyLogo": "https://www.google.com/s2/favicons?domain=moodys.com&sz=128",
       "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102681250_cx1i4v",
-      "title": "Back End Developer - Python, AI",
-      "company": "RiVi Consulting Group L.L.C",
-      "location": "Hyderabad, Telangana",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5870528638?se=dLT_XJ2t8RGhuNWSbLs-Ng&utm_medium=api&utm_source=440a82d2&v=7664396590429B884CE412A272A075DB0CA264EE",
-      "source": "adzuna",
-      "snippet": "Overview We are looking for an engineer to help scale our backend infrastructure and deepen our agentic capabilities. This individual will not just be wrapping APIs; they will be building the memory l",
-      "type": "Full-time",
-      "postedAt": "2026-09-04T16:58:20Z",
-      "fetchedAt": "2026-09-11T04:58:01.250Z",
-      "companyTier": "mnc-it",
-      "companyTierLabel": "MNCs & IT Services",
-      "companyTierBadge": "MNC / IT Services",
-      "companyTierColor": "#475569",
-      "companyTierBg": "rgba(71, 85, 105, 0.1)",
-      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=riviconsultinggroupllc.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102681250_y6wkuk",
-      "title": "Gen AI / LLM Backend Developer - 2 to 5 Years",
-      "company": "AIMLEAP",
-      "location": "Ahmedabad, Gujarat",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5864423026?se=dLT_XJ2t8RGhuNWSbLs-Ng&utm_medium=api&utm_source=440a82d2&v=596853EB05A3DAAED83DFC4A70B50EDA62C7EFD4",
-      "source": "adzuna",
-      "snippet": "Company Description AIMLEAP is a global technology consulting company specializing in full-stack development and advanced AI-driven solutions. With over 14 years of experience, AIMLEAP has co-created",
-      "type": "Full-time",
-      "postedAt": "2026-09-01T16:20:05Z",
-      "fetchedAt": "2026-09-11T04:58:01.250Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=aimleap.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102681250_ugxep5",
-      "title": "Business Development Manager – AI Products & Services",
-      "company": "NetZeroX AI",
-      "location": "Noida, Ghaziabad",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5862113433?se=dLT_XJ2t8RGhuNWSbLs-Ng&utm_medium=api&utm_source=440a82d2&v=70FCF0E69D7B938F333F1AC52D4E7B1E613CF9A7",
-      "source": "adzuna",
-      "snippet": "NetZeroX AI is looking for an experienced, independent, and revenue-focused Business Development Manager to drive the commercial growth of our AI tools, professional Upskilling programs, corporate tra",
-      "type": "Full-time",
-      "postedAt": "2026-08-30T16:10:13Z",
-      "fetchedAt": "2026-09-11T04:58:01.250Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=netzeroxai.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102681250_ystlnp",
-      "title": "Business Development Manager – AI Intelligence & Strategic Partnerships",
-      "company": "Maha AI l Fin AI I Fin100X.AI Pvt. Ltd",
-      "location": "Mumbai, Maharashtra",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5852036616?se=dLT_XJ2t8RGhuNWSbLs-Ng&utm_medium=api&utm_source=440a82d2&v=4545A3A7E224FEE441C4367C8D557C72E46717F8",
-      "source": "adzuna",
-      "snippet": "Location: Mumbai Company: FIN100X.AI PRIVATE LIMITED Platforms: Fin AI | Maha AI Experience: 5–10 Years Work Mode: Mumbai-based | Stakeholder-facing role We are looking for a Business Development Mana",
-      "type": "Full-time",
-      "postedAt": "2026-08-22T09:33:33Z",
-      "fetchedAt": "2026-09-11T04:58:01.250Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=mahaailfinaiifin100xaipvtltd.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102681250_0fvw20",
-      "title": "Service Development Manager – AI Data Structuring & Readiness",
-      "company": "Elsevier",
-      "location": "Chennai, Tamil Nadu",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5785772347?se=dLT_XJ2t8RGhuNWSbLs-Ng&utm_medium=api&utm_source=440a82d2&v=3A5CE639D8984DBF6979F81DE9211605FAFB0110",
-      "source": "adzuna",
-      "snippet": "This job is with Elsevier, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Product Dev Sppt",
-      "type": "Full-time",
-      "postedAt": "2026-07-03T00:54:24Z",
-      "fetchedAt": "2026-09-11T04:58:01.250Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=elsevier.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682120_i1bue5",
-      "title": "Senior Full Stack Developer ( PHP -Laravel )",
-      "company": "Ekshvaku Tech Innovations",
-      "location": "Hyderabad, Telangana",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5876872239?se=wmCCXZ2t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=360586C37768D7A0C1CE5429EA80433812F19FD4",
-      "source": "adzuna",
-      "snippet": "Senior Full Stack Developer — B2B Pipeline About the Role We are looking for a Senior Full Stack Developer to take technical ownership of key capabilities within our B2B SaaS platform and partner pipe",
-      "type": "Full-time",
-      "postedAt": "2026-09-09T14:45:47Z",
-      "fetchedAt": "2026-09-11T04:58:02.120Z",
-      "companyTier": "startups",
-      "companyTierLabel": "High-Growth Startups",
-      "companyTierBadge": "Top Startup",
-      "companyTierColor": "#059669",
-      "companyTierBg": "rgba(5, 150, 105, 0.1)",
-      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Top Asian (NUS/NTU)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=ekshvakutechinnovations.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682120_mrl1ja",
-      "title": "Senior Software Engineer - Full Stack Development",
-      "company": "Kyndryl",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5859162328?se=wmCCXZ2t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=51CE8D814EEEDB76D0F82B95CE74226A56477874",
-      "source": "adzuna",
-      "snippet": "This job is with Kyndryl, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Who We Are At Kynd",
-      "type": "Full-time",
-      "postedAt": "2026-08-28T08:11:30Z",
-      "fetchedAt": "2026-09-11T04:58:02.120Z",
-      "companyTier": "mnc-it",
-      "companyTierLabel": "MNCs & IT Services",
-      "companyTierBadge": "MNC / IT Services",
-      "companyTierColor": "#475569",
-      "companyTierBg": "rgba(71, 85, 105, 0.1)",
-      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=kyndryl.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682120_xi9168",
-      "title": "Senior Technology Delivery - Full-Stack Developer (MERN)",
-      "company": "Capco",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5837139563?se=wmCCXZ2t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=2F3B735D6367BFFDD846B70449342B99B23D8C34",
-      "source": "adzuna",
-      "snippet": "This job is with Capco, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Job Title: Full stac",
-      "type": "Full-time",
-      "postedAt": "2026-08-12T01:59:38Z",
-      "fetchedAt": "2026-09-11T04:58:02.120Z",
-      "companyTier": "mnc-it",
-      "companyTierLabel": "MNCs & IT Services",
-      "companyTierBadge": "MNC / IT Services",
-      "companyTierColor": "#475569",
-      "companyTierBg": "rgba(71, 85, 105, 0.1)",
-      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=capco.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682120_a5ocq4",
-      "title": "Full Stack Developer - WordPress / PHP / Next.js",
-      "company": "FLAME University",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5867716739?se=wmCCXZ2t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=8784C2F3A8941D7A756453F94A88433030EFFF26",
-      "source": "adzuna",
-      "snippet": "Role Overview We are looking for a Full Stack Developer with strong experience in WordPress, PHP and modern front-end technologies including Next.js / React . The candidate will be responsible for dev",
-      "type": "Full-time",
-      "postedAt": "2026-09-03T04:28:20Z",
-      "fetchedAt": "2026-09-11T04:58:02.120Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=flame.edu.in&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682979_uveya8",
-      "title": "Data Scientist",
-      "company": "Systems Limited",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5870860105?se=DNoEXp2t8RG-boIJ1Sof9g&utm_medium=api&utm_source=440a82d2&v=041E8BBBEFDD78E4FECCEA865C56F5F540601DF7",
-      "source": "adzuna",
-      "snippet": "We are looking for an experienced Data Scientist to build, evaluate, and productionize predictive and intelligent models across ML, deep learning, NLP, and computer vision. The role focuses on develop",
-      "type": "Full-time",
-      "postedAt": "2026-09-04T22:29:42Z",
-      "fetchedAt": "2026-09-11T04:58:02.979Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "/assets/logos/mit.svg",
-      "opportunityType": "job",
-      "logo": "/assets/logos/mit.svg"
-    },
-    {
-      "id": "adzuna_1789102682980_zjj3k7",
-      "title": "Data Scientist",
-      "company": "Tata Consultancy Services",
-      "location": "Chennai, Tamil Nadu",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5876016078?se=DNoEXp2t8RG-boIJ1Sof9g&utm_medium=api&utm_source=440a82d2&v=076A6D8BF6D1FAB77910335EA1D3406F73F06FDC",
-      "source": "adzuna",
-      "snippet": "Role  Data Scientist Required Technical Skill Set Good understanding of machine learning including with extensive hands-on experience in model building using libraries like scikit-learn etc. Knowledge",
-      "type": "Full-time",
-      "postedAt": "2026-09-09T01:04:05Z",
-      "fetchedAt": "2026-09-11T04:58:02.980Z",
-      "companyTier": "mnc-it",
-      "companyTierLabel": "MNCs & IT Services",
-      "companyTierBadge": "MNC / IT Services",
-      "companyTierColor": "#475569",
-      "companyTierBg": "rgba(71, 85, 105, 0.1)",
-      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=tcs.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682980_5zxj8s",
-      "title": "Data Scientist",
-      "company": "Tricog Health",
-      "location": "Bangalore, Karnataka",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5865291446?se=DNoEXp2t8RG-boIJ1Sof9g&utm_medium=api&utm_source=440a82d2&v=A9D77535171E8EAD7E7898B67A7ADC8ED3D07410",
-      "source": "adzuna",
-      "snippet": "The Role: We are looking for a curious and passionate Data Scientist to join our high-impact team. You’ll work directly on AI models that analyse cardiac data and further save life. This role offers t",
-      "type": "Full-time",
-      "postedAt": "2026-09-02T02:23:17Z",
-      "fetchedAt": "2026-09-11T04:58:02.980Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=tricog.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682980_uaflx2",
-      "title": "Data Scientist",
-      "company": "FundsIndia",
-      "location": "Bangalore, Karnataka",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5864421852?se=DNoEXp2t8RG-boIJ1Sof9g&utm_medium=api&utm_source=440a82d2&v=B14397ACDCB08B208F430919C7533F7706A5B12A",
-      "source": "adzuna",
-      "snippet": "Position: Data Scientist Experience: 3 – 4 Years Location: Bangalore About The Opportunity We are looking for a Data Scientist to help us see those patterns earlier: which investors need a nudge, whic",
-      "type": "Full-time",
-      "postedAt": "2026-09-01T16:19:47Z",
-      "fetchedAt": "2026-09-11T04:58:02.980Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=fundsindia.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102682980_1rbbqj",
-      "title": "Data Scientist",
-      "company": "Recro",
-      "location": "Bangalore, Karnataka",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5870863099?se=DNoEXp2t8RG-boIJ1Sof9g&utm_medium=api&utm_source=440a82d2&v=7D51AD5A5C6AA7359E9AC0D9016988CEA1458AD0",
-      "source": "adzuna",
-      "snippet": "Data Scientist  Bangalore |  3 Years Experience Role Overview Looking for a Data Scientist with strong expertise in Machine Learning, Python, SQL, and Optimization to build scalable, production-ready",
-      "type": "Full-time",
-      "postedAt": "2026-09-04T22:30:21Z",
-      "fetchedAt": "2026-09-11T04:58:02.980Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=recro.io&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102683833_zze99p",
-      "title": "Frontend Developer",
-      "company": "Syce.ai",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5875419319?se=ppGFXp2t8RGWn_T67fT_Ug&utm_medium=api&utm_source=440a82d2&v=89FBD656B62E093E7362888D694A5BE9CDB6A8BF",
-      "source": "adzuna",
-      "snippet": "Full Stack AI Engineer Company: Syce Location: Remote / Hybrid Employment: Full-time About the Role Syce is looking for a Full Stack AI Engineer to join our engineering team and help build modern AI-p",
-      "type": "Full-time",
-      "postedAt": "2026-09-08T14:39:56Z",
-      "fetchedAt": "2026-09-11T04:58:03.833Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=syceai.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102683833_3cfip2",
-      "title": "Frontend Developer",
-      "company": "Itvedant Education Pvt. Ltd.",
-      "location": "Thane, Maharashtra",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5875602892?se=ppGFXp2t8RGWn_T67fT_Ug&utm_medium=api&utm_source=440a82d2&v=D673FCACAF7C3FE52D8E7FB343A4F32992C407A0",
-      "source": "adzuna",
-      "snippet": "Job Introduction: We are looking for a skilled Web Application Developer to build and optimize responsive web applications using HTML, CSS, JavaScript, Bootstrap, and PHP, with strong expertise in UI",
-      "type": "Full-time",
-      "postedAt": "2026-09-08T18:43:04Z",
-      "fetchedAt": "2026-09-11T04:58:03.833Z",
-      "companyTier": "startups",
-      "companyTierLabel": "High-Growth Startups",
-      "companyTierBadge": "Top Startup",
-      "companyTierColor": "#059669",
-      "companyTierBg": "rgba(5, 150, 105, 0.1)",
-      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Top Asian (NUS/NTU)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=itvedant.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102683833_igqfqt",
-      "title": "Frontend Developer",
-      "company": "Codewalla",
-      "location": "Chennai, Tamil Nadu",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5864435154?se=ppGFXp2t8RGWn_T67fT_Ug&utm_medium=api&utm_source=440a82d2&v=7DB3FEA14487D54DF3F8A713A7CA79993A3B9760",
-      "source": "adzuna",
-      "snippet": "Role Overview: We are looking for a Front-End Developer with expertise in React and Next.js to build scalable, high-performance web applications. The ideal candidate is passionate about modern web tec",
-      "type": "Full-time",
-      "postedAt": "2026-09-01T16:22:16Z",
-      "fetchedAt": "2026-09-11T04:58:03.833Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=codewalla.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102683833_6zy9ew",
-      "title": "Frontend Developer",
-      "company": "Luxoft",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5867265386?se=ppGFXp2t8RGWn_T67fT_Ug&utm_medium=api&utm_source=440a82d2&v=9E5F0975545404A475C6C866D307B505570B1D50",
-      "source": "adzuna",
-      "snippet": "About the Role The role will contribute to building modern user interfaces, including user-facing front-end journeys, workflows, validation screens, navigation patterns, and integration experiences. T",
-      "type": "Full-time",
-      "postedAt": "2026-09-02T21:45:51Z",
-      "fetchedAt": "2026-09-11T04:58:03.833Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=luxoft.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102683833_ldvwsq",
-      "title": "Lead Frontend Developer",
-      "company": "Optimus Fintech",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5864439848?se=ppGFXp2t8RGWn_T67fT_Ug&utm_medium=api&utm_source=440a82d2&v=17D426B199890E034496554F3915728EEDA693D2",
-      "source": "adzuna",
-      "snippet": "Job Title: Lead Frontend Developer (ReactJS) Location: Pune, Maharashtra Experience: 10 Years Employment Type: Full-Time About the Role: We are looking for an experienced Lead Frontend Developer to dr",
-      "type": "Full-time",
-      "postedAt": "2026-09-01T16:22:59Z",
-      "fetchedAt": "2026-09-11T04:58:03.833Z",
-      "companyTier": "startups",
-      "companyTierLabel": "High-Growth Startups",
-      "companyTierBadge": "Top Startup",
-      "companyTierColor": "#059669",
-      "companyTierBg": "rgba(5, 150, 105, 0.1)",
-      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Top Asian (NUS/NTU)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=optimusfintech.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102684746_7uic27",
-      "title": "AWS DevOps (Cloud Security ,Cloud Networking) Engineer",
-      "company": "Tata Consultancy Services",
-      "location": "Noida, Ghaziabad",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5864440094?se=-vgUX52t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=F87326EE9D1F2D3905B4937AE4EAC96A6B013307",
-      "source": "adzuna",
-      "snippet": "Greetings from Tata Consultancy Services! Join us and be part of TCS's AI Cloud transformation journey! About the Unit: TCS Cloud is accelerating the shift to an AI-powered, cloud-first future. As a s",
-      "type": "Full-time",
-      "postedAt": "2026-09-01T16:23:01Z",
-      "fetchedAt": "2026-09-11T04:58:04.746Z",
-      "companyTier": "mnc-it",
-      "companyTierLabel": "MNCs & IT Services",
-      "companyTierBadge": "MNC / IT Services",
-      "companyTierColor": "#475569",
-      "companyTierBg": "rgba(71, 85, 105, 0.1)",
-      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=tcs.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102684746_wntm12",
-      "title": "AWS Cloud Operations & Support - Engineer",
-      "company": "Sonata Software",
-      "location": "Bangalore, Karnataka",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5867036080?se=-vgUX52t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=A7C91441572745817EF9D2D7302F8B32CA045427",
-      "source": "adzuna",
-      "snippet": "Mandatory Skills Cloud Infrastructure,Cloud Operations Engineer,AWS,Cloud Administrator We are seeking a CloudOps Engineer to ensure the stability, performance, and cost efficiency of our AWS Infrastr",
-      "type": "Full-time",
-      "postedAt": "2026-09-02T16:42:42Z",
-      "fetchedAt": "2026-09-11T04:58:04.746Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=sonatasoftware.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102684746_dfucjp",
-      "title": "Cloud Product Support Engineer | Bangalore",
-      "company": "AionNimbius",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5870859104?se=-vgUX52t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=45FB44239B75F577E8879F8AA0F7D8489EE69A82",
-      "source": "adzuna",
-      "snippet": "We are looking for a Product Support Engineer to join our team in Bangalore. This role is ideal for someone with 1–2 years of experience who enjoys troubleshooting technical issues, working with cross",
-      "type": "Full-time",
-      "postedAt": "2026-09-04T22:29:20Z",
-      "fetchedAt": "2026-09-11T04:58:04.746Z",
-      "companyTier": "startups",
-      "companyTierLabel": "High-Growth Startups",
-      "companyTierBadge": "Top Startup",
-      "companyTierColor": "#059669",
-      "companyTierBg": "rgba(5, 150, 105, 0.1)",
-      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Top Asian (NUS/NTU)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=aionnimbius.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102684746_bk2ufh",
-      "title": "Senior Java Backend Engineer (Cloud & Distributes Systems)",
-      "company": "Bridge AI",
-      "location": "India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5864426185?se=-vgUX52t8RG8TYGIYVr4FA&utm_medium=api&utm_source=440a82d2&v=CFC5B4C5EB5A776C427EF03C4A109ECB0CF777C1",
-      "source": "adzuna",
-      "snippet": "We are looking for a visionary Senior Java Developer to spearhead the development of high-throughput, cloud-native backend systems. In this role, you will go beyond simple coding to architect resilien",
-      "type": "Full-time",
-      "postedAt": "2026-09-01T16:20:43Z",
-      "fetchedAt": "2026-09-11T04:58:04.746Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=bridgeai.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102685539_5gxwjh",
-      "title": "Program Manager",
-      "company": "Bennett Coleman & Co. Ltd.",
-      "location": "Delhi, India",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5876872464?se=-sGRX52t8RGWn_T67fT_Ug&utm_medium=api&utm_source=440a82d2&v=D77726D78D1671B547E46515F8DDF6154D02E2AF",
-      "source": "adzuna",
-      "snippet": "About the Organisation The Times of India is the flagship publication of Bennett, Coleman & Co. Ltd. It is the world’s largest English broadsheet daily newspaper and covers a wide range of news intere",
-      "type": "Full-time",
-      "postedAt": "2026-09-09T14:46:25Z",
-      "fetchedAt": "2026-09-11T04:58:05.539Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=bennettcolemancoltd.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102685539_djdpu1",
-      "title": "Principal Engineer – Static Timing Analysis (STA)",
-      "company": "TYLsemi",
-      "location": "Bangalore, Karnataka",
-      "salary": null,
-      "url": "https://www.adzuna.in/details/5856679220?utm_medium=api&utm_source=440a82d2",
-      "source": "adzuna",
-      "snippet": "Role Overview We are seeking a highly experienced Principal Engineer – STA to lead timing analysis and signoff activities for advanced ASIC/SOC designs. The role requires deep expertise in static timi",
-      "type": "Full-time",
-      "postedAt": "2026-08-26T16:05:17Z",
-      "fetchedAt": "2026-09-11T04:58:05.539Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=tylsemi.com&sz=128",
-      "opportunityType": "job"
     }
   ],
   "jobsMeta": {
-    "lastFetchedAt": "2026-12-05T14:07:10.690Z",
-    "totalFetched": 541,
+    "lastFetchedAt": "2026-12-11T17:07:08.348Z",
+    "totalFetched": 566,
     "providers": {
-      "adzuna": 2153,
-      "remotive": 1234
+      "adzuna": 2264,
+      "remotive": 1286
     }
   },
   "certificates": [

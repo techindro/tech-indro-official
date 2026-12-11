@@ -229,13 +229,19 @@
             right: 0;
             width: 360px;
             max-width: 90vw;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
             border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            z-index: 9999;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+            z-index: 99999;
             overflow: hidden;
             animation: fadeInSlide 0.2s ease forwards;
+        }
+        [data-theme="dark"] .notification-dropdown-panel {
+            background: #1e293b;
+            color: #f8fafc;
+            border-color: #334155;
         }
         .notification-dropdown-panel.show {
             display: block;

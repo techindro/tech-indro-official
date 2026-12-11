@@ -7129,7 +7129,7 @@ let INSPIRO_PEERS = [
         name: "Bittu Kumar",
         role: "Bittu-Chittu Coding Explorer",
         college: "Tech Indro Academy",
-        avatar: "assets/motu-character.jpg",
+        avatar: "assets/bittu-character.jpg",
         status: "online",
         lastSeen: "Online now",
         program: "Bite-Sized Coding Quest",
@@ -7258,7 +7258,7 @@ async def robust_client_ping(service_url: str, retries: int = 5):
         id: "post_3",
         author: {
             name: "Bittu Kumar",
-            avatar: "assets/motu-character.jpg",
+            avatar: "assets/bittu-character.jpg",
             role: "Gamified Coding Champ",
             college: "Tech Indro Academy",
             peerId: "peer_bittu"
@@ -7764,7 +7764,7 @@ const NEWS_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 
 async function fetchGoogleNewsTopic(idPrefix, category, label, query) {
     try {
-        const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
+        const url = `https://news.google.com/rss/search?q=${encodeURIComponent(query + ' when:1d')}&hl=en-IN&gl=IN&ceid=IN:en`;
         const resp = await fetch(url, { signal: AbortSignal.timeout(5000) });
         if (!resp.ok) return null;
         const xml = await resp.text();
@@ -7795,11 +7795,11 @@ async function getDailyGoogleNewsNotifications() {
         return cachedNewsItems;
     }
     const results = await Promise.all([
-        fetchGoogleNewsTopic('gnews-tech-in', 'tech', 'Tech & AI (India)', 'technology AI startups India'),
-        fetchGoogleNewsTopic('gnews-tech-global', 'tech', 'Global Tech & AI', 'NVIDIA Google Amazon OpenAI Anthropic AI model'),
-        fetchGoogleNewsTopic('gnews-market-in', 'market', 'Indian Market (NSE/BSE)', 'NSE BSE Sensex Nifty stock market India'),
-        fetchGoogleNewsTopic('gnews-market-global', 'market', 'Global Markets', 'NASDAQ S&P 500 global stock market'),
-        fetchGoogleNewsTopic('gnews-ipo', 'ipo', 'IPO Watch', 'IPO stock market India global')
+        fetchGoogleNewsTopic('gnews-ai-chips', 'tech', 'AI Models & Chips', 'NVIDIA GPU HBM memory Anthropic OpenAI Amazon AI model'),
+        fetchGoogleNewsTopic('gnews-india-ai', 'tech', 'India AI & IT', 'IndiaAI mission semiconductor IT sector India'),
+        fetchGoogleNewsTopic('gnews-rbi-econ', 'market', 'Economy & RBI', 'RBI monetary policy India budget economy'),
+        fetchGoogleNewsTopic('gnews-global-econ', 'market', 'Global Tech & Markets', 'global economy semiconductor tech market'),
+        fetchGoogleNewsTopic('gnews-ipo', 'ipo', 'IPO Watch', 'Jio IPO Anthropic OpenAI tech IPO')
     ]);
     const valid = results.filter(Boolean);
     if (valid.length > 0) {
