@@ -4511,7 +4511,7 @@ app.post('/api/certificate/register', (req, res) => {
             aiScore: aiScore || '98.4%',
             issuer: 'Tech Indro Professional Education',
             signatories: [
-                { name: 'Shubham Patel', title: 'Founder & CEO, Tech Indro' },
+                { name: 'Shubham Patel', title: 'Founder & Lead Engineer, Tech Indro' },
                 { name: 'Sangharsh Singh', title: 'Dean of Academics, Tech Indro' }
             ],
             status: 'AUTHENTIC_VERIFIED',
@@ -4565,7 +4565,7 @@ app.get('/api/certificate/verify/:certId', (req, res) => {
                     status: 'AUTHENTIC_VERIFIED',
                     issuer: 'Tech Indro Professional Education',
                     signatories: [
-                        { name: 'Shubham Patel', title: 'Founder & CEO, Tech Indro' },
+                        { name: 'Shubham Patel', title: 'Founder & Lead Engineer, Tech Indro' },
                         { name: 'Sangharsh Singh', title: 'Dean of Academics, Tech Indro' }
                     ],
                     verifiedLedger: 'Tech Indro Academic Ledger'
@@ -4658,12 +4658,12 @@ function generateCertificateOgSvg({ certId, studentName, courseName, issueDate, 
     <text x="600" y="405" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#4B5563" text-anchor="middle">${escapeXml((() => { const raw = (issueDate || 'July 2026').trim(); return raw.toLowerCase().startsWith('in ') ? raw : `in ${raw}`; })())}</text>
 
     <!-- Dual Signatures Row with Dotted Lines -->
-    <!-- Left: Founder & CEO Shubham Patel -->
+    <!-- Left: Founder & Lead Engineer Shubham Patel -->
     <g transform="translate(260, 480)" text-anchor="middle">
         <text x="0" y="-14" class="cursive-sig" font-size="28" fill="#1F2937" font-weight="700">Shubham Patel</text>
         <line x1="-80" y1="0" x2="80" y2="0" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="2,3"/>
         <text x="0" y="16" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#111827">Shubham Patel</text>
-        <text x="0" y="30" font-family="'Inter', sans-serif" font-size="10.5" fill="#4B5563">Founder &amp; CEO</text>
+        <text x="0" y="30" font-family="'Inter', sans-serif" font-size="10.5" fill="#4B5563">Founder &amp; Lead Engineer</text>
         <text x="0" y="44" font-family="'Inter', sans-serif" font-size="10" fill="#6B7280">Tech Indro</text>
     </g>
 

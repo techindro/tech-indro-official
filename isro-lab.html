@@ -406,23 +406,29 @@
   img, video, iframe, canvas, svg { max-width: 100% !important; }
   @media (max-width: 768px) {
     .container { padding-left: 14px !important; padding-right: 14px !important; max-width: 100% !important; width: 100% !important; }
-    .hero { padding: 105px 0 42px !important; }
-    .hero-content { grid-template-columns: 1fr !important; gap: 1.75rem !important; }
-    .hero-text h1 { font-size: clamp(1.75rem, 7vw, 2.25rem) !important; line-height: 1.2 !important; }
+    header { padding: 0.6rem 0 !important; }
+    header nav { flex-wrap: nowrap !important; gap: 6px !important; }
+    header .nav-links { display: none !important; }
+    header .login-btn { padding: 6px 12px !important; font-size: 0.82rem !important; }
+    .hero { padding: 92px 0 40px !important; }
+    .hero-content { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+    .hero-text h1 { font-size: 1.9rem !important; line-height: 1.2 !important; }
     .hero-text h1 span { white-space: normal !important; }
-    .hero-subtitle { font-size: 0.98rem !important; }
-    .hero-stats { flex-wrap: wrap !important; gap: 1rem !important; }
+    .hero-subtitle { font-size: 0.95rem !important; margin-bottom: 1.25rem !important; }
+    .hero-stats { flex-wrap: nowrap !important; justify-content: space-between !important; gap: 0.5rem !important; margin-bottom: 1.25rem !important; }
     .hero-stat { border-right: none !important; padding-right: 0 !important; min-width: 0 !important; }
-    .hero-cta, .hero-actions { flex-wrap: wrap !important; gap: 10px !important; }
+    .hero-stat-number { font-size: 1.35rem !important; }
+    .hero-cta, .hero-actions { flex-wrap: wrap !important; gap: 8px !important; margin-top: 1.25rem !important; }
     .hero-cta a, .hero-cta button { white-space: normal !important; }
+    .hero-image > div { max-width: 100% !important; }
     [style*="min-width"] { min-width: 0 !important; }
     [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
     .adv-batch-grid, .features-grid, .footer-grid, .workspace, .hero-benefits-grid { grid-template-columns: 1fr !important; flex-direction: column !important; }
-    nav { flex-wrap: wrap !important; gap: 8px !important; }
     table { display: block !important; overflow-x: auto !important; max-width: 100% !important; }
     pre, code { white-space: pre-wrap !important; word-break: break-word !important; max-width: 100% !important; }
-    h1 { font-size: clamp(1.65rem, 6vw, 2.4rem) !important; }
-    h2 { font-size: clamp(1.35rem, 5vw, 1.9rem) !important; }
+    h1 { font-size: clamp(1.65rem, 6vw, 2.2rem) !important; }
+    h2 { font-size: clamp(1.3rem, 5vw, 1.85rem) !important; }
+    .floating-chat-widget { bottom: 14px !important; right: 14px !important; transform: scale(0.88); transform-origin: bottom right; }
   }
 </style>
     <!-- SEO Canonical, OpenGraph & Twitter Cards -->

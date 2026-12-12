@@ -1287,23 +1287,29 @@
   img, video, iframe, canvas, svg { max-width: 100% !important; }
   @media (max-width: 768px) {
     .container { padding-left: 14px !important; padding-right: 14px !important; max-width: 100% !important; width: 100% !important; }
-    .hero { padding: 105px 0 42px !important; }
-    .hero-content { grid-template-columns: 1fr !important; gap: 1.75rem !important; }
-    .hero-text h1 { font-size: clamp(1.75rem, 7vw, 2.25rem) !important; line-height: 1.2 !important; }
+    header { padding: 0.6rem 0 !important; }
+    header nav { flex-wrap: nowrap !important; gap: 6px !important; }
+    header .nav-links { display: none !important; }
+    header .login-btn { padding: 6px 12px !important; font-size: 0.82rem !important; }
+    .hero { padding: 92px 0 40px !important; }
+    .hero-content { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+    .hero-text h1 { font-size: 1.9rem !important; line-height: 1.2 !important; }
     .hero-text h1 span { white-space: normal !important; }
-    .hero-subtitle { font-size: 0.98rem !important; }
-    .hero-stats { flex-wrap: wrap !important; gap: 1rem !important; }
+    .hero-subtitle { font-size: 0.95rem !important; margin-bottom: 1.25rem !important; }
+    .hero-stats { flex-wrap: nowrap !important; justify-content: space-between !important; gap: 0.5rem !important; margin-bottom: 1.25rem !important; }
     .hero-stat { border-right: none !important; padding-right: 0 !important; min-width: 0 !important; }
-    .hero-cta, .hero-actions { flex-wrap: wrap !important; gap: 10px !important; }
+    .hero-stat-number { font-size: 1.35rem !important; }
+    .hero-cta, .hero-actions { flex-wrap: wrap !important; gap: 8px !important; margin-top: 1.25rem !important; }
     .hero-cta a, .hero-cta button { white-space: normal !important; }
+    .hero-image > div { max-width: 100% !important; }
     [style*="min-width"] { min-width: 0 !important; }
     [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
     .adv-batch-grid, .features-grid, .footer-grid, .workspace, .hero-benefits-grid { grid-template-columns: 1fr !important; flex-direction: column !important; }
-    nav { flex-wrap: wrap !important; gap: 8px !important; }
     table { display: block !important; overflow-x: auto !important; max-width: 100% !important; }
     pre, code { white-space: pre-wrap !important; word-break: break-word !important; max-width: 100% !important; }
-    h1 { font-size: clamp(1.65rem, 6vw, 2.4rem) !important; }
-    h2 { font-size: clamp(1.35rem, 5vw, 1.9rem) !important; }
+    h1 { font-size: clamp(1.65rem, 6vw, 2.2rem) !important; }
+    h2 { font-size: clamp(1.3rem, 5vw, 1.85rem) !important; }
+    .floating-chat-widget { bottom: 14px !important; right: 14px !important; transform: scale(0.88); transform-origin: bottom right; }
   }
 </style>
     <script type="application/ld+json">
@@ -1328,6 +1334,19 @@
           "@type": "WebSite",
           "name": "Tech Indro",
           "url": "https://techindro.com"
+        },
+        {
+          "@type": "ItemList",
+          "name": "Tech Indro Platform Services",
+          "itemListElement": [
+            { "@type": "SiteNavigationElement", "position": 1, "name": "Live Programs", "url": "https://techindro.com/programs.html" },
+            { "@type": "SiteNavigationElement", "position": 2, "name": "TSOC - TECH INDRO Season of Code", "url": "https://techindro.com/tsoc.html" },
+            { "@type": "SiteNavigationElement", "position": 3, "name": "JIVA Autonomous AI HR & Hiring", "url": "https://techindro.com/hiring.html" },
+            { "@type": "SiteNavigationElement", "position": 4, "name": "24/7 AI Mentor", "url": "https://techindro.com/ai-mentor.html" },
+            { "@type": "SiteNavigationElement", "position": 5, "name": "110+ AI Tools Directory", "url": "https://techindro.com/ai-tools.html" },
+            { "@type": "SiteNavigationElement", "position": 6, "name": "Inspiro P2P Developer Network", "url": "https://techindro.com/inspiro.html" },
+            { "@type": "SiteNavigationElement", "position": 7, "name": "Bittu & Chittu Gamified Coding", "url": "https://techindro.com/bittu.html" }
+          ]
         }
       ]
     }
@@ -1364,6 +1383,19 @@
           "@type": "WebSite",
           "name": "Tech Indro",
           "url": "https://techindro.com"
+        },
+        {
+          "@type": "ItemList",
+          "name": "Tech Indro Platform Services",
+          "itemListElement": [
+            { "@type": "SiteNavigationElement", "position": 1, "name": "Live Programs", "url": "https://techindro.com/programs.html" },
+            { "@type": "SiteNavigationElement", "position": 2, "name": "TSOC - TECH INDRO Season of Code", "url": "https://techindro.com/tsoc.html" },
+            { "@type": "SiteNavigationElement", "position": 3, "name": "JIVA Autonomous AI HR & Hiring", "url": "https://techindro.com/hiring.html" },
+            { "@type": "SiteNavigationElement", "position": 4, "name": "24/7 AI Mentor", "url": "https://techindro.com/ai-mentor.html" },
+            { "@type": "SiteNavigationElement", "position": 5, "name": "110+ AI Tools Directory", "url": "https://techindro.com/ai-tools.html" },
+            { "@type": "SiteNavigationElement", "position": 6, "name": "Inspiro P2P Developer Network", "url": "https://techindro.com/inspiro.html" },
+            { "@type": "SiteNavigationElement", "position": 7, "name": "Bittu & Chittu Gamified Coding", "url": "https://techindro.com/bittu.html" }
+          ]
         }
       ]
     }
@@ -3204,12 +3236,12 @@
 
                                         <!-- 8. Dual Signatures Row with Dotted Lines -->
                                         <div style="display: flex; justify-content: space-between; align-items: flex-end; padding: 0 16px;">
-                                            <!-- Left Signatory: Founder & CEO Shubham Patel -->
+                                            <!-- Left Signatory: Founder & Lead Engineer Shubham Patel -->
                                             <div style="display: flex; flex-direction: column; align-items: center; width: 140px;">
                                                 <div style="font-family: 'Dancing Script', cursive; font-size: 20px; color: #1F2937; margin-bottom: 1px; transform: rotate(-2deg); font-weight: 700;">Shubham Patel</div>
                                                 <div style="width: 125px; border-bottom: 1.2px dotted #6B7280; margin-bottom: 3px;"></div>
                                                 <div style="font-size: 9.5px; font-weight: 700; color: #111827;">Shubham Patel</div>
-                                                <div style="font-size: 8px; color: #4B5563;">Founder &amp; CEO</div>
+                                                <div style="font-size: 8px; color: #4B5563;">Founder &amp; Lead Engineer</div>
                                                 <div style="font-size: 7.5px; color: #6B7280;">Tech Indro</div>
                                             </div>
 
