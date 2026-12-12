@@ -298,7 +298,7 @@ Looking for a place to start? Join a project through [TSOC](https://tech-indro-o
 
 ## Team
 
-**Shubham Patel**, Founder & Architect, Tech Indro
+**Shubham Patel**, Founder & Lead Engineer, Tech Indro
 
 [LinkedIn](https://www.linkedin.com/company/tech-indro/) · [YouTube](https://www.youtube.com/@TechIndro) · [GitHub](https://github.com/techindro)
 
@@ -308,6 +308,6 @@ Looking for a place to start? Join a project through [TSOC](https://tech-indro-o
 
 Released under the [MIT License](LICENSE) · © 2026 Tech Indro
 
-**Built in India 🇮🇳 for every learner.**
+**Let's build together.**
 
 </div>
