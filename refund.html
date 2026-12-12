@@ -54,6 +54,8 @@
   img, video, iframe, canvas, svg { max-width: 100% !important; }
   @media (max-width: 768px) {
     .container { padding-left: 14px !important; padding-right: 14px !important; max-width: 100% !important; width: 100% !important; }
+    section, section > div, .adv-batch-card, .adv-path-card { max-width: 100% !important; overflow-wrap: break-word; word-wrap: break-word; }
+    [style*="padding: 3."], [style*="padding: 4."] { padding: 1.5rem 1.15rem !important; }
     header { padding: 0.6rem 0 !important; }
     header nav { flex-wrap: nowrap !important; gap: 6px !important; }
     header .nav-links { display: none !important; }
@@ -66,7 +68,7 @@
     .hero-stats { flex-wrap: nowrap !important; justify-content: space-between !important; gap: 0.5rem !important; margin-bottom: 1.25rem !important; }
     .hero-stat { border-right: none !important; padding-right: 0 !important; min-width: 0 !important; }
     .hero-stat-number { font-size: 1.35rem !important; }
-    .hero-cta, .hero-actions { flex-wrap: wrap !important; gap: 8px !important; margin-top: 1.25rem !important; }
+    .hero-cta, .hero-actions { flex-direction: row !important; flex-wrap: wrap !important; justify-content: center !important; gap: 10px !important; margin-top: 1.25rem !important; }
     .hero-cta a, .hero-cta button { white-space: normal !important; }
     .hero-image > div { max-width: 100% !important; }
     [style*="min-width"] { min-width: 0 !important; }
