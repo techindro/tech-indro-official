@@ -314,12 +314,12 @@ export default function CertificateScreen() {
 
                   {/* 8. TWO SIGNATURES WITH DOTTED LINES */}
                   <View style={styles.signaturesRow}>
-                    {/* Left Signatory: Founder & CEO */}
+                    {/* Left Signatory: Founder & Lead Engineer */}
                     <View style={styles.signatureCol}>
                       <Text style={styles.handwrittenSig}>Shubham Patel</Text>
                       <View style={styles.dottedLine} />
                       <Text style={styles.signatoryName}>Shubham Patel</Text>
-                      <Text style={styles.signatoryRole}>Founder & CEO</Text>
+                      <Text style={styles.signatoryRole}>Founder & Lead Engineer</Text>
                       <Text style={styles.signatoryOrg}>Tech Indro</Text>
                     </View>
 

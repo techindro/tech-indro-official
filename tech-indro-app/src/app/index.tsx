@@ -1167,7 +1167,7 @@ export default function HomeScreen() {
               </View>
               <View>
                 <Text style={styles.quoteAuthorName}>Shubham Patel</Text>
-                <Text style={styles.quoteAuthorRole}>Founder & CEO, Tech Indro</Text>
+                <Text style={styles.quoteAuthorRole}>Founder & Lead Engineer, Tech Indro</Text>
               </View>
             </View>
           </View>
