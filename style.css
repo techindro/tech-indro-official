@@ -2638,3 +2638,51 @@ pre, code, .code-snippet, .code-block {
 }
 
 
+
+
+/* Global Senior-Grade Layout & Sizing Polish */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+}
+
+img, video, iframe, canvas, svg {
+    max-width: 100%;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.batches-grid,
+.features-grid,
+.projects-grid,
+.cards-grid {
+    align-items: stretch;
+}
+
+.batches-grid > *,
+.features-grid > *,
+.projects-grid > *,
+.cards-grid > * {
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: clamp(1.85rem, 7vw, 2.5rem);
+        line-height: 1.18;
+    }
+    .section-title {
+        font-size: clamp(1.5rem, 5.5vw, 2rem);
+        line-height: 1.25;
+    }
+}
