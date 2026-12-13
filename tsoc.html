@@ -608,5 +608,34 @@
     <script>
         lucide.createIcons();
     </script>
+<style id="tsoc-motion-css">
+  @media (prefers-reduced-motion: no-preference) {
+    .tsoc-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tsoc-reveal.tsoc-visible { opacity: 1; transform: translateY(0); }
+  }
+</style>
+<script id="tsoc-motion-js">
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = document.querySelectorAll('.project-card, .track-card, .stat-card');
+    cards.forEach((el, i) => {
+      el.classList.add('tsoc-reveal');
+      el.style.transitionDelay = `${(i % 3) * 70}ms`;
+    });
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('tsoc-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      cards.forEach(el => obs.observe(el));
+    } else {
+      cards.forEach(el => el.classList.add('tsoc-visible'));
+    }
+  });
+</script>
 </body>
 </html>

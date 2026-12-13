@@ -124,6 +124,7 @@
         } else {
             dropdown.classList.add('show');
             renderNotificationsList();
+            window.markAllNotificationsRead();
         }
     };
 

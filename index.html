@@ -1356,13 +1356,13 @@
     <!-- SEO Canonical, OpenGraph & Twitter Cards -->
     <link id="seo-meta-tags" rel="canonical" href="https://techindro.com/">
     <meta property="og:title" content="Tech Indro - India's #1 AI & Robotics Learning Platform">
-    <meta property="og:description" content="Tech Indro — LLM Based Adaptive Learning and Career Platform.">
+    <meta property="og:description" content="Tech Indro — India's AI-Powered Learning and Career Platform.">
     <meta property="og:url" content="https://techindro.com/">
     <meta property="og:site_name" content="Tech Indro">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tech Indro - India's #1 AI & Robotics Learning Platform">
-    <meta name="twitter:description" content="Tech Indro — LLM Based Adaptive Learning and Career Platform.">
+    <meta name="twitter:description" content="Tech Indro — India's AI-Powered Learning and Career Platform.">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -3657,6 +3657,21 @@
                         </div>
                     </div>
 
+                    <!-- Batch 4: AI & Full-Stack Systems -->
+                    <div class="adv-batch-card fade-in">
+                        <div class="adv-batch-badge" style="color: #EA5823;">NEW • AI SYSTEMS</div>
+                        <div class="adv-batch-img" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80');" role="img" aria-label="AI & Full-Stack Systems Batch Thumbnail"></div>
+                        <div class="adv-batch-content">
+                            <h3>AI &amp; Full-Stack Systems</h3>
+                            <div class="adv-batch-meta">
+                                <span><i data-lucide="calendar" style="width: 18px; height: 18px; color: #EA5823;"></i> Ongoing</span>
+                                <span><i data-lucide="bot" style="width: 18px; height: 18px; color: #EA5823;"></i> AI Mentor</span>
+                            </div>
+                            <p style="color: #64748b; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">Build production LLM agents, RAG pipelines, FastAPI backends, and scalable cloud apps.</p>
+                            <a href="programs.html" class="adv-batch-btn">Explore Batch</a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -4320,7 +4335,7 @@
                             <span style="font-family: 'Calibri', sans-serif; font-weight: 400; font-size: 1.6rem; letter-spacing: 1px; color: white;">TECH INDRO</span>
                         </a>
                         <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin: 0;">
-                            LLM Based Adaptive Learning and Career Platform.
+                            India's AI-Powered Learning and Career Platform.
                         </p>
                         <div style="display: flex; gap: 10px; margin-top: 1.25rem; align-items: center; flex-wrap: wrap;">
                             <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
@@ -5713,5 +5728,72 @@ vector<int> twoSum(vector<int>& nums, int target) {
         }
     })();
     </script>
+<style id="premium-motion-css">
+  .adv-batch-grid { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important; scroll-behavior: smooth; gap: 24px !important; padding-bottom: 14px; scrollbar-width: thin; }
+  .adv-batch-grid .adv-batch-card { flex: 0 0 350px; scroll-snap-align: start; }
+  @media (max-width: 768px) {
+    .adv-batch-grid .adv-batch-card { flex: 0 0 85vw; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .premium-reveal-left { opacity: 0; transform: translateX(-32px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .premium-reveal-right { opacity: 0; transform: translateX(32px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .premium-reveal-up { opacity: 0; transform: translateY(24px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .premium-visible { opacity: 1 !important; transform: translate(0, 0) !important; }
+  }
+</style>
+<script id="premium-motion-js">
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // 1. Slow Left-to-Right Hero H1 + Subtitle Typewriter
+    const h1 = document.querySelector('.hero-text h1');
+    if (h1) {
+      const segments = [
+        { text: "India's First ", orange: false },
+        { text: "AI-", orange: true, br: true },
+        { text: "Powered Learning", orange: true, br: true, nowrap: true },
+        { text: "Platform", orange: false }
+      ];
+      h1.style.minHeight = h1.offsetHeight + 'px';
+      h1.innerHTML = '';
+      let sIdx = 0, cIdx = 0;
+      let curSpan = null;
+      const h1Timer = setInterval(() => {
+        if (sIdx >= segments.length) { clearInterval(h1Timer); return; }
+        const seg = segments[sIdx];
+        if (cIdx === 0) {
+          curSpan = document.createElement('span');
+          if (seg.orange) { curSpan.style.color = '#EA5823'; curSpan.style.fontWeight = '800'; }
+          if (seg.nowrap) curSpan.style.whiteSpace = 'nowrap';
+          h1.appendChild(curSpan);
+        }
+        curSpan.textContent += seg.text.charAt(cIdx);
+        cIdx++;
+        if (cIdx >= seg.text.length) {
+          if (seg.br) h1.appendChild(document.createElement('br'));
+          sIdx++; cIdx = 0;
+        }
+      }, 45);
+    }
+
+    // Gentle left-to-right auto-scroll on .adv-batch-grid (pauses on hover/touch)
+    const batchGrid = document.querySelector('.adv-batch-grid');
+    if (batchGrid) {
+      let paused = false;
+      batchGrid.addEventListener('mouseenter', () => { paused = true; });
+      batchGrid.addEventListener('mouseleave', () => { paused = false; });
+      batchGrid.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+      batchGrid.addEventListener('touchend', () => { paused = false; });
+      setInterval(() => {
+        if (paused) return;
+        if (batchGrid.scrollLeft + batchGrid.clientWidth >= batchGrid.scrollWidth - 2) {
+          batchGrid.scrollLeft = 0;
+        } else {
+          batchGrid.scrollLeft += 1;
+        }
+      }, 25);
+    }
+  });
+</script>
 </body>
 </html>

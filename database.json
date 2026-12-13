@@ -84,6 +84,337 @@
   },
   "jobs": [
     {
+      "id": "adzuna_1797157140185_f8df6n",
+      "title": "Senior Software Engineer",
+      "company": "JLL",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5999307713?se=KEPAnN728RGBrqcl8Mb7jQ&utm_medium=api&utm_source=440a82d2&v=08C600DD6DB61C788E56A68CD89626B35172A99A",
+      "source": "adzuna",
+      "snippet": "This job is with JLL, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. JLL empowers you to sh",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T15:04:12Z",
+      "fetchedAt": "2026-12-13T10:19:00.186Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=jll.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157140186_s7jupn",
+      "title": "Senior Manager, Software Engineering",
+      "company": "JLL",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5999307408?se=KEPAnN728RGBrqcl8Mb7jQ&utm_medium=api&utm_source=440a82d2&v=46F1FE2A3326FA5D4DDD89FE5A6F27F317662F6E",
+      "source": "adzuna",
+      "snippet": "This job is with JLL, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. JLL empowers you to sh",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T15:04:08Z",
+      "fetchedAt": "2026-12-13T10:19:00.186Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=jll.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157140186_5g5emb",
+      "title": "Consulting/Principal Software Engineer",
+      "company": "Elsevier",
+      "location": "Bangalore, Karnataka",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/6001930972?se=KEPAnN728RGBrqcl8Mb7jQ&utm_medium=api&utm_source=440a82d2&v=30EC31058D22DAC6D41BBAF202CFEB6221AC743D",
+      "source": "adzuna",
+      "snippet": "This job is with Elsevier, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. BASIC FUNCTIONS:",
+      "type": "Full-time",
+      "postedAt": "2026-12-13T07:05:10Z",
+      "fetchedAt": "2026-12-13T10:19:00.186Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=elsevier.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157140186_037q0n",
+      "title": "Software Engineering - Custom Software Engineer",
+      "company": "Trigent Software Private Limited",
+      "location": "Mini Sectt., Gurgaon",
+      "salary": "₹1800K – ₹2200K",
+      "url": "https://www.adzuna.in/details/6000046263?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "As a Custom Software Engineer, a typical day involves designing and developing tailored software solutions that enhance various system components. The role requires working closely with different team",
+      "type": "Full-time",
+      "postedAt": "2026-12-12T00:32:40Z",
+      "fetchedAt": "2026-12-13T10:19:00.186Z",
+      "opportunityType": "job",
+      "companyLogo": "/assets/logos/mit.svg",
+      "companyTier": "research-institutes",
+      "companyTierLabel": "Elite Research Institutes & Universities",
+      "companyTierBadge": "Elite Research Lab",
+      "companyTierIcon": "landmark",
+      "companyTierColor": "#7c3aed",
+      "companyTierBg": "rgba(124, 58, 237, 0.1)",
+      "companyTierBorder": "rgba(124, 58, 237, 0.3)",
+      "educationTags": [
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157144454_7jy9ev",
+      "title": "Full Stack Developer",
+      "company": "YourFriendlyhr",
+      "location": "India",
+      "salary": "₹300K – ₹500K",
+      "url": "https://www.adzuna.in/details/6000596556?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Department: Engineering Reports To: Architect / Engineering Lead Experience: 3 Years Location: Remote Employment Type: Full-time About the Role We're looking for a Full Stack Developer with strong Nod",
+      "type": "Full-time",
+      "postedAt": "2026-12-12T09:50:50Z",
+      "fetchedAt": "2026-12-13T10:19:04.454Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=yourfriendlyhr.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157144454_iza943",
+      "title": "Full Stack Developer",
+      "company": "AJAIA",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5748273726?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "About the Company Ajaia is a rapidly growing AI consultancy and product studio dedicated to helping organizations move from experimentation to real results. We operate across four core pillars: AI Str",
+      "type": "Full-time",
+      "postedAt": "2026-06-02T03:32:38Z",
+      "fetchedAt": "2026-12-13T10:19:04.454Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=ajaia.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157146682_j1dmdb",
+      "title": "Data Scientist",
+      "company": "Zorba Consulting India",
+      "location": "Bangalore, Karnataka",
+      "salary": "₹500K – ₹1600K",
+      "url": "https://www.adzuna.in/details/5990448057?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "The below role is for our Bengaluru office. About the Role: You will work on a broad range of cutting-edge data science and machine learning problems across a variety of industries. You will be engagi",
+      "type": "Full-time",
+      "postedAt": "2026-12-05T09:42:38Z",
+      "fetchedAt": "2026-12-13T10:19:06.682Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=zorbaconsultingindia.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797157146682_ilv3sh",
+      "title": "Data Scientist",
+      "company": "Koantek",
+      "location": "Agripada, Mumbai",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5993599056?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Data Scientist Role Summary: We are hiring Data Scientist For Mumbai Location with 4Years of experience in ML,Databricks,Python And GenAI. Work Location: Mumbai Work Mode: Strictly Work from Office (5",
+      "type": "Full-time",
+      "postedAt": "2026-12-08T00:54:01Z",
+      "fetchedAt": "2026-12-13T10:19:06.682Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=koantek.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797157148245_kpi0ha",
+      "title": "Frontend Developer",
+      "company": "Developer Bazaar Technologies",
+      "location": "Indore, Madhya Pradesh",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5995982571?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "About The Role We are looking for a skilled and motivated Frontend Developer with approximately 1 year of hands-on experience in developing responsive, user-friendly, and interactive web interfaces. T",
+      "type": "Full-time",
+      "postedAt": "2026-12-09T18:22:18Z",
+      "fetchedAt": "2026-12-13T10:19:08.245Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=developerbazaartechnologies.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797157150324_t1hgc0",
+      "title": "Senior Manager- Cloud and Infrastructure Engineering",
+      "company": "JLL",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/5999307462?se=pl7uot728RGcAfCyj9Z6Fg&utm_medium=api&utm_source=440a82d2&v=A0790E9D26F6DB3AC1856921F1C5F62D23B08948",
+      "source": "adzuna",
+      "snippet": "This job is with JLL, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. JLL empowers you to sh",
+      "type": "Full-time",
+      "postedAt": "2026-12-11T15:04:08Z",
+      "fetchedAt": "2026-12-13T10:19:10.324Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=jll.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
       "id": "adzuna_1797008810528_8v64pe",
       "title": "R&D Senior Software Engineer",
       "company": "ABB",
@@ -16474,359 +16805,14 @@
         "Global Elite (MIT/Stanford/ETH)",
         "️ US Ivy League"
       ]
-    },
-    {
-      "id": "techindro_intern_01",
-      "title": "Software Engineering Intern (Summer 2026/2027)",
-      "company": "Google",
-      "location": "Bengaluru, Karnataka",
-      "salary": "₹1.25L – ₹1.5L / month",
-      "url": "https://careers.google.com/students",
-      "source": "adzuna",
-      "snippet": "Work directly alongside Google core systems and distributed cloud engineers on real production code, high-scale algorithmic challenges, and AI tooling.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-11T03:07:21.988Z",
-      "fetchedAt": "2026-09-11T05:07:21.989Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=google.com&sz=128",
-      "companyTier": "faang",
-      "companyTierLabel": "FAANG+",
-      "companyTierBadge": "FAANG+",
-      "companyTierColor": "#8b5cf6",
-      "companyTierBg": "rgba(139, 92, 246, 0.1)",
-      "companyTierBorder": "rgba(139, 92, 246, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)",
-        "Top Asian (NUS/NTU)"
-      ]
-    },
-    {
-      "id": "techindro_hft_02",
-      "title": "Quantitative Researcher - Alpha Generation",
-      "company": "Graviton Research Capital",
-      "location": "Delhi NCR / Gurugram",
-      "salary": "₹75L – ₹1.5Cr",
-      "url": "https://gravitonresearch.com",
-      "source": "adzuna",
-      "snippet": "Formulate and backtest statistical arbitrage and predictive mathematical models across global electronic exchanges and asset classes.",
-      "type": "Full-time",
-      "postedAt": "2026-09-10T22:59:05.196Z",
-      "fetchedAt": "2026-09-11T04:59:05.196Z",
-      "companyTier": "hft-quant",
-      "companyTierLabel": "HFT & Quant",
-      "companyTierBadge": "HFT & Quant",
-      "companyTierColor": "#d97706",
-      "companyTierBg": "rgba(217, 119, 6, 0.1)",
-      "companyTierBorder": "rgba(217, 119, 6, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=gravitonresearch.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "techindro_hft_01",
-      "title": "Quantitative Developer - Ultra Low Latency C++",
-      "company": "Tower Research Capital",
-      "location": "Gurugram / Delhi NCR",
-      "salary": "₹60L – ₹1.2Cr",
-      "url": "https://www.tower-research.com/careers",
-      "source": "adzuna",
-      "snippet": "Develop sub-microsecond algorithmic trading systems, custom kernel bypass network protocols, and high-performance financial market models.",
-      "type": "Full-time",
-      "postedAt": "2026-09-11T01:59:05.196Z",
-      "fetchedAt": "2026-09-11T04:59:05.196Z",
-      "companyTier": "hft-quant",
-      "companyTierLabel": "HFT & Quant",
-      "companyTierBadge": "HFT & Quant",
-      "companyTierColor": "#d97706",
-      "companyTierBg": "rgba(217, 119, 6, 0.1)",
-      "companyTierBorder": "rgba(217, 119, 6, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite",
-        "ivy-league"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite",
-        "US Ivy League"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)",
-        "️ US Ivy League"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=tower-research.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "techindro_faang_03",
-      "title": "Software Development Engineer - Distributed Systems",
-      "company": "Amazon",
-      "location": "Bengaluru, Karnataka",
-      "salary": "₹32L – ₹50L",
-      "url": "https://amazon.jobs",
-      "source": "adzuna",
-      "snippet": "Architect high-throughput, low-latency microservices for AWS core infrastructure powering millions of real-time transactions daily.",
-      "type": "Full-time",
-      "postedAt": "2026-09-10T16:59:05.196Z",
-      "fetchedAt": "2026-09-11T04:59:05.196Z",
-      "companyTier": "faang",
-      "companyTierLabel": "FAANG+",
-      "companyTierBadge": "FAANG+",
-      "companyTierColor": "#8b5cf6",
-      "companyTierBg": "rgba(139, 92, 246, 0.1)",
-      "companyTierBorder": "rgba(139, 92, 246, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)",
-        "Top Asian (NUS/NTU)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=amazon.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "techindro_faang_02",
-      "title": "Senior Software Engineer - Applied AI / Copilot",
-      "company": "Microsoft",
-      "location": "Hyderabad, Telangana",
-      "salary": "₹38L – ₹60L",
-      "url": "https://careers.microsoft.com",
-      "source": "adzuna",
-      "snippet": "Design and deploy production machine learning pipelines, LLM fine-tuning architectures, and cloud services on Azure AI platforms.",
-      "type": "Full-time",
-      "postedAt": "2026-09-10T20:59:05.196Z",
-      "fetchedAt": "2026-09-11T04:59:05.196Z",
-      "companyTier": "faang",
-      "companyTierLabel": "FAANG+",
-      "companyTierBadge": "FAANG+",
-      "companyTierColor": "#8b5cf6",
-      "companyTierBg": "rgba(139, 92, 246, 0.1)",
-      "companyTierBorder": "rgba(139, 92, 246, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "techindro_faang_01",
-      "title": "Software Development Engineer II (SDE-2)",
-      "company": "Google",
-      "location": "Bengaluru, Karnataka",
-      "salary": "₹35L – ₹55L",
-      "url": "https://careers.google.com",
-      "source": "adzuna",
-      "snippet": "Join Google core infrastructure and cloud engineering teams building hyper-scale distributed backend systems and AI platform services.",
-      "type": "Full-time",
-      "postedAt": "2026-09-11T00:59:05.195Z",
-      "fetchedAt": "2026-09-11T04:59:05.196Z",
-      "companyTier": "faang",
-      "companyTierLabel": "FAANG+",
-      "companyTierBadge": "FAANG+",
-      "companyTierColor": "#8b5cf6",
-      "companyTierBg": "rgba(139, 92, 246, 0.1)",
-      "companyTierBorder": "rgba(139, 92, 246, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite",
-        "top-asian",
-        "ivy-league"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite",
-        "Top Asian",
-        "US Ivy League"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)",
-        "Top Asian (NUS/NTU)",
-        "️ US Ivy League"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=google.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102680398_cymxb1",
-      "title": "Lead Software Engineer",
-      "company": "Morningstar",
-      "location": "Mumbai, Maharashtra",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5846723657?se=WKlUXJ2t8RGvWfZal2SAPQ&utm_medium=api&utm_source=440a82d2&v=4EDC11ADF4A0B0127EA0F9CBE9B78964754A3372",
-      "source": "adzuna",
-      "snippet": "This job is with Morningstar, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Lead Software",
-      "type": "Full-time",
-      "postedAt": "2026-08-18T18:03:43Z",
-      "fetchedAt": "2026-09-11T04:58:00.398Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=morningstar.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102680398_75qi0h",
-      "title": "Senior Software Engineer",
-      "company": "Morningstar",
-      "location": "Mumbai, Maharashtra",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5846723122?se=WKlUXJ2t8RGvWfZal2SAPQ&utm_medium=api&utm_source=440a82d2&v=D433CBC53861F80A6F3BD7A905ACC945A8D6BCBE",
-      "source": "adzuna",
-      "snippet": "This job is with Morningstar, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. About the Role",
-      "type": "Full-time",
-      "postedAt": "2026-08-18T18:03:33Z",
-      "fetchedAt": "2026-09-11T04:58:00.398Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=morningstar.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102680398_xl43p2",
-      "title": "Software Engineering Lead",
-      "company": "RX Global",
-      "location": "Chennai, Tamil Nadu",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5858538829?se=WKlUXJ2t8RGvWfZal2SAPQ&utm_medium=api&utm_source=440a82d2&v=4ADD681E98A40E1C3982A68D6A63A95EE9A6AF9B",
-      "source": "adzuna",
-      "snippet": "This job is with RX Global, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Summary The Soft",
-      "type": "Full-time",
-      "postedAt": "2026-08-27T22:17:05Z",
-      "fetchedAt": "2026-09-11T04:58:00.398Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=rxglobal.com&sz=128",
-      "opportunityType": "job"
-    },
-    {
-      "id": "adzuna_1789102680398_batm69",
-      "title": "Staff Software Engineer",
-      "company": "Moody's",
-      "location": "Noida, Gautam Buddha Nagar",
-      "salary": null,
-      "url": "https://www.adzuna.in/land/ad/5846723137?se=WKlUXJ2t8RGvWfZal2SAPQ&utm_medium=api&utm_source=440a82d2&v=102BE019FD379589711AEEC7A5EA0DB351FCD991",
-      "source": "adzuna",
-      "snippet": "This job is with Moody's, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. At Moody's, we uni",
-      "type": "Full-time",
-      "postedAt": "2026-08-18T18:03:33Z",
-      "fetchedAt": "2026-09-11T04:58:00.398Z",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "companyLogo": "https://www.google.com/s2/favicons?domain=moodys.com&sz=128",
-      "opportunityType": "job"
     }
   ],
   "jobsMeta": {
-    "lastFetchedAt": "2026-12-11T17:07:08.348Z",
-    "totalFetched": 566,
+    "lastFetchedAt": "2026-12-13T10:19:20.854Z",
+    "totalFetched": 576,
     "providers": {
-      "adzuna": 2264,
-      "remotive": 1286
+      "adzuna": 2375,
+      "remotive": 1334
     }
   },
   "certificates": [
@@ -17454,5 +17440,8 @@
       "updatedAt": "2026-10-07T16:08:47.595Z",
       "createdAt": "2026-10-07T16:08:46.095Z"
     }
+  ],
+  "readNotifications": [
+    "jobs-sync-2026-12-13T10:19:20.854Z"
   ]
 }
