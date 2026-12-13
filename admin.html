@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Admin Console | Tech Indro</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+        .brand-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #EA5823;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.15s;
+        }
+        .nav-item:hover { background: #f8fafc; color: #0f172a; }
+        .nav-item.active { background: #fff7ed; color: #EA5823; }
+        .main {
+            flex: 1;
+            padding: 28px 32px;
+            max-width: 1280px;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .topbar h1 { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+        .topbar p { margin: 4px 0 0; color: #64748b; font-size: 0.9rem; }
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+        }
+        .kpi-label { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+        .kpi-val { font-size: 1.75rem; font-weight: 800; margin-top: 6px; color: #0f172a; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+        }
+        .card h2 { margin: 0 0 16px; font-size: 1.1rem; font-weight: 700; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 6px; }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            font-family: inherit;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: 0.15s;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none;
+            border-color: #EA5823;
+            background: #ffffff;
+        }
+        .btn-primary {
+            width: 100%;
+            background: #EA5823;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-primary:hover { background: #c2410c; }
+        .search-bar {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 14px;
+            background: #f8fafc;
+        }
+        .course-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 12px;
+            border-radius: 12px;
+            border: 1px solid #f1f5f9;
+            margin-bottom: 8px;
+            transition: 0.15s;
+        }
+        .course-row:hover { background: #f8fafc; border-color: #e2e8f0; }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            margin-right: 6px;
+        }
+        .badge.free { background: #ecfdf5; color: #059669; }
+        .badge.paid { background: #fff7ed; color: #EA5823; }
+        .btn-del {
+            background: #ffffff;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-del:hover { background: #fef2f2; }
+        @media (max-width: 960px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid #e2e8f0; padding: 12px; }
+            .brand { border-bottom: none; padding: 0 12px 0 0; margin: 0; }
+            .main { padding: 20px 16px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="favicon.png" alt="Tech Indro" style="width:32px;height:32px;border-radius:8px;object-fit:contain;">
+            <span>Tech Indro</span>
+        </div>
+        <a href="admin.html" class="nav-item active"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i> Courses</a>
+        <a href="pricing.html" class="nav-item"><i data-lucide="credit-card" style="width:17px;height:17px;"></i> Pricing</a>
+        <a href="mcp-hub.html" class="nav-item"><i data-lucide="cpu" style="width:17px;height:17px;"></i> MCP Hub</a>
+        <a href="certificate.html" class="nav-item"><i data-lucide="award" style="width:17px;height:17px;"></i> Certificates</a>
+        <a href="index.html" class="nav-item"><i data-lucide="external-link" style="width:17px;height:17px;"></i> Live Site</a>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div>
+                <h1>Course &amp; Content Console</h1>
+                <p>Publish, organize, and manage Tech Indro courses without touching code.</p>
+            </div>
+            <span style="font-size:12px;font-weight:700;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;padding:6px 12px;border-radius:999px;">System Online</span>
+        </div>
+
+        <div class="kpi-row">
+            <div class="kpi"><div class="kpi-label">Total Courses</div><div class="kpi-val" id="kpiTotal">0</div></div>
+            <div class="kpi"><div class="kpi-label">Free Courses</div><div class="kpi-val" id="kpiFree">0</div></div>
+            <div class="kpi"><div class="kpi-label">Paid Courses</div><div class="kpi-val" id="kpiPaid">0</div></div>
+            <div class="kpi"><div class="kpi-label">Ad-Free Pro</div><div class="kpi-val" style="color:#EA5823;">₹99/mo</div></div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h2>Publish New Course</h2>
+                <div class="field"><label>Course Title</label><input type="text" id="cTitle" placeholder="e.g., Full-Stack AI Agents"></div>
+                <div class="field"><label>Category</label><input type="text" id="cCat" value="AI & Engineering"></div>
+                <div class="field"><label>Level</label><select id="cLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+                <div class="field"><label>Price (INR, 0 = Free)</label><input type="number" id="cPrice" value="0"></div>
+                <div class="field"><label>YouTube / Video URL</label><input type="text" id="cVideo" placeholder="https://youtube.com/..."></div>
+                <div class="field"><label>Short Description</label><textarea id="cDesc" rows="2" placeholder="What students will build..."></textarea></div>
+                <button class="btn-primary" onclick="addCourse()">Publish Course</button>
+                <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:600;color:#059669;"></div>
+            </div>
+
+            <div class="card">
+                <h2>Published Catalog</h2>
+                <input type="text" class="search-bar" id="courseSearch" placeholder="Search courses by title or category..." oninput="renderCourses()">
+                <div id="coursesList">Loading courses...</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        if (window.lucide) lucide.createIcons();
+        let allCourses = [];
+
+        async function loadCourses() {
+            try {
+                const res = await fetch('/api/admin/courses');
+                const data = await res.json();
+                allCourses = data.courses || [];
+                document.getElementById('kpiTotal').textContent = allCourses.length;
+                document.getElementById('kpiFree').textContent = allCourses.filter(c => !Number(c.price)).length;
+                document.getElementById('kpiPaid').textContent = allCourses.filter(c => Number(c.price) > 0).length;
+                renderCourses();
+            } catch (err) {
+                document.getElementById('coursesList').textContent = 'Error loading courses.';
+            }
+        }
+
+        function renderCourses() {
+            const listEl = document.getElementById('coursesList');
+            const q = (document.getElementById('courseSearch').value || '').toLowerCase();
+            const filtered = allCourses.filter(c =>
+                (c.title || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q)
+            );
+            if (!filtered.length) {
+                listEl.innerHTML = '<p style="color:#64748b;font-size:14px;">No matching courses found.</p>';
+                return;
+            }
+            listEl.innerHTML = filtered.map((c, idx) => `
+                <div class="course-row">
+                    <div>
+                        <div style="font-weight:700;font-size:14.5px;margin-bottom:4px;">${c.title || 'Untitled Course'}</div>
+                        <div>
+                            <span class="badge">${c.category || 'General'}</span>
+                            <span class="badge">${c.level || 'All'}</span>
+                            <span class="badge ${Number(c.price) > 0 ? 'paid' : 'free'}">${Number(c.price) > 0 ? '₹' + c.price : 'Free'}</span>
+                        </div>
+                    </div>
+                    <button class="btn-del" onclick="deleteCourse('${c.id || idx}')">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        async function addCourse() {
+            const title = document.getElementById('cTitle').value.trim();
+            if (!title) return alert('Please enter a course title.');
+            const res = await fetch('/api/admin/courses', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title,
+                    category: document.getElementById('cCat').value.trim(),
+                    level: document.getElementById('cLevel').value,
+                    price: document.getElementById('cPrice').value,
+                    videoUrl: document.getElementById('cVideo').value.trim(),
+                    description: document.getElementById('cDesc').value.trim()
+                })
+            });
+            if (res.ok) {
+                document.getElementById('cTitle').value = '';
+                document.getElementById('cVideo').value = '';
+                document.getElementById('cDesc').value = '';
+                document.getElementById('adminMsg').textContent = 'Course published to catalog!';
+                loadCourses();
+            }
+        }
+
+        async function deleteCourse(id) {
+            if (!confirm('Delete this course?')) return;
+            await fetch('/api/admin/courses/' + encodeURIComponent(id), { method: 'DELETE' });
+            loadCourses();
+        }
+
+        loadCourses();
+    </script>
+</body>
+</html>

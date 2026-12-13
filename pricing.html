@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affordable Plans | Tech Indro</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+        }
+        .pricing-hero {
+            text-align: center;
+            padding: 48px 20px 28px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .pricing-badge {
+            display: inline-block;
+            background: #fff7ed;
+            color: #EA5823;
+            border: 1px solid #fed7aa;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .pricing-hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            margin: 0 0 12px;
+            color: #0f172a;
+        }
+        .pricing-hero p {
+            color: #475569;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 24px auto 64px;
+            padding: 0 20px;
+        }
+        .plan-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        }
+        .plan-card.popular {
+            border: 2px solid #EA5823;
+            box-shadow: 0 14px 34px rgba(234, 88, 35, 0.12);
+            position: relative;
+        }
+        .popular-tag {
+            position: absolute;
+            top: -13px;
+            right: 20px;
+            background: #EA5823;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .plan-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+        .plan-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 6px;
+        }
+        .plan-price span {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+        .plan-desc {
+            color: #64748b;
+            font-size: 0.92rem;
+            margin: 0 0 20px;
+        }
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+            flex: 1;
+        }
+        .plan-features li {
+            padding: 7px 0;
+            font-size: 0.95rem;
+            color: #334155;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+        .plan-btn {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .plan-btn.primary {
+            background: #EA5823;
+            color: #ffffff;
+        }
+        .plan-btn.primary:hover {
+            background: #c2410c;
+        }
+        .plan-btn.secondary {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .plan-btn.secondary:hover {
+            background: #e2e8f0;
+        }
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 18px 20px;
+        }
+        .top-nav a {
+            text-decoration: none;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        #payStatusMsg {
+            max-width: 680px;
+            margin: 0 auto 20px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html">TECH INDRO</a>
+        <a href="index.html" style="color:#EA5823;font-size:14px;">Back to Home</a>
+    </nav>
+
+    <section class="pricing-hero">
+        <div class="pricing-badge">GLOBAL &amp; STUDENT-FIRST PRICING</div>
+        <h1>Affordable AI, Coding &amp; Inner Skills for Everyone</h1>
+        <p>Video courses stay free forever. Unlock unlimited AI Mentoring, Communication &amp; Leadership coaching, Interactive Labs, and Verified Certificates.</p>
+        <div style="margin-top:16px;display:inline-flex;gap:8px;background:#e2e8f0;padding:4px;border-radius:999px;">
+            <button type="button" id="btnCurrInr" onclick="setCurrency('INR')" style="border:none;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#EA5823;color:#fff;">INR (₹)</button>
+            <button type="button" id="btnCurrUsd" onclick="setCurrency('USD')" style="border:none;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;background:transparent;color:#0f172a;">USD ($)</button>
+        </div>
+    </section>
+
+    <div id="payStatusMsg"></div>
+
+    <section class="pricing-grid">
+        <div class="plan-card">
+            <h2 class="plan-name">Campus &amp; Community Starter</h2>
+            <div class="plan-price">₹0 <span>/ forever</span></div>
+            <p class="plan-desc">Everything you need to get started for free.</p>
+            <ul class="plan-features">
+                <li>All Curated Video Courses (Free)</li>
+                <li>In-Browser Python Coding Lab</li>
+                <li>5 AI Mentor Doubts / day</li>
+                <li>Community &amp; Tech News</li>
+            </ul>
+            <button class="plan-btn secondary" onclick="window.location.href='programs.html'">Start Learning Free</button>
+        </div>
+
+        <div class="plan-card popular">
+            <div class="popular-tag">MOST POPULAR</div>
+            <h2 class="plan-name">Shikshak Pro Pass</h2>
+            <div class="plan-price" id="proPriceText">₹99 <span>/ month</span></div>
+            <p class="plan-desc">Full AI Mentor, Coding &amp; Inner Skills access.</p>
+            <ul class="plan-features">
+                <li>Unlimited AI Mentor (Multi-Language)</li>
+                <li>Socratic Hint Mode &amp; AI Research Briefs</li>
+                <li>Inner Skills: Communication, Leadership &amp; Mindset</li>
+                <li>System Design &amp; Space AI Lab</li>
+                <li>Global Mock Interviews &amp; Resume Prep</li>
+            </ul>
+            <button class="plan-btn primary" id="proPayBtn" onclick="startRazorpayCheckout(99, 'Shikshak Pro Pass (Monthly)')">Unlock Pro for ₹99</button>
+        </div>
+
+        <div class="plan-card">
+            <h2 class="plan-name">Verified Skill Certificate</h2>
+            <div class="plan-price" id="certPriceText">₹149 <span>/ one-time</span></div>
+            <p class="plan-desc">Official QR-verified certificate upon project completion.</p>
+            <ul class="plan-features">
+                <li>Tamper-Proof QR &amp; Verification ID</li>
+                <li>1-Click LinkedIn Profile Share</li>
+                <li>Project-Backed Proof of Work</li>
+                <li>Recruiter Visibility on Hiring Portal</li>
+            </ul>
+            <button class="plan-btn primary" id="certPayBtn" onclick="startRazorpayCheckout(149, 'Verified Skill Certificate')">Get Certificate for ₹149</button>
+        </div>
+    </section>
+
+    <script>
+        let currentCurrency = 'INR';
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            const inrBtn = document.getElementById('btnCurrInr');
+            const usdBtn = document.getElementById('btnCurrUsd');
+            const proPrice = document.getElementById('proPriceText');
+            const certPrice = document.getElementById('certPriceText');
+            const proBtn = document.getElementById('proPayBtn');
+            const certBtn = document.getElementById('certPayBtn');
+            if (curr === 'USD') {
+                inrBtn.style.background = 'transparent'; inrBtn.style.color = '#0f172a';
+                usdBtn.style.background = '#EA5823'; usdBtn.style.color = '#fff';
+                proPrice.innerHTML = '$4.99 <span>/ month</span>';
+                certPrice.innerHTML = '$7.99 <span>/ one-time</span>';
+                proBtn.textContent = 'Unlock Pro for $4.99';
+                proBtn.onclick = () => startRazorpayCheckout(415, 'Shikshak Pro Pass (Monthly - Global)');
+                certBtn.textContent = 'Get Certificate for $7.99';
+                certBtn.onclick = () => startRazorpayCheckout(665, 'Verified Skill Certificate (Global)');
+            } else {
+                usdBtn.style.background = 'transparent'; usdBtn.style.color = '#0f172a';
+                inrBtn.style.background = '#EA5823'; inrBtn.style.color = '#fff';
+                proPrice.innerHTML = '₹99 <span>/ month</span>';
+                certPrice.innerHTML = '₹149 <span>/ one-time</span>';
+                proBtn.textContent = 'Unlock Pro for ₹99';
+                proBtn.onclick = () => startRazorpayCheckout(99, 'Shikshak Pro Pass (Monthly)');
+                certBtn.textContent = 'Get Certificate for ₹149';
+                certBtn.onclick = () => startRazorpayCheckout(149, 'Verified Skill Certificate');
+            }
+        }
+
+        function showPayStatus(msg, ok) {
+            const el = document.getElementById('payStatusMsg');
+            el.style.display = 'block';
+            el.style.background = ok ? '#ecfdf5' : '#fef2f2';
+            el.style.color = ok ? '#065f46' : '#991b1b';
+            el.style.border = ok ? '1px solid #6ee7b7' : '1px solid #fca5a5';
+            el.textContent = msg;
+        }
+
+        async function startRazorpayCheckout(amountInr, planName) {
+            try {
+                const orderRes = await fetch('/api/payments/razorpay/create-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount: amountInr, currency: 'INR', courseTitle: planName })
+                });
+                const orderData = await orderRes.json();
+                if (!orderRes.ok || !orderData.orderId) {
+                    showPayStatus(orderData.error || 'Could not initialize payment. Please try again.', false);
+                    return;
+                }
+                if (!orderData.keyId || String(orderData.orderId).startsWith('order_mock') || String(orderData.orderId).startsWith('order_demo') || orderData.isDemo) {
+                    if (confirm(`Localhost Test Mode: Simulate successful payment for ${planName} (₹${amountInr})?`)) {
+                        if (amountInr === 149 || amountInr === 665) localStorage.setItem('ti_cert_unlocked', '1');
+                        if (amountInr === 99 || amountInr === 415) localStorage.setItem('ti_pro_unlocked', '1');
+                        showPayStatus('Test Payment successful! ' + planName + ' activated.', true);
+                    }
+                    return;
+                }
+                if (typeof Razorpay === 'undefined') {
+                    showPayStatus('Razorpay SDK blocked or offline. Please check internet connection.', false);
+                    return;
+                }
+                const rzp = new Razorpay({
+                    key: orderData.keyId,
+                    amount: orderData.amount,
+                    currency: orderData.currency || 'INR',
+                    name: 'Tech Indro',
+                    description: planName,
+                    order_id: orderData.orderId,
+                    theme: { color: '#EA5823' },
+                    handler: async function (response) {
+                        const verifyRes = await fetch('/api/payments/razorpay/verify', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(response)
+                        });
+                        const verifyData = await verifyRes.json();
+                        if (verifyRes.ok && verifyData.verified) {
+                            if (amountInr === 149) localStorage.setItem('ti_cert_unlocked', '1');
+                            if (amountInr === 99) localStorage.setItem('ti_pro_unlocked', '1');
+                            showPayStatus('Payment successful! ' + planName + ' activated.', true);
+                        } else {
+                            showPayStatus('Payment verification pending. Contact support@techindro.com', false);
+                        }
+                    }
+                });
+                rzp.open();
+            } catch (err) {
+                showPayStatus('Payment error: ' + (err.message || 'Network error'), false);
+            }
+        }
+    </script>
+</body>
+</html>

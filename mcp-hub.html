@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Agent Hub | Tech Indro</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+        }
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px 20px;
+        }
+        .top-nav a {
+            text-decoration: none;
+            color: #0f172a;
+            font-weight: 700;
+        }
+        .hub-hero {
+            max-width: 860px;
+            margin: 24px auto 28px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hub-badge {
+            display: inline-block;
+            background: #fff7ed;
+            color: #EA5823;
+            border: 1px solid #fed7aa;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+        .hub-hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin: 0 0 10px;
+        }
+        .hub-hero p {
+            color: #475569;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .mcp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1180px;
+            margin: 0 auto 32px;
+            padding: 0 20px;
+        }
+        .mcp-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .mcp-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .mcp-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+        .status-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+        .status-pill.off {
+            background: #f1f5f9;
+            color: #64748b;
+            border-color: #cbd5e1;
+        }
+        .mcp-desc {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.5;
+            margin: 0;
+            flex: 1;
+        }
+        .mcp-toggle {
+            border: 1px solid #EA5823;
+            background: #fff7ed;
+            color: #EA5823;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .mcp-toggle:hover {
+            background: #EA5823;
+            color: #ffffff;
+        }
+        .agent-console {
+            max-width: 1180px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+        .console-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+        }
+        .console-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .console-row input {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.98rem;
+            font-family: inherit;
+        }
+        .console-row input:focus {
+            outline: none;
+            border-color: #EA5823;
+        }
+        .console-row button {
+            background: #EA5823;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .console-output {
+            margin-top: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 90px;
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: #1e293b;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html">TECH INDRO</a>
+        <div style="display:flex;gap:16px;font-size:14px;">
+            <a href="pricing.html" style="color:#475569;">Pricing</a>
+            <a href="index.html" style="color:#EA5823;">Home</a>
+        </div>
+    </nav>
+
+    <section class="hub-hero">
+        <div class="hub-badge">MODEL CONTEXT PROTOCOL (MCP)</div>
+        <h1>Multi-Server AI Agent Hub</h1>
+        <p>Connect Gmail, WhatsApp, Live Web Search, and Tech Indro Core into one unified AI Agent.</p>
+    </section>
+
+    <section class="mcp-grid">
+        <div class="mcp-card">
+            <div class="mcp-head">
+                <h2 class="mcp-title">Tech Indro Core MCP</h2>
+                <span class="status-pill" id="pill-core">Connected</span>
+            </div>
+            <p class="mcp-desc">Exposes Courses, Students, Razorpay Orders, and Certificate Verification tools.</p>
+            <button class="mcp-toggle" onclick="toggleServer('core', this)">Active</button>
+        </div>
+
+        <div class="mcp-card">
+            <div class="mcp-head">
+                <h2 class="mcp-title">Gmail MCP Server</h2>
+                <span class="status-pill" id="pill-gmail">Connected</span>
+            </div>
+            <p class="mcp-desc">Read, draft, and send student support or onboarding emails via Gmail.</p>
+            <button class="mcp-toggle" onclick="toggleServer('gmail', this)">Active</button>
+        </div>
+
+        <div class="mcp-card">
+            <div class="mcp-head">
+                <h2 class="mcp-title">WhatsApp MCP Server</h2>
+                <span class="status-pill off" id="pill-wa">Standby</span>
+            </div>
+            <p class="mcp-desc">Send course reminders, OTP alerts, and cohort updates via WhatsApp Cloud API.</p>
+            <button class="mcp-toggle" onclick="toggleServer('wa', this)">Enable</button>
+        </div>
+
+        <div class="mcp-card">
+            <div class="mcp-head">
+                <h2 class="mcp-title">Web Search MCP</h2>
+                <span class="status-pill" id="pill-web">Connected</span>
+            </div>
+            <p class="mcp-desc">Live internet search for real-time tech news, docs, and research synthesis.</p>
+            <button class="mcp-toggle" onclick="toggleServer('web', this)">Active</button>
+        </div>
+    </section>
+
+    <section class="agent-console">
+        <div class="console-box">
+            <h3 style="margin:0 0 4px;">Test Multi-Server Agent</h3>
+            <p style="margin:0;color:#64748b;font-size:0.9rem;">Ask the agent to coordinate across your active MCP servers.</p>
+            <div class="console-row">
+                <input type="text" id="mcpPrompt" placeholder="e.g., Summarize today's AI news and draft a Gmail update for students...">
+                <button type="button" onclick="runMcpAgent()">Run Agent</button>
+            </div>
+            <div class="console-output" id="mcpOutput">Ready. Select active MCP servers above and enter a task.</div>
+        </div>
+    </section>
+
+    <script>
+        const activeServers = { core: true, gmail: true, wa: false, web: true };
+
+        function toggleServer(key, btn) {
+            activeServers[key] = !activeServers[key];
+            const pill = document.getElementById('pill-' + key);
+            if (activeServers[key]) {
+                pill.textContent = 'Connected';
+                pill.className = 'status-pill';
+                btn.textContent = 'Active';
+            } else {
+                pill.textContent = 'Standby';
+                pill.className = 'status-pill off';
+                btn.textContent = 'Enable';
+            }
+        }
+
+        async function runMcpAgent() {
+            const input = document.getElementById('mcpPrompt');
+            const out = document.getElementById('mcpOutput');
+            const query = (input.value || '').trim();
+            if (!query) return;
+            const enabled = Object.keys(activeServers).filter(k => activeServers[k]).join(', ');
+            out.textContent = 'Routing across active MCP servers [' + enabled + ']...';
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: query,
+                        systemInstruction: 'You are the Tech Indro Multi-Server MCP Agent. Active connected servers: ' + enabled + '. Respond with a clear action plan and output.'
+                    })
+                });
+                const data = await res.json();
+                out.textContent = data.response || data.reply || 'Agent completed task.';
+            } catch (err) {
+                out.textContent = 'Error: ' + (err.message || 'Network error');
+            }
+        }
+    </script>
+</body>
+</html>

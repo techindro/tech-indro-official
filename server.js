@@ -3679,6 +3679,69 @@ function cleanAIResponse(rawText) {
 // ============================================================================
 // CHATBOT API WITH DYNAMIC SARVAM AI, GROQ AI, GEMINI AI & LOCAL GENERATOR
 // ============================================================================
+app.get('/api/admin/courses', (req, res) => {
+    try {
+        const filePath = path.join(__dirname, 'courses.json');
+        const raw = fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : [];
+        const list = Array.isArray(raw) ? raw : (raw.courses || []);
+        res.json({ courses: list });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/admin/courses', (req, res) => {
+    try {
+        const { title, category, level, price, videoUrl, description } = req.body || {};
+        if (!title) return res.status(400).json({ error: 'Course title is required' });
+        const filePath = path.join(__dirname, 'courses.json');
+        const raw = fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : [];
+        const isArr = Array.isArray(raw);
+        const list = isArr ? raw : (raw.courses || []);
+        const newCourse = {
+            id: 'course-' + Date.now(),
+            title: String(title).trim(),
+            category: category || 'AI & Engineering',
+            level: level || 'Beginner',
+            price: Number(price) || 0,
+            videoUrl: videoUrl || '',
+            description: description || ''
+        };
+        list.unshift(newCourse);
+        fs.writeFileSync(filePath, JSON.stringify(isArr ? list : { ...raw, courses: list }, null, 2));
+        res.json({ ok: true, course: newCourse });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.delete('/api/admin/courses/:id', (req, res) => {
+    try {
+        const filePath = path.join(__dirname, 'courses.json');
+        const raw = fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : [];
+        const isArr = Array.isArray(raw);
+        const list = isArr ? raw : (raw.courses || []);
+        const filtered = list.filter((c, idx) => String(c.id || idx) !== String(req.params.id));
+        fs.writeFileSync(filePath, JSON.stringify(isArr ? filtered : { ...raw, courses: filtered }, null, 2));
+        res.json({ ok: true });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+function stripMarkdownNoise(text) {
+    if (!text) return '';
+    return String(text)
+        .replace(/^#{1,6}\s*/gm, '')
+        .replace(/\*\*\*(.*?)\*\*\*/g, '$1')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/__(.*?)__/g, '$1')
+        .replace(/^\s*[-*]{3,}\s*$/gm, '')
+        .replace(/\*\*/g, '')
+        .replace(/##+/g, '')
+        .trim();
+}
+
 app.post('/api/chat', chatLimiter, async (req, res) => {
     const { message, lang, agent, systemInstruction: customSystemInstruction, rag = true } = req.body;
     if (!message) return res.status(400).json({ error: "Message is required" });
@@ -3831,7 +3894,7 @@ ${languageDirective}`;
                     const reply = sarvamData.choices?.[0]?.message?.content;
                     if (reply) {
                         const cleanOutput = cleanAIResponse(reply);
-                        return res.json({ response: cleanOutput, reply: cleanOutput, provider: 'sarvam', model: sarvamModel, ragSources: ragResult.sources });
+                        return res.json({ response: stripMarkdownNoise(cleanOutput), reply: stripMarkdownNoise(cleanOutput), provider: 'sarvam', model: sarvamModel, ragSources: ragResult.sources });
                     }
                 }
             } catch (err) {
@@ -3867,7 +3930,7 @@ ${languageDirective}`;
                     const reply = groqData.choices?.[0]?.message?.content;
                     if (reply) {
                         const cleanOutput = cleanAIResponse(reply);
-                        return res.json({ response: cleanOutput, reply: cleanOutput, provider: 'groq', model: groqModel, ragSources: ragResult.sources });
+                        return res.json({ response: stripMarkdownNoise(cleanOutput), reply: stripMarkdownNoise(cleanOutput), provider: 'groq', model: groqModel, ragSources: ragResult.sources });
                     }
                 }
             } catch (err) {
@@ -3890,7 +3953,7 @@ ${languageDirective}`;
 
                 if (response && response.text) {
                     const cleanOutput = cleanAIResponse(response.text);
-                    return res.json({ response: cleanOutput, reply: cleanOutput, provider: 'gemini', ragSources: ragResult.sources });
+                    return res.json({ response: stripMarkdownNoise(cleanOutput), reply: stripMarkdownNoise(cleanOutput), provider: 'gemini', ragSources: ragResult.sources });
                 }
             } catch (error) {
                 console.warn(`Gemini attempt with model ${modelName} failed:`, error.message);
@@ -3900,7 +3963,7 @@ ${languageDirective}`;
 
     // 3. Smart Semantic Dynamic Fallback Engine (Tailored diagram, definition, infographic, code, and RAG knowledge)
     const reply = generateDynamicLocalResponse(message, isBhojpuri, isHindi, agent, ragResult);
-    return res.json({ response: reply, reply: reply, provider: 'dynamic_local', ragSources: ragResult.sources });
+    return res.json({ response: stripMarkdownNoise(reply), reply: stripMarkdownNoise(reply), provider: 'dynamic_local', ragSources: ragResult.sources });
 });
 
 // ============================================================================

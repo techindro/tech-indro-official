@@ -2377,6 +2377,12 @@
 
         // 6. Download High-Res PDF using html2canvas & jsPDF
         async function downloadPDF() {
+            if (localStorage.getItem('ti_cert_unlocked') !== '1' && localStorage.getItem('ti_pro_unlocked') !== '1') {
+                if (confirm('Unlock Verified Certificate (₹149) or Shikshak Pro (₹99/mo) to download PDF & PNG. Go to Pricing?')) {
+                    window.location.href = 'pricing.html';
+                }
+                return;
+            }
             if (document.activeElement) document.activeElement.blur();
 
             const btn = document.getElementById('btnDownloadPdf') || document.querySelector('.btn-download-pdf');
@@ -2421,6 +2427,12 @@
 
         // 7. Download High-Res PNG (Image)
         async function downloadPNG() {
+            if (localStorage.getItem('ti_cert_unlocked') !== '1' && localStorage.getItem('ti_pro_unlocked') !== '1') {
+                if (confirm('Unlock Verified Certificate (₹149) or Shikshak Pro (₹99/mo) to download PDF & PNG. Go to Pricing?')) {
+                    window.location.href = 'pricing.html';
+                }
+                return;
+            }
             if (document.activeElement) document.activeElement.blur();
 
             const btn = document.getElementById('btnDownloadPng') || document.querySelector('.btn-download-png');
