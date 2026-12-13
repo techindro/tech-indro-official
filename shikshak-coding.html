@@ -228,6 +228,7 @@
             <button style="background: #10b981; color: white; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;" onclick="runCode()">
                 <i data-lucide="play" style="width: 14px; height: 14px; margin-right: 5px; vertical-align: middle;"></i> Run Code
             </button>
+            <button style="background: #EA5823; color: white; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-left: 8px;" onclick="runTests()">Run Tests</button>
             <a href="dashboard.html" style="color: #9ca3af; text-decoration: none; margin-left: 15px; font-size: 0.9rem;">Exit</a>
         </div>
     </div>
@@ -366,6 +367,27 @@
         //     const data = await response.json();
         //     return data.choices[0].message.content;
         // }
+
+        async function runTests() {
+            const rawCode = document.getElementById('codeInput').value;
+            const output = document.getElementById('consoleOutput');
+            output.innerHTML += "<br>> Running freeCodeCamp-style test suite...";
+            try {
+                const pyodide = await getPyodide();
+                await pyodide.runPythonAsync(rawCode);
+                const hasScore = pyodide.globals.has('score');
+                const scoreVal = hasScore ? pyodide.globals.get('score') : null;
+                output.innerHTML += hasScore
+                    ? `<br>> <span style='color:#10b981;'>✔ Test 1 Passed: variable 'score' is defined (value = ${escapeHtml(String(scoreVal))})</span>`
+                    : `<br>> <span style='color:#ef4444;'>✘ Test 1 Failed: define variable 'score' (e.g. score = 100)</span>`;
+            } catch (err) {
+                output.innerHTML += `<br>> <span style='color:#ef4444;'>✘ Test Error: ${escapeHtml(err.message || String(err))}</span>`;
+            }
+            output.scrollTop = output.scrollHeight;
+        }
+        document.getElementById('codeInput')?.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCode(); }
+        });
 
         function askAI() {
             const input = document.getElementById('chatInput');

@@ -304,24 +304,12 @@
 
                 <!-- Mobile Login Form -->
                 <form id="mobileLoginForm" style="display: none;">
-                    <div class="form-group" id="phoneGroup">
-                        <label class="form-label" for="mobile">Mobile Number</label>
-                        <div style="display: flex; gap: 0.5rem;">
-                            <input type="text" value="+91" style="width: 60px; text-align: center; font-weight: 600; color: #64748b; background: #e2e8f0; border: 1px solid #cbd5e1;" class="form-input" readonly>
-                            <input type="tel" id="mobile" class="form-input" placeholder="9876543210" pattern="[0-9]{10}" autocomplete="off">
-                        </div>
+                    <div style="text-align: center; padding: 1.75rem 1.25rem; background: #FFF7ED; border: 1.5px dashed #FDBA74; border-radius: 14px; margin-bottom: 1rem;">
+                        <span style="display: inline-block; background: #EA5823; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 10px;">COMING SOON</span>
+                        <h3 style="margin: 0 0 8px; font-size: 1.1rem; font-weight: 800; color: #0f172a;">Mobile SMS OTP Login</h3>
+                        <p style="margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.5;">Mobile SMS OTP verification is coming soon. Please use <strong>Email Login</strong> for instant access.</p>
                     </div>
-                    
-                    <div class="form-group" id="otpGroup" style="display: none;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                            <label class="form-label" for="otp" style="margin-bottom: 0;">Enter OTP</label>
-                            <a href="#" style="font-size: 0.8rem; color: #ff6b35; text-decoration: none;" onclick="sendOtp(event)">Resend OTP</a>
-                        </div>
-                        <input type="text" id="otp" class="form-input" placeholder="123456" maxlength="6" autocomplete="off">
-                    </div>
-                    
-                    <button type="button" class="auth-btn" id="sendOtpBtn" onclick="sendOtp(event)">Send OTP</button>
-                    <button type="button" class="auth-btn" id="verifyOtpBtn" style="display: none;" onclick="verifyOtp(event)">Verify & Login</button>
+                    <button type="button" class="auth-btn" onclick="switchLoginMethod('email')">Use Email Login</button>
                 </form>
             </div>
 

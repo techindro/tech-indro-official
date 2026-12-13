@@ -427,3 +427,99 @@ document.addEventListener('DOMContentLoaded', () => {
         document.head.appendChild(s);
     }
 });
+
+// Global Silicon Valley Ctrl+K / Cmd+K Command Palette
+(function () {
+    const ITEMS = [
+        { title: 'Home', url: 'index.html', tag: 'Page' },
+        { title: 'Live Programs & Batches', url: 'programs.html', tag: 'Courses' },
+        { title: '24/7 AI Mentor', url: 'ai-mentor.html', tag: 'AI' },
+        { title: '110+ AI Tools Directory', url: 'ai-tools.html', tag: 'Tools' },
+        { title: 'TSOC — TECH INDRO Season of Code', url: 'tsoc.html', tag: 'Open Source' },
+        { title: 'JIVA Autonomous AI HR & Jobs', url: 'hiring.html', tag: 'Careers' },
+        { title: 'Inspiro P2P Encrypted Chat', url: 'inspiro.html', tag: 'Community' },
+        { title: 'Shikshak Python Coding Lab', url: 'shikshak-coding.html', tag: 'Lab' },
+        { title: 'Visual AI & System Lab', url: 'system-design.html', tag: 'Visual' },
+        { title: 'Bittu & Chittu Gamified Coding', url: 'bittu.html', tag: 'Game' },
+        { title: 'Verify Certificate', url: 'certificate.html', tag: 'Credentials' },
+        { title: 'Student Dashboard', url: 'dashboard.html', tag: 'Account' },
+        { title: 'Support Desk', url: 'support.html', tag: 'Help' }
+    ];
+
+    let overlay = null;
+    function ensurePalette() {
+        if (overlay) return overlay;
+        overlay = document.createElement('div');
+        overlay.id = 'tiCmdPalette';
+        overlay.style.cssText = 'display:none;position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding-top:12vh;';
+        overlay.innerHTML = `
+            <div style="width:92%;max-width:540px;background:#fff;border-radius:14px;box-shadow:0 25px 60px rgba(15,23,42,0.3);border:1px solid #e2e8f0;overflow:hidden;font-family:inherit;">
+                <div style="display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid #e2e8f0;gap:10px;">
+                    <span style="color:#EA5823;font-weight:800;font-size:0.85rem;">⌘K</span>
+                    <input id="tiCmdInput" type="text" placeholder="Jump to any course, AI tool, lab, or page..." style="flex:1;border:none;outline:none;font-size:0.98rem;color:#0f172a;background:transparent;">
+                    <span style="font-size:0.72rem;color:#64748b;border:1px solid #e2e8f0;padding:2px 6px;border-radius:4px;">ESC</span>
+                </div>
+                <div id="tiCmdList" style="max-height:320px;overflow-y:auto;padding:6px;"></div>
+            </div>
+        `;
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) closePalette(); });
+        document.body.appendChild(overlay);
+        document.getElementById('tiCmdInput').addEventListener('input', (e) => renderList(e.target.value));
+        return overlay;
+    }
+
+    function renderList(q = '') {
+        const list = document.getElementById('tiCmdList');
+        if (!list) return;
+        const term = q.toLowerCase().trim();
+        const matches = term ? ITEMS.filter(i => i.title.toLowerCase().includes(term) || i.tag.toLowerCase().includes(term)) : ITEMS;
+        list.innerHTML = matches.length ? matches.map(i => `
+            <a href="${i.url}" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;text-decoration:none;color:#0f172a;font-size:0.92rem;font-weight:600;" onmouseover="this.style.background='#FFF7ED'" onmouseout="this.style.background='transparent'">
+                <span>${i.title}</span>
+                <span style="font-size:0.72rem;color:#EA5823;background:#FFF7ED;padding:2px 8px;border-radius:999px;border:1px solid #FED7AA;">${i.tag}</span>
+            </a>
+        `).join('') : '<div style="padding:16px;text-align:center;color:#64748b;font-size:0.9rem;">No matching pages found.</div>';
+    }
+
+    function openPalette() {
+        ensurePalette();
+        overlay.style.display = 'flex';
+        const inp = document.getElementById('tiCmdInput');
+        if (inp) { inp.value = ''; renderList(''); setTimeout(() => inp.focus(), 20); }
+    }
+
+    function closePalette() {
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (overlay && overlay.style.display === 'flex') closePalette();
+            else openPalette();
+        } else if (e.key === 'Escape' && overlay && overlay.style.display === 'flex') {
+            closePalette();
+        }
+    });
+})();
+
+// Global Dark / Light Theme CSS & Toggle Support for Entire Website
+(function () {
+    if (!document.getElementById('ti-global-dark-css')) {
+        const s = document.createElement('style');
+        s.id = 'ti-global-dark-css';
+        s.textContent = `
+            html[data-theme="dark"], html[data-theme="dark"] body { background: #111827 !important; color: #f8fafc !important; }
+            html[data-theme="dark"] header { background: #182234 !important; border-color: #273449 !important; }
+            html[data-theme="dark"] .hero, html[data-theme="dark"] .trust-section, html[data-theme="dark"] .cta-section, html[data-theme="dark"] main > section:not(:has(.certificate-container)):not(:has(#certificateCard)) { background: #111827 !important; color: #f8fafc !important; border-color: #273449 !important; }
+            html[data-theme="dark"] .adv-batch-card, html[data-theme="dark"] .adv-path-card, html[data-theme="dark"] .feature-card, html[data-theme="dark"] .benefit-card, html[data-theme="dark"] .project-card, html[data-theme="dark"] .techlingo-card, html[data-theme="dark"] section:has(blockquote) > div { background: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+            html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] h4, html[data-theme="dark"] blockquote, html[data-theme="dark"] .hero-stat-number, html[data-theme="dark"] nav a, html[data-theme="dark"] .logo, html[data-theme="dark"] .logo span, html[data-theme="dark"] .logo-text { color: #f8fafc !important; }
+            html[data-theme="dark"] p, html[data-theme="dark"] .hero-subtitle { color: #cbd5e1 !important; }
+            html[data-theme="dark"] [style*="color: #0f172a"], html[data-theme="dark"] [style*="color: #1A1A1A"], html[data-theme="dark"] [style*="color: #1e293b"] { color: #f8fafc !important; }
+            html[data-theme="dark"] [style*="color: #475569"], html[data-theme="dark"] [style*="color: #64748b"] { color: #cbd5e1 !important; }
+        `;
+        document.head.appendChild(s);
+    }
+    const saved = localStorage.getItem('tech_indro_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+})();

@@ -54,26 +54,6 @@
         "title": "Attention Is All You Need (Transformers)",
         "url": "https://arxiv.org/abs/1706.03762",
         "type": "research"
-      },
-      {
-        "title": "CodeCombat — Play & Learn Python / JavaScript",
-        "url": "https://codecombat.com/",
-        "type": "game"
-      },
-      {
-        "title": "SQL Island — Interactive SQL Adventure Quest",
-        "url": "https://sql-island.informatik.uni-kl.de/",
-        "type": "game"
-      },
-      {
-        "title": "CodinGame — Multiplayer Coding Battles & AI Puzzles",
-        "url": "https://www.codingame.com/",
-        "type": "game"
-      },
-      {
-        "title": "Elevator Saga — JavaScript Algorithm & Logic Simulator",
-        "url": "https://play.elevatorsaga.com/",
-        "type": "game"
       }
     ],
     "image": "https://img.youtube.com/vi/vStJoetOxJg/maxresdefault.jpg"
@@ -2007,11 +1987,6 @@
         "title": "Deep Residual Learning for Image Recognition (ResNet)",
         "url": "https://arxiv.org/abs/1512.03385",
         "type": "research"
-      },
-      {
-        "title": "TensorFlow Neural Network Playground (Interactive)",
-        "url": "https://playground.tensorflow.org/",
-        "type": "game"
       }
     ],
     "image": "https://img.youtube.com/vi/V_xro1bcAuA/maxresdefault.jpg"
@@ -2076,11 +2051,6 @@
         "title": "Scikit-learn: Machine Learning in Python (Pedregosa et al., JMLR)",
         "url": "https://jmlr.csail.mit.edu/papers/v12/pedregosa11a.html",
         "type": "research"
-      },
-      {
-        "title": "Kaggle Notebook Micro-Challenges & Data Battles",
-        "url": "https://www.kaggle.com/competitions",
-        "type": "game"
       }
     ],
     "image": "https://img.youtube.com/vi/ZyhVh-qRZPA/maxresdefault.jpg"
@@ -2145,11 +2115,6 @@
         "title": "HotSpot JVM Architecture & Garbage Collection Optimization",
         "url": "https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf",
         "type": "research"
-      },
-      {
-        "title": "CodinGame Java Multiplayer Arena & Puzzles",
-        "url": "https://www.codingame.com/",
-        "type": "game"
       }
     ],
     "image": "https://img.youtube.com/vi/A74TOX803D0/maxresdefault.jpg"
@@ -2214,11 +2179,6 @@
         "title": "A Relational Model of Data for Large Shared Data Banks (E.F. Codd)",
         "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf",
         "type": "research"
-      },
-      {
-        "title": "SQL Island — Interactive SQL Adventure Quest",
-        "url": "https://sql-island.informatik.uni-kl.de/",
-        "type": "game"
       }
     ],
     "image": "https://img.youtube.com/vi/HXV3zeQKqGY/maxresdefault.jpg"

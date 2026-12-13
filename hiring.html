@@ -1389,12 +1389,12 @@
                 <!-- Triad Metric Scores -->
                 <div class="metrics-triad">
                     <div class="metric-card">
-                        <div class="metric-score green" id="atsScoreVal">94%</div>
+                        <div class="metric-score green" id="atsScoreVal">--%</div>
                         <div class="metric-label">ATS Compatibility Index</div>
                         <div class="metric-desc">Keyword density, project authenticity, syntax score</div>
                     </div>
                     <div class="metric-card">
-                        <div class="metric-score blue" id="techScoreVal">92%</div>
+                        <div class="metric-score blue" id="techScoreVal">--%</div>
                         <div class="metric-label">Technical Rigor Score</div>
                         <div class="metric-desc">Evaluated against production engineering standards</div>
                     </div>
@@ -1957,12 +1957,12 @@ KEY PROJECTS:
             banner.className = 'decision-banner ' + (data.decision === 'UPSKILL_RECOMMENDED' ? 'upskill' : (data.decision === 'CONTINGENT_ACCEPTED' ? 'contingent' : 'accepted'));
             badge.textContent = `STATUS: ${data.decision || 'ACCEPTED'}`;
             headline.textContent = data.decisionHeadline || 'Candidate Cleared Autonomous Screen!';
-            sub.textContent = `ATS Score: ${data.atsScore || 92}% • Allocated Role: ${data.allocatedRole || 'Software Engineer'}`;
+            sub.textContent = `ATS Score: ${data.atsScore !== undefined ? data.atsScore + '%' : '--'} • Allocated Role: ${data.allocatedRole || 'Software Engineer'}`;
 
             const hash = '0x' + Math.random().toString(16).substr(2, 8).toUpperCase() + '...JIVA';
             document.getElementById('verificationHash').textContent = hash;
 
-            document.getElementById('atsScoreVal').textContent = (data.atsScore || 94) + '%';
+            document.getElementById('atsScoreVal').textContent = (data.atsScore !== undefined ? data.atsScore + '%' : '--%');
             document.getElementById('techScoreVal').textContent = (data.technicalDepthScore || 92) + '%';
             document.getElementById('cultureScoreVal').textContent = (data.cultureFitScore || 96) + '%';
 

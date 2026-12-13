@@ -2651,6 +2651,80 @@
     </script>
     <script src="main.js"></script>
     <script src="firebase-config.js"></script>
+<script id="coursera-udemy-features">
+(function () {
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get('id') || 'default-course';
+    const progKey = 'ti_course_progress_' + courseId;
+    const noteKey = 'ti_course_notes_' + courseId;
+
+    const mainTarget = document.querySelector('main .container') || document.querySelectorAll('.container')[1] || document.querySelector('main');
+    if (!mainTarget) return;
+
+    // 1. Coursera-style Progress Bar
+    const barWrap = document.createElement('div');
+    barWrap.style.cssText = 'background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:16px 0;box-shadow:0 4px 12px rgba(15,23,42,0.04);';
+    barWrap.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:0.92rem;color:#0f172a;">
+        <span>Course Progress</span>
+        <span id="tiProgPct" style="color:#EA5823;">0% Completed</span>
+      </div>
+      <div style="height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden;">
+        <div id="tiProgFill" style="height:100%;width:0%;background:#EA5823;transition:width 0.3s ease;"></div>
+      </div>
+    `;
+    mainTarget.prepend(barWrap);
+
+    const modules = document.querySelectorAll('.module-card, .module-item, .syllabus-item');
+    let completed = {};
+    try { completed = JSON.parse(localStorage.getItem(progKey) || '{}'); } catch {}
+
+    function updateBar() {
+      const total = modules.length || 1;
+      const done = Object.values(completed).filter(Boolean).length;
+      const pct = Math.min(100, Math.round((done / total) * 100));
+      const pctEl = document.getElementById('tiProgPct');
+      const fillEl = document.getElementById('tiProgFill');
+      if (pctEl) pctEl.textContent = `${pct}% Completed`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    modules.forEach((mod, idx) => {
+      const cb = document.createElement('label');
+      cb.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:0.82rem;font-weight:600;color:#475569;cursor:pointer;';
+      cb.innerHTML = `<input type="checkbox" ${completed[idx] ? 'checked' : ''} style="accent-color:#EA5823;"> Mark as Complete`;
+      cb.querySelector('input').addEventListener('change', (e) => {
+        completed[idx] = e.target.checked;
+        localStorage.setItem(progKey, JSON.stringify(completed));
+        updateBar();
+      });
+      mod.appendChild(cb);
+    });
+    updateBar();
+
+    // 2. Udemy-style Quick Lesson Notes
+    const notesBox = document.createElement('div');
+    notesBox.style.cssText = 'background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:20px 0;box-shadow:0 4px 12px rgba(15,23,42,0.04);';
+    notesBox.innerHTML = `
+      <div style="font-weight:800;font-size:0.95rem;color:#0f172a;margin-bottom:8px;">My Course Notes</div>
+      <textarea id="tiCourseNotes" rows="3" placeholder="Write quick notes for this course..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:0.9rem;resize:vertical;"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+        <span id="tiNoteSaved" style="font-size:0.78rem;color:#10b981;font-weight:600;"></span>
+        <button id="tiSaveNoteBtn" type="button" style="background:#EA5823;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-weight:700;font-size:0.82rem;cursor:pointer;">Save Note</button>
+      </div>
+    `;
+    mainTarget.appendChild(notesBox);
+    const ta = document.getElementById('tiCourseNotes');
+    if (ta) ta.value = localStorage.getItem(noteKey) || '';
+    document.getElementById('tiSaveNoteBtn')?.addEventListener('click', () => {
+      if (ta) localStorage.setItem(noteKey, ta.value);
+      const st = document.getElementById('tiNoteSaved');
+      if (st) { st.textContent = 'Saved!'; setTimeout(() => st.textContent = '', 2000); }
+    });
+  });
+})();
+</script>
 </body>
 
 </html>
