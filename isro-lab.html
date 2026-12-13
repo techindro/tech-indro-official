@@ -348,51 +348,55 @@
 
         /* Rohini Chat Interface */
         .chat-container {
-            position: absolute;
+            position: fixed;
             right: 0; top: 0; bottom: 0;
-            width: 40%;
-            min-width: 400px;
-            background: rgba(15, 23, 42, 0.7);
+            width: 420px;
+            max-width: 100vw;
+            height: 100dvh;
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(20px);
-            border-left: 1px solid rgba(255,255,255,0.1);
+            border-left: 2px solid #EA5823;
             display: flex;
             flex-direction: column;
-            z-index: 10;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            z-index: 50;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+        }
+        @media (max-width: 768px) {
+            .chat-container { width: 100% !important; left: 0 !important; min-width: 0 !important; }
         }
         .chat-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #fed7aa;
             display: flex;
             align-items: center;
             gap: 1rem;
-            background: rgba(0,0,0,0.2);
+            background: #ffffff;
         }
         .rohini-avatar {
             width: 50px; height: 50px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            border: 2px solid #EA5823;
             display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+            box-shadow: 0 4px 12px rgba(234, 88, 35, 0.25);
             font-size: 1.5rem;
         }
-        .rohini-info h2 { font-size: 1.2rem; margin: 0; color: white; display: flex; align-items: center; gap: 0.5rem; }
-        .rohini-info p { margin: 0; font-size: 0.85rem; color: #38bdf8; }
-        .chat-box { flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; scroll-behavior: smooth; }
+        .rohini-info h2 { font-size: 1.2rem; margin: 0; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; }
+        .rohini-info p { margin: 0; font-size: 0.85rem; color: #EA5823; font-weight: 600; }
+        .chat-box { flex: 1; padding: 1.5rem 1.5rem 95px; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; scroll-behavior: smooth; }
         .chat-box::-webkit-scrollbar { width: 6px; }
         .chat-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
         
         .msg { max-width: 85%; padding: 1rem; border-radius: 16px; line-height: 1.5; font-size: 1rem; animation: popIn 0.3s ease; }
         @keyframes popIn { 0% { opacity: 0; transform: translateY(10px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-        .msg.rohini { background: rgba(14, 165, 233, 0.15); border: 1px solid rgba(14, 165, 233, 0.3); border-top-left-radius: 2px; align-self: flex-start; color: #f1f5f9; }
-        .msg.user { background: linear-gradient(135deg, #3b82f6, #2563eb); border-top-right-radius: 2px; align-self: flex-end; color: white; }
+        .msg.rohini { background: #fff7ed; border: 1px solid #fed7aa; border-top-left-radius: 2px; align-self: flex-start; color: #0f172a; }
+        .msg.user { background: linear-gradient(135deg, #EA5823, #f97316); border-top-right-radius: 2px; align-self: flex-end; color: white; }
         
-        .chat-input-area { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; flex-shrink: 0; padding: 1rem 1.5rem; background: #1e293b; border-top: 2px solid #38bdf8; display: flex; gap: 1rem; box-shadow: 0 -8px 30px rgba(0,0,0,0.6); }
-        .chat-input-area input { flex: 1; background: #ffffff; border: 2px solid #38bdf8; padding: 0.9rem 1.4rem; border-radius: 30px; color: #0f172a; font-size: 1rem; font-weight: 500; }
-        .chat-input-area input:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
-        .send-btn { background: #38bdf8; border: none; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; transition: 0.3s; }
-        .send-btn:hover { transform: scale(1.1); background: #0ea5e9; }
-        .voice-btn { background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.5); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #f472b6; cursor: pointer; transition: 0.3s; }
+        .chat-input-area { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; flex-shrink: 0; padding: 1rem 1.5rem; background: #ffffff; border-top: 2px solid #EA5823; display: flex; gap: 1rem; box-shadow: 0 -8px 30px rgba(0,0,0,0.08); }
+        .chat-input-area input { flex: 1; background: #f8fafc; border: 2px solid #EA5823; padding: 0.9rem 1.4rem; border-radius: 30px; color: #0f172a; font-size: 1rem; font-weight: 500; }
+        .chat-input-area input:focus { outline: none; border-color: #c2410c; box-shadow: 0 0 10px rgba(234, 88, 35, 0.25); }
+        .send-btn { background: #EA5823; border: none; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; transition: 0.3s; }
+        .send-btn:hover { transform: scale(1.1); background: #c2410c; }
+        .voice-btn { background: #fff7ed; border: 1px solid #fdba74; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #EA5823; cursor: pointer; transition: 0.3s; }
         
         .typing-indicator { display: none; gap: 4px; padding: 0.5rem 1rem; background: rgba(255,255,255,0.05); border-radius: 12px; align-self: flex-start; margin-bottom: 1rem; }
         .dot { width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
@@ -445,6 +449,9 @@
     <meta name="twitter:description" content="Tech Indro — LLM Based Adaptive Learning and Career Platform.">
 </head>
 <body>
+    <video autoplay loop muted playsinline style="position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;pointer-events:none;">
+        <source src="assets/isro-bg.mp4" type="video/mp4">
+    </video>
     <div class="stars" id="bgStars"></div>
 
     <div class="lab-header">
@@ -528,19 +535,20 @@
     <!-- Holographic Chat Interface -->
     <div class="chat-container">
         <div class="chat-header">
-            <div class="rohini-avatar">🧑🏽‍🚀</div>
+            <img src="assets/rohini-avatar.jpg" alt="Rohini" class="rohini-avatar" style="object-fit:cover;object-position:top;">
             <div class="rohini-info">
                 <h2>Rohini <i data-lucide="check-circle" style="width:16px; color:#34d399;"></i></h2>
-                <p>Chief ISRO AI Astronomer</p>
+                <p>Chief AI Astronomer</p>
             </div>
-            <button class="voice-btn" style="margin-left:auto; background:none; border:none; box-shadow:none;" onclick="toggleVoice()" id="voiceToggle" title="Toggle Voice Output">
-                <i data-lucide="volume-2"></i>
+            <button class="voice-btn" style="margin-left:auto; width:auto; padding:0 12px; border-radius:999px; font-size:12px; font-weight:700; gap:6px;" onclick="toggleVoice()" id="voiceToggle" title="Toggle Voice Output">
+                <i data-lucide="volume-2" style="width:16px;height:16px;"></i>
+                <span id="voiceToggleLabel">Voice ON</span>
             </button>
         </div>
 
         <div class="chat-box" id="chatBox">
             <div class="msg rohini">
-                Namaskar! Main hoon Rohini, aapki ISRO ki guide. Aaj hum is pure universe ki safar par chalenge! Aapko kis planet ya taare ke baare mein jaanna hai? Just type it, and I'll take you there!
+                Namaskar! Main hoon Rohini, aapki Space AI guide. Aaj hum is pure universe ki safar par chalenge! Aapko kis planet ya taare ke baare mein jaanna hai? Just type it, and I'll take you there!
             </div>
             <div class="typing-indicator" id="typingIndicator">
                 <div class="dot"></div><div class="dot"></div><div class="dot"></div>
@@ -685,12 +693,18 @@
 
         function toggleVoice() {
             voiceEnabled = !voiceEnabled;
+            const btn = document.getElementById('voiceToggle');
+            const label = document.getElementById('voiceToggleLabel');
             const icon = document.querySelector('#voiceToggle i');
             if(voiceEnabled) {
-                icon.setAttribute('data-lucide', 'volume-2');
+                if (icon) icon.setAttribute('data-lucide', 'volume-2');
+                if (label) label.textContent = 'Voice ON';
+                if (btn) { btn.style.background = '#fff7ed'; btn.style.color = '#EA5823'; btn.style.borderColor = '#fdba74'; }
                 speak("Voice is on");
             } else {
-                icon.setAttribute('data-lucide', 'volume-x');
+                if (icon) icon.setAttribute('data-lucide', 'volume-x');
+                if (label) label.textContent = 'Voice OFF';
+                if (btn) { btn.style.background = '#f1f5f9'; btn.style.color = '#64748b'; btn.style.borderColor = '#cbd5e1'; }
                 window.speechSynthesis.cancel();
             }
             lucide.createIcons();

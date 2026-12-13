@@ -1430,6 +1430,14 @@
                     </button>
                     <input type="file" id="fileUploadInput" style="display: none;" onchange="handleFileUpload(event)">
 
+                    <!-- Academic Modes: Tsinghua Socratic & Stanford STORM -->
+                    <button type="button" id="socraticModeBtn" class="btn-prompt-icon" title="Tsinghua Socratic Hint Mode (Guides with hints instead of direct answers)" onclick="toggleSocraticMode()" style="width:auto;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(148,163,184,0.35);">
+                        Socratic
+                    </button>
+                    <button type="button" id="stormBriefBtn" class="btn-prompt-icon" title="Stanford STORM Research Brief (Multi-perspective structured synthesis)" onclick="triggerStormBrief()" style="width:auto;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(148,163,184,0.35);">
+                        STORM Brief
+                    </button>
+
                     <!-- Text Input -->
                     <input type="text" id="chatInputField" class="prompt-input-field" placeholder="Ask a technical doubt, paste code, or ask for architecture..." autocomplete="off">
 
@@ -1869,7 +1877,7 @@
                         message: messageText,
                         lang: lang,
                         agent: currentPersona,
-                        systemInstruction: personaObj.instruction
+                        systemInstruction: (window.socraticModeActive ? personaObj.instruction + " IMPORTANT (Tsinghua Socratic Mode): Do NOT give the final solution or complete code directly. Instead, ask 1-2 guiding questions and give a small conceptual hint so the student discovers the answer themselves." : personaObj.instruction)
                     })
                 });
 
@@ -2362,6 +2370,26 @@
                     console.warn('Failed to parse Chart.js payload:', e);
                 }
             });
+        }
+    </script>
+    <script>
+        function toggleSocraticMode() {
+            window.socraticModeActive = !window.socraticModeActive;
+            const btn = document.getElementById('socraticModeBtn');
+            if (btn) {
+                btn.style.background = window.socraticModeActive ? '#EA5823' : 'transparent';
+                btn.style.color = window.socraticModeActive ? '#ffffff' : '';
+                btn.style.borderColor = window.socraticModeActive ? '#EA5823' : 'rgba(148,163,184,0.35)';
+            }
+        }
+
+        function triggerStormBrief() {
+            const input = document.getElementById('chatInputField');
+            const topic = (input && input.value.trim()) ? input.value.trim() : prompt('Enter a topic for Stanford STORM Research Brief (e.g., Mixture of Experts, Raft Consensus, LoRA):');
+            if (!topic || !topic.trim()) return;
+            input.value = `[Stanford STORM Research Brief] Synthesize a multi-perspective engineering & research brief on "${topic.trim()}" with sections: 1) Core Thesis & Overview, 2) Key Architectures/Methods, 3) Industry & Research Trade-offs, 4) Open Challenges & Next Steps.`;
+            const form = document.getElementById('promptForm');
+            if (form) form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
         }
     </script>
 </body>
