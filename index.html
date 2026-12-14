@@ -1436,6 +1436,53 @@
 </style>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6121285852628882"
          crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "name": "Tech Indro AI-Powered Learning & Career Platform",
+          "provider": { "@type": "Organization", "name": "Tech Indro", "url": "https://techindro.com" },
+          "description": "Interactive Python coding labs, 24/7 Hindi & English AI Mentor, System Design Simulator, and project-backed verified certificates.",
+          "areaServed": "Global"
+        },
+        {
+          "@type": "Product",
+          "name": "Shikshak Pro Pass",
+          "description": "Unlimited 24/7 AI Mentor, Socratic Hint Mode, AI Research Briefs, System Design Lab, and Mock Interviews.",
+          "offers": {
+            "@type": "Offer",
+            "price": "99",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://techindro.com/pricing.html"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Tech Indro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tech Indro is an AI-powered learning and career platform offering interactive coding labs, 24/7 AI mentoring in Hindi and English, system design simulations, and QR-verified certificates."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does Tech Indro cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Video courses and starter labs are free (₹0). Shikshak Pro Pass is ₹99/month ($4.99/month globally), and Verified Skill Certificates are ₹149 ($7.99) one-time."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
     <header>
@@ -2954,7 +3001,7 @@
                     try {
                         const params = new URLSearchParams({
                             page: page.toString(),
-                            limit: '12',
+                            limit: '6',
                             ...(currentSearch && { search: currentSearch }),
                             ...(currentLocation && { location: currentLocation }),
                             ...(currentSource && { source: currentSource }),
@@ -2976,7 +3023,11 @@
                         } else {
                             emptyState.style.display = 'none';
 
-                            const jobsHTML = data.jobs.map((job, i) => createJobCard(job, i)).join('');
+                            const freshJobs = data.jobs.filter(job => {
+                                const ageText = String(job.postedAt || job.posted || job.timeAgo || job.date || '').toLowerCase();
+                                return !(/\b(month|months|year|years)\b/.test(ageText));
+                            });
+                            const jobsHTML = (freshJobs.length ? freshJobs : data.jobs.slice(0, 6)).map((job, i) => createJobCard(job, i)).join('');
 
                             if (append) {
                                 grid.insertAdjacentHTML('beforeend', jobsHTML);

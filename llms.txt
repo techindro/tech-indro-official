@@ -1,0 +1,18 @@
+# Tech Indro
+
+> India's AI-Powered Learning and Career Platform offering interactive coding labs, 24/7 AI mentoring in Hindi and English, system design simulations, and project-backed verified certificates.
+
+## Key Pages
+- [Home](https://techindro.com/): Overview of Tech Indro's AI learning ecosystem and live labs.
+- [Programs](https://techindro.com/programs.html): Curated AI, Python, Full-Stack, and Robotics learning tracks.
+- [Pricing](https://techindro.com/pricing.html): Affordable plans starting at ₹0, Shikshak Pro Pass (₹99/month or $4.99/month), and Verified Certificates (₹149 or $7.99).
+- [24/7 AI Mentor](https://techindro.com/ai-mentor.html): Multi-language AI tutor with Socratic Hint Mode and AI Research Briefs.
+- [System Design Lab](https://techindro.com/system-design.html): Interactive distributed architecture canvas and load simulator.
+- [Python Coding Lab](https://techindro.com/shikshak-coding.html): In-browser Python execution environment.
+- [Verified Certificates](https://techindro.com/certificate.html): QR-verified, LinkedIn-ready proof-of-work credentials.
+- [MCP Agent Hub](https://techindro.com/mcp-hub.html): Multi-server Model Context Protocol integration hub.
+- [TSOC (Tech Indro Summer of Code)](https://techindro.com/tsoc.html): Open-source & flagship AI product incubator featuring SamyamLM, ZiaLabs, and Raplica AI.
+- [Courses](https://techindro.com/course-details.html): Structured, hands-on engineering and AI curriculum.
+- [Gamified Learning & TechLingo](https://techindro.com/quiz.html): Interactive coding challenges, quizzes, streaks, and gamified skill building.
+- [JIVA AI HR & Hiring Portal](https://techindro.com/hiring.html): AI-powered mock interviews, resume evaluation, and direct recruiter hiring pipeline.
+- [AI Tools & Cyber Playground](https://techindro.com/cyber-playground.html): Curated AI productivity tools, Space AI Lab, and interactive developer sandboxes.
