@@ -200,6 +200,9 @@
             <span>Tech Indro</span>
         </div>
         <a href="admin.html" class="nav-item active"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i> Courses</a>
+        <a href="library.html" class="nav-item"><i data-lucide="book-open" style="width:17px;height:17px;"></i> Digital Library</a>
+        <a href="system-design.html" class="nav-item"><i data-lucide="network" style="width:17px;height:17px;"></i> System Design Lab</a>
+        <a href="isro-lab.html" class="nav-item"><i data-lucide="orbit" style="width:17px;height:17px;"></i> Space AI Lab</a>
         <a href="pricing.html" class="nav-item"><i data-lucide="credit-card" style="width:17px;height:17px;"></i> Pricing</a>
         <a href="mcp-hub.html" class="nav-item"><i data-lucide="cpu" style="width:17px;height:17px;"></i> MCP Hub</a>
         <a href="certificate.html" class="nav-item"><i data-lucide="award" style="width:17px;height:17px;"></i> Certificates</a>
@@ -236,7 +239,14 @@
             </div>
 
             <div class="card">
-                <h2>Published Catalog</h2>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+                    <h2 style="margin:0;">Published Catalog</h2>
+                    <div style="display:flex;gap:6px;">
+                        <button type="button" onclick="setCourseFilter('all', this)" class="c-filter-btn" style="border:1px solid #EA5823;background:#EA5823;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">All</button>
+                        <button type="button" onclick="setCourseFilter('free', this)" class="c-filter-btn" style="border:1px solid #e2e8f0;background:#f8fafc;color:#475569;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Free</button>
+                        <button type="button" onclick="setCourseFilter('paid', this)" class="c-filter-btn" style="border:1px solid #e2e8f0;background:#f8fafc;color:#475569;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Paid</button>
+                    </div>
+                </div>
                 <input type="text" class="search-bar" id="courseSearch" placeholder="Search courses by title or category..." oninput="renderCourses()">
                 <div id="coursesList">Loading courses...</div>
             </div>
@@ -246,6 +256,22 @@
     <script>
         if (window.lucide) lucide.createIcons();
         let allCourses = [];
+        let courseFilter = 'all';
+
+        function setCourseFilter(mode, btn) {
+            courseFilter = mode;
+            document.querySelectorAll('.c-filter-btn').forEach(b => {
+                b.style.background = '#f8fafc';
+                b.style.color = '#475569';
+                b.style.borderColor = '#e2e8f0';
+            });
+            if (btn) {
+                btn.style.background = '#EA5823';
+                btn.style.color = '#ffffff';
+                btn.style.borderColor = '#EA5823';
+            }
+            renderCourses();
+        }
 
         async function loadCourses() {
             try {
@@ -264,9 +290,12 @@
         function renderCourses() {
             const listEl = document.getElementById('coursesList');
             const q = (document.getElementById('courseSearch').value || '').toLowerCase();
-            const filtered = allCourses.filter(c =>
-                (c.title || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q)
-            );
+            const filtered = allCourses.filter(c => {
+                const matchText = (c.title || '').toLowerCase().includes(q) || (c.category || '').toLowerCase().includes(q);
+                const isPaid = Number(c.price) > 0;
+                const matchTab = courseFilter === 'all' || (courseFilter === 'paid' && isPaid) || (courseFilter === 'free' && !isPaid);
+                return matchText && matchTab;
+            });
             if (!filtered.length) {
                 listEl.innerHTML = '<p style="color:#64748b;font-size:14px;">No matching courses found.</p>';
                 return;

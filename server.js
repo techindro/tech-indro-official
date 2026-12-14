@@ -271,7 +271,7 @@ app.use((req, res, next) => {
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; " +
         "font-src 'self' https://fonts.gstatic.com data:; " +
         "img-src 'self' data: https: blob:; " +
-        `connect-src 'self' https://api.razorpay.com https://api.groq.com https://api.sarvam.ai https://generativelanguage.googleapis.com https://kroki.io https://ce.judge0.com ws: wss: ${posthogCspSource}; ` +
+        `connect-src 'self' https://api.razorpay.com https://api.groq.com https://api.sarvam.ai https://generativelanguage.googleapis.com https://kroki.io https://ce.judge0.com https://openlibrary.org https://api.openalex.org ws: wss: ${posthogCspSource}; ` +
         "worker-src 'self' blob:; " +
         "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://www.youtube.com https://www.youtube-nocookie.com; " +
         "object-src 'none'; " +

@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Library — Free Books &amp; Research Papers | Tech Indro</title>
-    <meta name="description" content="Search and read free open-access books and peer-reviewed research papers on Tech Indro Digital Library.">
+    <title>TechIndro Digital Library — Free Books &amp; Research Papers</title>
+    <meta name="description" content="Search and read free open-access books and peer-reviewed research papers on TechIndro Digital Library.">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        *, *::before, *::after { box-sizing: border-box; }
         body {
-            background: #f8fafc;
+            background: #ffffff;
             color: #0f172a;
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
@@ -18,62 +22,90 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            max-width: 1180px;
+            max-width: 1240px;
+            min-height: 82px;
             margin: 0 auto;
-            padding: 18px 20px;
+            padding: 14px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            background: #ffffff;
         }
-        .top-nav a { text-decoration: none; color: #0f172a; font-weight: 700; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 55px;
+            text-decoration: none;
+            color: #000000;
+            font-weight: 400;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+        .brand img { height: 100%; width: auto; border-radius: 14px; object-fit: contain; }
+        .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+        .nav-links a { text-decoration: none; color: #475569; font-weight: 600; padding: 6px 4px; position: relative; transition: color 0.2s; }
+        .nav-links a:not(.nav-login)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #EA5823; transform: scaleX(0); transition: transform 0.2s ease; border-radius: 2px; }
+        .nav-links a:not(.nav-login):hover::after, .nav-links a.active::after { transform: scaleX(1); }
+        .nav-links a.active, .nav-links a:not(.nav-login):hover { color: #EA5823; font-weight: 700; }
+        .nav-login { background: #EA5823; color: #ffffff !important; padding: 8px 18px; border-radius: 999px; font-weight: 700 !important; }
         .lib-hero {
-            max-width: 860px;
-            margin: 18px auto 24px;
+            position: relative;
+            background: linear-gradient(120deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.62)),
+                        url('assets/library-bg.jpg') center/cover no-repeat;
+            padding: 64px 24px 110px;
             text-align: center;
-            padding: 0 20px;
+            color: #ffffff;
         }
         .lib-badge {
             display: inline-block;
-            background: #fff7ed;
-            color: #EA5823;
-            border: 1px solid #fed7aa;
-            padding: 6px 14px;
+            background: #EA5823;
+            color: #ffffff;
+            padding: 6px 16px;
             border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            margin-bottom: 14px;
         }
-        .lib-hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; }
-        .lib-hero p { color: #475569; margin: 0 0 20px; line-height: 1.6; }
+        .lib-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 10px; font-weight: 800; }
+        .lib-hero p { color: #e2e8f0; max-width: 600px; margin: 0 auto 24px; line-height: 1.6; }
         .search-wrap {
             display: flex;
-            gap: 10px;
-            max-width: 680px;
+            gap: 8px;
+            max-width: 620px;
             margin: 0 auto 16px;
-            flex-wrap: wrap;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 999px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
         }
         .search-wrap input {
             flex: 1;
-            min-width: 220px;
-            padding: 13px 16px;
-            border-radius: 12px;
-            border: 1.5px solid #cbd5e1;
-            font-size: 1rem;
+            min-width: 160px;
+            padding: 11px 18px;
+            border: none;
+            background: transparent;
+            font-size: 0.98rem;
             font-family: inherit;
+            color: #0f172a;
         }
-        .search-wrap input:focus { outline: none; border-color: #EA5823; }
+        .search-wrap input:focus { outline: none; }
         .search-wrap button {
             background: #EA5823;
             color: #ffffff;
             border: none;
-            border-radius: 12px;
-            padding: 13px 22px;
+            border-radius: 999px;
+            padding: 11px 24px;
             font-weight: 700;
             cursor: pointer;
         }
+        .hero-stats { font-size: 13px; color: #e2e8f0; font-weight: 600; margin-bottom: 18px; }
         .tabs {
             display: inline-flex;
-            gap: 8px;
-            background: #e2e8f0;
-            padding: 4px;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 5px;
             border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
         .tab-btn {
             border: none;
@@ -83,72 +115,171 @@
             font-size: 13px;
             cursor: pointer;
             background: transparent;
-            color: #0f172a;
+            color: #cbd5e1;
         }
         .tab-btn.active { background: #EA5823; color: #ffffff; }
+        .curated-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1140px;
+            margin: -68px auto 36px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+        @media (max-width: 860px) {
+            .curated-grid { grid-template-columns: 1fr; margin-top: 24px; }
+            .nav-links { display: none; }
+        }
+        .curated-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .curated-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: #fff7ed;
+            color: #EA5823;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .curated-card h3 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+        .curated-card p { margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.5; flex: 1; }
+        .curated-pill {
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .curated-btn {
+            background: #EA5823;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .curated-btn:hover { background: #c2410c; }
         .results-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 20px;
-            max-width: 1180px;
-            margin: 24px auto 60px;
-            padding: 0 20px;
+            max-width: 1140px;
+            margin: 0 auto 64px;
+            padding: 0 24px;
         }
         .item-card {
             background: #ffffff;
-            border: 1px solid #e2e8f0;
+            border: 1.5px solid #e2e8f0;
             border-radius: 16px;
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         }
-        .item-title { font-weight: 700; font-size: 1rem; line-height: 1.4; color: #0f172a; }
-        .item-meta { font-size: 0.85rem; color: #64748b; flex: 1; }
+        .item-card:hover { transform: translateY(-3px); border-color: #EA5823; box-shadow: 0 12px 28px rgba(234, 88, 35, 0.12); }
+        .book-cover { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #f1f5f9; }
+        .item-title { font-weight: 700; font-size: 0.98rem; line-height: 1.4; }
+        .item-meta { font-size: 0.84rem; color: #64748b; flex: 1; }
         .read-btn {
-            display: inline-block;
-            text-align: center;
-            background: #fff7ed;
-            color: #EA5823;
-            border: 1px solid #fed7aa;
-            padding: 9px 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #EA5823;
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
             border-radius: 10px;
             font-weight: 700;
             font-size: 13px;
             text-decoration: none;
+            transition: background 0.15s ease;
         }
-        .read-btn:hover { background: #EA5823; color: #ffffff; }
+        .read-btn:hover { background: #c2410c; color: #ffffff; }
     </style>
 </head>
 <body>
     <nav class="top-nav">
-        <a href="index.html">TECH INDRO LIBRARY</a>
-        <div style="display:flex;gap:16px;font-size:14px;">
-            <a href="programs.html" style="color:#475569;">Programs</a>
-            <a href="ai-mentor.html" style="color:#475569;">AI Mentor</a>
-            <a href="index.html" style="color:#EA5823;">Home</a>
+        <a href="index.html" class="brand">
+            <img src="favicon.png" alt="Tech Indro">
+            <span>TECH INDRO</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="library.html" class="active">All Books</a>
+            <a href="programs.html">Tutorials</a>
+            <a href="about.html">About</a>
+            <a href="login.html" class="nav-login">Sign In</a>
         </div>
     </nav>
 
     <section class="lib-hero">
-        <div class="lib-badge">100% FREE &amp; OPEN-ACCESS</div>
-        <h1>Tech Indro Digital Library</h1>
-        <p>Search millions of copyright-free books and open-access research papers in one place.</p>
+        <div class="lib-badge">WELCOME TO TECHINDRO LIBRARY</div>
+        <h1>TechIndro Digital Library</h1>
+        <p>Learn Coding, AI &amp; Technology for Free</p>
         <div class="search-wrap">
-            <input type="text" id="libQuery" value="Artificial Intelligence" placeholder="Search any book, topic, or research paper...">
-            <button type="button" onclick="searchLibrary()">Search</button>
+            <input type="text" id="libQuery" value="Artificial Intelligence" placeholder="Search books, notes, coding tutorials, topics...">
+            <button type="button" onclick="searchLibrary()">Search &rarr;</button>
         </div>
+        <div class="hero-stats">5,000+ Books &bull; 120+ Coding Topics &bull; 100% Free for Students</div>
         <div class="tabs">
             <button type="button" class="tab-btn active" id="tabBooks" onclick="switchTab('books')">Free Books</button>
+            <button type="button" class="tab-btn" id="tabClassics" onclick="quickTopic('Think and Grow Rich Art of War Meditations')">Popular Classics</button>
             <button type="button" class="tab-btn" id="tabPapers" onclick="switchTab('papers')">Research Papers</button>
+        </div>
+    </section>
+
+    <section class="curated-grid">
+        <div class="curated-card">
+            <div class="curated-icon"><i data-lucide="code-2" style="width:18px;height:18px;"></i></div>
+            <h3>Web Development</h3>
+            <p>Master HTML, CSS, JavaScript, React, Node.js, and modern full-stack frameworks.</p>
+            <span class="curated-pill">240+ Resources</span>
+            <button class="curated-btn" onclick="quickTopic('Web Development JavaScript')">Start Reading &rarr;</button>
+        </div>
+        <div class="curated-card">
+            <div class="curated-icon"><i data-lucide="cpu" style="width:18px;height:18px;"></i></div>
+            <h3>Artificial Intelligence &amp; ML</h3>
+            <p>Learn Python, Machine Learning, Deep Learning, Neural Networks, and Generative AI.</p>
+            <span class="curated-pill">180+ Resources</span>
+            <button class="curated-btn" onclick="quickTopic('Artificial Intelligence Machine Learning')">Start Reading &rarr;</button>
+        </div>
+        <div class="curated-card">
+            <div class="curated-icon"><i data-lucide="git-branch" style="width:18px;height:18px;"></i></div>
+            <h3>DSA &amp; Coding</h3>
+            <p>Ace coding interviews with Data Structures, Algorithms, and Problem Solving.</p>
+            <span class="curated-pill">320+ Problems</span>
+            <button class="curated-btn" onclick="quickTopic('Data Structures Algorithms')">Start Reading &rarr;</button>
         </div>
     </section>
 
     <section class="results-grid" id="libResults"></section>
 
     <script>
+        if (window.lucide) lucide.createIcons();
         let currentTab = 'books';
+
+        function quickTopic(topic) {
+            document.getElementById('libQuery').value = topic;
+            searchLibrary();
+            document.getElementById('libResults').scrollIntoView({ behavior: 'smooth' });
+        }
 
         function switchTab(tab) {
             currentTab = tab;
@@ -171,13 +302,19 @@
                         grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">No free books found. Try another keyword.</p>';
                         return;
                     }
-                    grid.innerHTML = docs.map(b => `
-                        <div class="item-card">
-                            <div class="item-title">${b.title || 'Untitled Book'}</div>
-                            <div class="item-meta">${(b.author_name && b.author_name[0]) ? b.author_name[0] : 'Open Library'} &middot; ${b.first_publish_year || ''}</div>
-                            <a class="read-btn" href="https://openlibrary.org${b.key}" target="_blank" rel="noopener">Read Free Book</a>
-                        </div>
-                    `).join('');
+                    grid.innerHTML = docs.map(b => {
+                        const cover = b.cover_i
+                            ? `https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg`
+                            : 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=70';
+                        return `
+                            <div class="item-card">
+                                <img class="book-cover" src="${cover}" alt="${b.title || 'Book'}" loading="lazy">
+                                <div class="item-title">${b.title || 'Untitled Book'}</div>
+                                <div class="item-meta">${(b.author_name && b.author_name[0]) ? b.author_name[0] : 'Open Library'} &middot; ${b.first_publish_year || ''}</div>
+                                <a class="read-btn" href="https://openlibrary.org${b.key}" target="_blank" rel="noopener">Read Free Book</a>
+                            </div>
+                        `;
+                    }).join('');
                 } else {
                     const res = await fetch('https://api.openalex.org/works?search=' + encodeURIComponent(q) + '&filter=is_oa:true&per-page=12');
                     const data = await res.json();
@@ -190,6 +327,7 @@
                         const pdfUrl = (w.open_access && w.open_access.oa_url) || w.doi || w.id;
                         return `
                             <div class="item-card">
+                                <div style="font-size:11px;font-weight:700;color:#EA5823;background:#fff7ed;padding:4px 10px;border-radius:999px;align-self:flex-start;">OPEN-ACCESS PAPER</div>
                                 <div class="item-title">${w.title || 'Untitled Paper'}</div>
                                 <div class="item-meta">Published: ${w.publication_year || 'N/A'} &middot; Citations: ${w.cited_by_count || 0}</div>
                                 <a class="read-btn" href="${pdfUrl}" target="_blank" rel="noopener">Read Research Paper</a>
@@ -204,5 +342,113 @@
 
         searchLibrary();
     </script>
+    <footer style="background: #1e293b; color: #f8fafc; padding: 4rem 0 0; font-family: 'Inter', sans-serif;">
+            <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem;">
+                    
+                    <!-- Column 1: Brand & Apps -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <a href="index.html" style="display: flex; align-items: center; text-decoration: none; gap: 12px; margin-bottom: 1rem;">
+                            <img src="assets/logo.svg" alt="Tech Indro Logo" style="height: 45px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: white;">
+                            <span style="font-family: 'Calibri', sans-serif; font-weight: 400; font-size: 1.6rem; letter-spacing: 1px; color: white;">TECH INDRO</span>
+                        </a>
+                        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin: 0;">
+                            AI-Powered Learning and Career Platform.
+                        </p>
+                        <div style="display: flex; gap: 10px; margin-top: 1.25rem; align-items: center; flex-wrap: wrap;">
+                            <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 40px; cursor: pointer;">
+                            </a>
+                            <a href="https://apple.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 40px; cursor: pointer;">
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Popular Programs -->
+                    <div>
+                        <h3 style="color: white; font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.5px;">Popular Programs</h3>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                            <li><a href="programs.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Ethical Hacking</a></li>
+                            <li><a href="programs.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Data Science & AI</a></li>
+                            <li><a href="isro-lab.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">ISRO Space Lab</a></li>
+                            <li><a href="cyber-playground.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Cyber Playground</a></li>
+                            <li><a href="portfolio.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">AI Portfolio Builder</a></li>
+                            <li><a href="bookmarks.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Study Notes & Flashcards</a></li>
+                            <li><a href="quiz.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Tech Test Series</a></li>
+                            <li><a href="javascript:void(0)" onclick="toggleLatestJobsView(true)" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; display: inline-flex; align-items: center; gap: 6px;">Latest Jobs <span style="background: #ff6b35; color: white; padding: 1px 6px; border-radius: 4px; font-size: 0.68rem; font-weight: 700;">LIVE</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Company -->
+                    <div>
+                        <h3 style="color: white; font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.5px;">Company</h3>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                            <li><a href="#" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">About Us</a></li>
+                            <li><a href="hiring.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Careers <span style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; margin-left: 5px; font-weight: 700;">Hiring • JIVA AI</span></a></li>
+                            <li><a href="#" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Success Stories</a></li>
+                            <li><a href="#" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Become a Mentor</a></li>
+                            <li><a href="support.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem; transition: color 0.2s;">Support & Help Desk</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Contact & Social -->
+                    <div>
+                        <h3 style="color: white; font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; letter-spacing: 0.5px;">Get in Touch</h3>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                            <li style="color: #cbd5e1; font-size: 0.95rem; display: flex; align-items: center; gap: 10px;">
+                                <i data-lucide="mail" style="width: 18px; height: 18px; color: #ff6b35;"></i> support@techindro.com
+                            </li>
+                            <li style="color: #cbd5e1; font-size: 0.95rem; display: flex; align-items: center; gap: 10px;">
+                                <i data-lucide="phone" style="width: 18px; height: 18px; color: #ff6b35;"></i> +91 7007896695
+                            </li>
+                            <li style="color: #cbd5e1; font-size: 0.95rem; display: flex; align-items: center; gap: 10px;">
+                                <i data-lucide="map-pin" style="width: 18px; height: 18px; color: #ff6b35;"></i> Tech Indro HQ, Varanasi
+                            </li>
+                        </ul>
+                        
+                        <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; align-items: center;">
+                            <!-- YouTube -->
+                            <a href="https://www.youtube.com/@TechIndro" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="color: white; background: rgba(255,255,255,0.1); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; text-decoration: none;" onmouseover="this.style.background='#ff0000'; this.style.transform='translateY(-3px)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                            </a>
+                            <!-- LinkedIn -->
+                            <a href="https://www.linkedin.com/company/tech-indro/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="color: white; background: rgba(255,255,255,0.1); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; text-decoration: none;" onmouseover="this.style.background='#0077b5'; this.style.transform='translateY(-3px)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color: white; background: rgba(255,255,255,0.1); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; text-decoration: none;" onmouseover="this.style.background='#e1306c'; this.style.transform='translateY(-3px)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <!-- GitHub -->
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="color: white; background: rgba(255,255,255,0.1); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.3s; text-decoration: none;" onmouseover="this.style.background='#333'; this.style.transform='translateY(-3px)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(0)'">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 0;">
+                <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <p style="color: #94a3b8; font-size: 0.9rem; margin: 0;">&copy; 2026 Tech Indro. All Rights Reserved<a href="shikshak-coding.html" style="color: inherit; text-decoration: none; cursor: pointer;" title="Tech Indro Workspace">.</a></p>
+                    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                        <a href="terms.html" style="color: #94a3b8; text-decoration: none; font-size: 0.9rem;">Terms & Conditions</a>
+                        <a href="privacy.html" style="color: #94a3b8; text-decoration: none; font-size: 0.9rem;">Privacy Policy</a>
+                        <a href="#cookie-preferences" class="btn-cookie-preferences" style="color: #ff6b35; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Cookie Preferences</a>
+                        <a href="refund.html" style="color: #94a3b8; text-decoration: none; font-size: 0.9rem;">Refund Policy</a>
+                    </div>
+                </div>
+            </div>
+</footer>
 </body>
 </html>

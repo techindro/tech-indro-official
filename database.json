@@ -84,6 +84,207 @@
   },
   "jobs": [
     {
+      "id": "adzuna_1797278449193_k50yty",
+      "title": "Software Engineer",
+      "company": "DC Web Services",
+      "location": "Noida, Ghaziabad",
+      "salary": "₹600K – ₹960K",
+      "url": "https://www.adzuna.in/details/5972375109?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "We are hiring a .NET Developer with 2 years of experience to maintain and extend Quick Dry Cleaning Software, our point-of-sale and operations software for dry-cleaning and laundry businesses. You wil",
+      "type": "Full-time",
+      "postedAt": "2026-11-20T09:35:41Z",
+      "fetchedAt": "2026-12-14T20:00:49.193Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=dcwebservices.com&sz=128",
+      "companyTier": "mnc-it",
+      "companyTierLabel": "MNCs & IT Services",
+      "companyTierBadge": "MNC / IT Services",
+      "companyTierIcon": "building",
+      "companyTierColor": "#475569",
+      "companyTierBg": "rgba(71, 85, 105, 0.1)",
+      "companyTierBorder": "rgba(71, 85, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc"
+      ]
+    },
+    {
+      "id": "adzuna_1797278451700_e1wu4s",
+      "title": "AI Developers INDIA",
+      "company": "PentaFour Group",
+      "location": "Kyasaram, Hyderabad",
+      "salary": "₹500K – ₹800K",
+      "url": "https://www.adzuna.in/details/5996474856?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "This is a remote position. Job Description – AI Developer (Oracle ERP AI Integration Experience Preferred) We are looking for an experienced AI Developer with a minimum of 4 years of hands-on experien",
+      "type": "Full-time",
+      "postedAt": "2026-12-10T02:55:33Z",
+      "fetchedAt": "2026-12-14T20:00:51.700Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=pentafourgroup.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797278454787_snuqcp",
+      "title": "Senior Associate, Senior Data Manager, Clinical Data Sciences",
+      "company": "Pfizer",
+      "location": "Chennai, Tamil Nadu",
+      "salary": null,
+      "url": "https://www.adzuna.in/land/ad/6003934813?se=cE7IEfn38RGd099Esl4Lag&utm_medium=api&utm_source=440a82d2&v=8764B16381CDC46769C850A0C6ECB6B181123530",
+      "source": "adzuna",
+      "snippet": "This job is with Pfizer, an inclusive employer and a member of myGwork – the largest global platform for the LGBTQ business community. Please do not contact the recruiter directly. Use Your Power for",
+      "type": "Full-time",
+      "postedAt": "2026-12-14T23:05:51Z",
+      "fetchedAt": "2026-12-14T20:00:54.787Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=pfizer.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797278454789_tmo2z7",
+      "title": "Data Scientist",
+      "company": "Vrinda International",
+      "location": "Hyderabad, Telangana",
+      "salary": "₹1500K – ₹1500K",
+      "url": "https://www.adzuna.in/details/5993599116?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Summary We are seeking an experienced Data Scientist to join our IT Services division, where you will play a pivotal role in driving data-driven decision-making and optimizing operational efficiency.",
+      "type": "Full-time",
+      "postedAt": "2026-12-08T00:54:31Z",
+      "fetchedAt": "2026-12-14T20:00:54.789Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=vrindainternational.com&sz=128",
+      "companyTier": "startups",
+      "companyTierLabel": "High-Growth Startups",
+      "companyTierBadge": "High-Growth Startup",
+      "companyTierIcon": "trending-up",
+      "companyTierColor": "#059669",
+      "companyTierBg": "rgba(5, 150, 105, 0.1)",
+      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "top-asian"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Top Asian"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Top Asian (NUS/NTU)"
+      ]
+    },
+    {
+      "id": "adzuna_1797278454789_2ivbgp",
+      "title": "Data Scientist",
+      "company": "Fuku",
+      "location": "India",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/5702235807?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Job Title: Data Scientist – Healthcare Analytics Location: Bangalore Acme Analytics is seeking a talented Data Scientist to join our Healthcare Analytics team. The ideal candidate will play a key role",
+      "type": "Full-time",
+      "postedAt": "2026-04-17T10:47:41Z",
+      "fetchedAt": "2026-12-14T20:00:54.789Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=fuku.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
+      "id": "adzuna_1797278457138_07p9dq",
+      "title": "Frontend Developer",
+      "company": "Training Basket",
+      "location": "Ator Nagla, Ghaziabad",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/6003619895?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Develop responsive and user-friendly web pages. Build website interfaces using HTML, CSS and JavaScript. Work with modern frontend frameworks such as React.js. Ensure website compatibility across diff",
+      "type": "Full-time",
+      "postedAt": "2026-12-14T16:57:51Z",
+      "fetchedAt": "2026-12-14T20:00:57.138Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=trainingbasket.com&sz=128",
+      "companyTier": "tier-1-product",
+      "companyTierLabel": "Tier-1 Product",
+      "companyTierBadge": "Tier-1 Product",
+      "companyTierIcon": "gem",
+      "companyTierColor": "#2563eb",
+      "companyTierBg": "rgba(37, 99, 235, 0.1)",
+      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "global-elite"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Global Elite"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Global Elite (MIT/Stanford/ETH)"
+      ]
+    },
+    {
       "id": "adzuna_1797157140185_f8df6n",
       "title": "Senior Software Engineer",
       "company": "JLL",
@@ -16604,215 +16805,14 @@
       "logo": "/assets/logos/google-research.svg",
       "degreeLevel": "Pre-Doc / PhD",
       "educationTier": "premier-labs"
-    },
-    {
-      "id": "techindro_intern_07",
-      "title": "FinTech Platform Developer Intern",
-      "company": "Razorpay",
-      "location": "Bengaluru, Karnataka",
-      "salary": "₹60K – ₹85K / month",
-      "url": "https://razorpay.com/jobs",
-      "source": "adzuna",
-      "snippet": "Help construct ultra-reliable payment gateways, automated reconciliation engines, and developer-friendly REST/GraphQL APIs.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-10T09:07:21.990Z",
-      "fetchedAt": "2026-09-11T05:07:21.990Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=razorpay.com&sz=128",
-      "companyTier": "startups",
-      "companyTierLabel": "High-Growth Startups",
-      "companyTierBadge": "Unicorn / Startup",
-      "companyTierColor": "#059669",
-      "companyTierBg": "rgba(5, 150, 105, 0.1)",
-      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Top Asian (NUS/NTU)"
-      ]
-    },
-    {
-      "id": "techindro_intern_06",
-      "title": "Backend Engineering Intern (Go / Distributed DBs)",
-      "company": "Zomato",
-      "location": "Gurugram, Haryana",
-      "salary": "₹50K – ₹75K / month",
-      "url": "https://www.zomato.com/careers",
-      "source": "adzuna",
-      "snippet": "Build real-time dispatch systems, payment orchestrators, and order delivery microservices capable of handling 50,000+ RPS.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-10T11:07:21.990Z",
-      "fetchedAt": "2026-09-11T05:07:21.990Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=zomato.com&sz=128",
-      "companyTier": "startups",
-      "companyTierLabel": "High-Growth Startups",
-      "companyTierBadge": "Unicorn / Startup",
-      "companyTierColor": "#059669",
-      "companyTierBg": "rgba(5, 150, 105, 0.1)",
-      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "top-asian"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Top Asian"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Top Asian (NUS/NTU)"
-      ]
-    },
-    {
-      "id": "techindro_intern_05",
-      "title": "Machine Learning & Product Engineering Intern",
-      "company": "Adobe",
-      "location": "Noida / Bengaluru",
-      "salary": "₹75K – ₹95K / month",
-      "url": "https://www.adobe.com/careers/university.html",
-      "source": "adzuna",
-      "snippet": "Work on Adobe Firefly neural rendering, creative cloud desktop/web micro-frontends, and document intelligence algorithms.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-10T15:07:21.990Z",
-      "fetchedAt": "2026-09-11T05:07:21.990Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=adobe.com&sz=128",
-      "companyTier": "tier-1-product",
-      "companyTierLabel": "Tier-1 Product",
-      "companyTierBadge": "Tier-1 Product",
-      "companyTierColor": "#2563eb",
-      "companyTierBg": "rgba(37, 99, 235, 0.1)",
-      "companyTierBorder": "rgba(37, 99, 235, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ]
-    },
-    {
-      "id": "techindro_intern_04",
-      "title": "Research & Applied AI Intern",
-      "company": "Microsoft",
-      "location": "Hyderabad / Bengaluru",
-      "salary": "₹1.0L – ₹1.25L / month",
-      "url": "https://careers.microsoft.com/students",
-      "source": "adzuna",
-      "snippet": "Conduct cutting-edge research in generative models, NLP, Copilot extensions, and scalable cloud ML pipelines at Microsoft India Development Center.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-10T20:07:21.990Z",
-      "fetchedAt": "2026-09-11T05:07:21.990Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=microsoft.com&sz=128",
-      "companyTier": "faang",
-      "companyTierLabel": "FAANG+",
-      "companyTierBadge": "FAANG+",
-      "companyTierColor": "#8b5cf6",
-      "companyTierBg": "rgba(139, 92, 246, 0.1)",
-      "companyTierBorder": "rgba(139, 92, 246, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ]
-    },
-    {
-      "id": "techindro_intern_03",
-      "title": "Software Development Engineer (SDE) Intern",
-      "company": "Amazon",
-      "location": "Bengaluru / Hyderabad",
-      "salary": "₹80K – ₹1.1L / month",
-      "url": "https://amazon.jobs/en/teams/internships-for-students",
-      "source": "adzuna",
-      "snippet": "Collaborate with senior SDEs on AWS, retail eCommerce, or Alexa speech recognition engines solving customer-facing scalability problems.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-10T22:07:21.990Z",
-      "fetchedAt": "2026-09-11T05:07:21.990Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=amazon.com&sz=128",
-      "companyTier": "faang",
-      "companyTierLabel": "FAANG+",
-      "companyTierBadge": "FAANG+",
-      "companyTierColor": "#8b5cf6",
-      "companyTierBg": "rgba(139, 92, 246, 0.1)",
-      "companyTierBorder": "rgba(139, 92, 246, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ]
-    },
-    {
-      "id": "techindro_intern_02",
-      "title": "Quantitative Trading Systems Intern",
-      "company": "Tower Research Capital",
-      "location": "Gurugram / Delhi NCR",
-      "salary": "₹1.5L – ₹2.0L / month",
-      "url": "https://www.tower-research.com/students",
-      "source": "adzuna",
-      "snippet": "Exceptional undergraduate internship in high-performance C++ algorithmic execution, kernel networking, and high-frequency order routing architectures.",
-      "type": "Internship",
-      "opportunityType": "internship",
-      "postedAt": "2026-09-11T00:07:21.989Z",
-      "fetchedAt": "2026-09-11T05:07:21.989Z",
-      "companyLogo": "https://www.google.com/s2/favicons?domain=tower-research.com&sz=128",
-      "companyTier": "hft-quant",
-      "companyTierLabel": "HFT & Quant",
-      "companyTierBadge": "HFT & Quant",
-      "companyTierColor": "#d97706",
-      "companyTierBg": "rgba(217, 119, 6, 0.1)",
-      "companyTierBorder": "rgba(217, 119, 6, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite",
-        "ivy-league"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite",
-        "US Ivy League"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)",
-        "️ US Ivy League"
-      ]
     }
   ],
   "jobsMeta": {
-    "lastFetchedAt": "2026-12-13T10:19:20.854Z",
-    "totalFetched": 576,
+    "lastFetchedAt": "2026-12-14T20:01:10.378Z",
+    "totalFetched": 582,
     "providers": {
-      "adzuna": 2375,
-      "remotive": 1334
+      "adzuna": 2469,
+      "remotive": 1382
     }
   },
   "certificates": [
@@ -17442,6 +17442,7 @@
     }
   ],
   "readNotifications": [
-    "jobs-sync-2026-12-13T10:19:20.854Z"
+    "jobs-sync-2026-12-13T10:19:20.854Z",
+    "jobs-sync-2026-12-14T20:01:10.378Z"
   ]
 }
