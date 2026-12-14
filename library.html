@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library — Free Books &amp; Research Papers | Tech Indro</title>
+    <meta name="description" content="Search and read free open-access books and peer-reviewed research papers on Tech Indro Digital Library.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+        }
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px 20px;
+        }
+        .top-nav a { text-decoration: none; color: #0f172a; font-weight: 700; }
+        .lib-hero {
+            max-width: 860px;
+            margin: 18px auto 24px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        .lib-badge {
+            display: inline-block;
+            background: #fff7ed;
+            color: #EA5823;
+            border: 1px solid #fed7aa;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .lib-hero h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; }
+        .lib-hero p { color: #475569; margin: 0 0 20px; line-height: 1.6; }
+        .search-wrap {
+            display: flex;
+            gap: 10px;
+            max-width: 680px;
+            margin: 0 auto 16px;
+            flex-wrap: wrap;
+        }
+        .search-wrap input {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .search-wrap input:focus { outline: none; border-color: #EA5823; }
+        .search-wrap button {
+            background: #EA5823;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 22px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .tabs {
+            display: inline-flex;
+            gap: 8px;
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 999px;
+        }
+        .tab-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            background: transparent;
+            color: #0f172a;
+        }
+        .tab-btn.active { background: #EA5823; color: #ffffff; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1180px;
+            margin: 24px auto 60px;
+            padding: 0 20px;
+        }
+        .item-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.03);
+        }
+        .item-title { font-weight: 700; font-size: 1rem; line-height: 1.4; color: #0f172a; }
+        .item-meta { font-size: 0.85rem; color: #64748b; flex: 1; }
+        .read-btn {
+            display: inline-block;
+            text-align: center;
+            background: #fff7ed;
+            color: #EA5823;
+            border: 1px solid #fed7aa;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        .read-btn:hover { background: #EA5823; color: #ffffff; }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html">TECH INDRO LIBRARY</a>
+        <div style="display:flex;gap:16px;font-size:14px;">
+            <a href="programs.html" style="color:#475569;">Programs</a>
+            <a href="ai-mentor.html" style="color:#475569;">AI Mentor</a>
+            <a href="index.html" style="color:#EA5823;">Home</a>
+        </div>
+    </nav>
+
+    <section class="lib-hero">
+        <div class="lib-badge">100% FREE &amp; OPEN-ACCESS</div>
+        <h1>Tech Indro Digital Library</h1>
+        <p>Search millions of copyright-free books and open-access research papers in one place.</p>
+        <div class="search-wrap">
+            <input type="text" id="libQuery" value="Artificial Intelligence" placeholder="Search any book, topic, or research paper...">
+            <button type="button" onclick="searchLibrary()">Search</button>
+        </div>
+        <div class="tabs">
+            <button type="button" class="tab-btn active" id="tabBooks" onclick="switchTab('books')">Free Books</button>
+            <button type="button" class="tab-btn" id="tabPapers" onclick="switchTab('papers')">Research Papers</button>
+        </div>
+    </section>
+
+    <section class="results-grid" id="libResults"></section>
+
+    <script>
+        let currentTab = 'books';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tabBooks').classList.toggle('active', tab === 'books');
+            document.getElementById('tabPapers').classList.toggle('active', tab === 'papers');
+            searchLibrary();
+        }
+
+        async function searchLibrary() {
+            const q = (document.getElementById('libQuery').value || 'Python').trim();
+            const grid = document.getElementById('libResults');
+            grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Searching open-access catalog...</p>';
+
+            try {
+                if (currentTab === 'books') {
+                    const res = await fetch('https://openlibrary.org/search.json?q=' + encodeURIComponent(q) + '&has_fulltext=true&limit=12');
+                    const data = await res.json();
+                    const docs = data.docs || [];
+                    if (!docs.length) {
+                        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">No free books found. Try another keyword.</p>';
+                        return;
+                    }
+                    grid.innerHTML = docs.map(b => `
+                        <div class="item-card">
+                            <div class="item-title">${b.title || 'Untitled Book'}</div>
+                            <div class="item-meta">${(b.author_name && b.author_name[0]) ? b.author_name[0] : 'Open Library'} &middot; ${b.first_publish_year || ''}</div>
+                            <a class="read-btn" href="https://openlibrary.org${b.key}" target="_blank" rel="noopener">Read Free Book</a>
+                        </div>
+                    `).join('');
+                } else {
+                    const res = await fetch('https://api.openalex.org/works?search=' + encodeURIComponent(q) + '&filter=is_oa:true&per-page=12');
+                    const data = await res.json();
+                    const works = data.results || [];
+                    if (!works.length) {
+                        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">No open-access papers found.</p>';
+                        return;
+                    }
+                    grid.innerHTML = works.map(w => {
+                        const pdfUrl = (w.open_access && w.open_access.oa_url) || w.doi || w.id;
+                        return `
+                            <div class="item-card">
+                                <div class="item-title">${w.title || 'Untitled Paper'}</div>
+                                <div class="item-meta">Published: ${w.publication_year || 'N/A'} &middot; Citations: ${w.cited_by_count || 0}</div>
+                                <a class="read-btn" href="${pdfUrl}" target="_blank" rel="noopener">Read Research Paper</a>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (err) {
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#dc2626;">Could not reach library API. Please check your connection.</p>';
+            }
+        }
+
+        searchLibrary();
+    </script>
+</body>
+</html>
