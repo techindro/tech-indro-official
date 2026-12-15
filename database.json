@@ -84,6 +84,40 @@
   },
   "jobs": [
     {
+      "id": "adzuna_1797301818191_jit4aq",
+      "title": "Data Scientist",
+      "company": "Version 1",
+      "location": "Bangalore, Karnataka",
+      "salary": null,
+      "url": "https://www.adzuna.in/details/6004070452?utm_medium=api&utm_source=440a82d2",
+      "source": "adzuna",
+      "snippet": "Job Description Role Overview: We are seeking a technically strong, commercially aware Data Scientist to support the design, development and implementation of a Net Present Value (NPV)-based profitabi",
+      "type": "Full-time",
+      "postedAt": "2026-12-15T01:21:20Z",
+      "fetchedAt": "2026-12-15T02:30:18.191Z",
+      "opportunityType": "job",
+      "companyLogo": "https://www.google.com/s2/favicons?domain=version1.com&sz=128",
+      "companyTier": "startups",
+      "companyTierLabel": "High-Growth Startups",
+      "companyTierBadge": "High-Growth Startup",
+      "companyTierIcon": "trending-up",
+      "companyTierColor": "#059669",
+      "companyTierBg": "rgba(5, 150, 105, 0.1)",
+      "companyTierBorder": "rgba(5, 150, 105, 0.3)",
+      "educationTags": [
+        "iits-iisc",
+        "top-asian"
+      ],
+      "educationTagLabels": [
+        "IITs / IISc",
+        "Top Asian"
+      ],
+      "educationTagBadges": [
+        "IITs / IISc",
+        "Top Asian (NUS/NTU)"
+      ]
+    },
+    {
       "id": "adzuna_1797278449193_k50yty",
       "title": "Software Engineer",
       "company": "DC Web Services",
@@ -16767,52 +16801,14 @@
       "logo": "/assets/logos/msr.svg",
       "degreeLevel": "Pre-Doc / MS / PhD",
       "educationTier": "premier-labs"
-    },
-    {
-      "id": "res-google-india-18",
-      "title": "Pre-Doctoral ML Research Scholar / PhD Intern – Indic Foundation Models",
-      "company": "Google Research India",
-      "location": "Bengaluru, Karnataka (Hybrid)",
-      "salary": "₹1.4L – ₹1.8L / month + TPU Compute",
-      "type": "Research Internship (MS/PhD)",
-      "opportunityType": "research-internship",
-      "targetDegree": "MS / PhD / Pre-Doc",
-      "department": "Google Research India",
-      "source": "google-research",
-      "url": "https://research.google",
-      "companyLogo": "/assets/logos/google-research.svg",
-      "companyTier": "research-institutes",
-      "companyTierLabel": "Elite Research Institutes & Universities",
-      "companyTierBadge": "Elite Research Lab",
-      "companyTierIcon": "landmark",
-      "companyTierColor": "#7c3aed",
-      "companyTierBg": "rgba(124, 58, 237, 0.1)",
-      "companyTierBorder": "rgba(124, 58, 237, 0.3)",
-      "educationTags": [
-        "iits-iisc",
-        "global-elite"
-      ],
-      "educationTagLabels": [
-        "IITs / IISc",
-        "Global Elite"
-      ],
-      "educationTagBadges": [
-        "IITs / IISc",
-        "Global Elite (MIT/Stanford/ETH)"
-      ],
-      "snippet": "Conduct groundbreaking research in multilingual NLP, healthcare diagnostics, and multimodal reasoning on massive Google Cloud TPU v5e/v6 clusters.",
-      "postedAt": "2026-09-11T02:25:05.657Z",
-      "logo": "/assets/logos/google-research.svg",
-      "degreeLevel": "Pre-Doc / PhD",
-      "educationTier": "premier-labs"
     }
   ],
   "jobsMeta": {
-    "lastFetchedAt": "2026-12-14T20:01:10.378Z",
-    "totalFetched": 582,
+    "lastFetchedAt": "2026-12-15T02:30:34.201Z",
+    "totalFetched": 583,
     "providers": {
-      "adzuna": 2469,
-      "remotive": 1382
+      "adzuna": 2672,
+      "remotive": 1478
     }
   },
   "certificates": [
@@ -17443,6 +17439,7 @@
   ],
   "readNotifications": [
     "jobs-sync-2026-12-13T10:19:20.854Z",
-    "jobs-sync-2026-12-14T20:01:10.378Z"
+    "jobs-sync-2026-12-14T20:01:10.378Z",
+    "jobs-sync-2026-12-15T02:30:34.201Z"
   ]
 }

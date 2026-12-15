@@ -1484,6 +1484,46 @@
       ]
     }
     </script>
+    <style id="custom-inspector-styles">
+        @import url("https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+        .cert-showcase-container h3 { text-transform: capitalize; }
+        .live-batches .section-title { font-size: 40px !important; line-height: 1.3em; }
+        .hero-text h1 { font-family: "Plus Jakarta Sans", sans-serif; }
+        .hero-cta .btn-primary { line-height: 1.1em; font-size: 12px; }
+        .hero-cta .btn-secondary { font-size: 12px; }
+        .hero-text .hero-stats { font-size: 15px; line-height: 1.4em; }
+        .trust-content .trust-item { font-size: 12px; }
+        .techlingo-grid .techlingo-title { font-size: 40px; }
+        .techlingo-card a { font-size: 12px !important; }
+        .container .techlingo-grid { font-size: 12px; }
+        .techlingo-cta-row .techlingo-play-btn { font-size: 12px; }
+        .ide-window-frame .code-editor-header { line-height: 1.5em; }
+        .codestudio-card > div:nth-child(2) { line-height: 1.5em !important; }
+        .cta-content .btn-primary { font-size: 17px; }
+        .cta-content .btn-secondary { font-size: 17px; }
+        main .hero { padding-top: 108px; }
+        .container .hero-content { padding-top: 27px; }
+        .hero-content .hero-text { margin-top: 0px; padding-top: 8px; }
+        @media (min-width: 900px) {
+            .hero-image img { padding: 0; transform: translate(0px, 8px); top: -31px; left: auto; }
+            .hero .container:nth-child(2) div { transform: translate(1px, 102px) !important; }
+            .hero .container > img { transform: translate(-17px, 13px); }
+            .hero-text > div:nth-child(1) { transform: translate(0px, 15px) !important; }
+            .hero-text h1 { transform: translate(0px, 8px); }
+            .hero-content .hero-text { transform: translate(0px, 18px); }
+            .hero-text .hero-subtitle { transform: translate(0px, 10px); }
+            .hero-text .hero-cta { transform: translate(0px, 8px); }
+        }
+        .hero-text .hero-stats { padding-top: 0px; }
+        .hero-stat:nth-child(1) .hero-stat-number, .hero-stat:nth-child(3) .hero-stat-number { min-height: 23px !important; }
+        main .trust-section { padding-bottom: 6px; padding-top: 9px; border-radius: 0 !important; }
+        .container .trust-content { margin-top: 9px; min-height: 47px; gap: 16px !important; }
+        .trust-content .trust-item { transform: translate(-3px, -3px); }
+        @media (min-width: 1024px) {
+            .container .cert-showcase-container { height: 749px; width: 1149px; max-width: 100%; }
+        }
+    </style>
 </head>
 <body>
     <header style="background: #ffffff !important;">
@@ -1558,14 +1598,17 @@
     </header>
 
     <main>
-        <section class="hero">
+        <section class="hero" style="background-color:#FAF6F0;background-image:linear-gradient(to right, rgba(234,88,35,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,88,35,0.06) 1px, transparent 1px);background-size:36px 36px;padding:96px 0 0 !important;margin-bottom:0;overflow:hidden;border-radius:0;border-bottom-left-radius:24px;border-bottom-right-radius:24px;overflow:hidden;">
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
-                        <h1 style="color: #1A1A1A;">India's First <span style="color: #EA5823; font-weight: 800;">AI-</span><br>
-                        <span style="color: #EA5823; font-weight: 800; white-space: nowrap;">Powered Learning</span><br>
-                        Platform</h1>
-                        <p class="hero-subtitle">Master in-demand tech skills from scratch. Guided by 24/7 personal AI assistants. <b>Built for everyone — no laptop or tech background required.</b></p>
+                        <div style="display:inline-block;background:#fff7ed;color:#F96D24;border:1px solid #fed7aa;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:14px;">TECH INDRO &times; TECH4BHARAT</div>
+                        <h1 style="margin-top: 18px; font-family:'Plus Jakarta Sans', sans-serif !important; color: #18181B; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.6rem, 4.8vw, 4rem);">
+                        <span style="white-space: nowrap; color: #18181B;">India's First</span><br>
+                        <span style="color: #F96D24; font-weight: 800; white-space: nowrap;">AI-Powered</span><br>
+                        <span style="color: #F96D24; font-weight: 800; white-space: nowrap;">Learning</span><br>
+                        <span style="white-space: nowrap; color: #18181B;">Platform</span></h1>
+                        <p class="hero-subtitle">Master real-world tech skills from scratch in Hindi, English &amp; Indian native languages with 24/7 AI mentors. Made for every rural and Tier-1, Tier-2, Tier-3 student — no laptop or tech background needed.</p>
                         
                         <div class="hero-stats">
 
@@ -1588,24 +1631,49 @@
 
                         
 
-                        <div class="hero-cta" style="display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 2.25rem;">
-                            <a href="programs.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 6px; white-space: nowrap; background: #EA5823; color: #ffffff; border: none; box-shadow: 0 6px 16px rgba(234, 88, 35, 0.24);"><i data-lucide="rocket" style="width: 18px; height: 18px;"></i> Start Learning Free</a>
-                            <a href="ai-mentor.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 6px; white-space: nowrap; background: #ffffff; color: #1A1A1A; border: 1px solid #CBD5E1;"><i data-lucide="bot" style="width: 18px; height: 18px;"></i> 24/7 AI Mentor</a>
-                            <a href="ai-mentor.html?mode=voice" title="Voice AI Mentor" aria-label="Voice AI Mentor" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 6px; background: #EA5823; color: #ffffff; text-decoration: none; box-shadow: 0 6px 16px rgba(234, 88, 35, 0.24); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'"><i data-lucide="mic" style="width: 20px; height: 20px;"></i></a>
-                            <a href="ai-mentor.html" title="Chat with AI Mentor" aria-label="Chat with AI Mentor" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 6px; background: #EA5823; color: #ffffff; text-decoration: none; box-shadow: 0 6px 16px rgba(234, 88, 35, 0.24); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'"><i data-lucide="message-square" style="width: 20px; height: 20px;"></i></a>
+                        <div class="hero-cta" style="display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-top: 1.5rem;">
+                            <a href="programs.html" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; white-space: nowrap; background: #F96D24; color: #ffffff; border: none; box-shadow: 0 6px 16px rgba(249, 109, 36, 0.28);">Start Learning Free <i data-lucide="arrow-right" style="width: 17px; height: 17px;"></i></a>
+                            <a href="ai-mentor.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; white-space: nowrap; background: #FAF6F0; color: #18181B; border: 1px solid #E7D8C9;">24/7 AI Mentor <i data-lucide="sparkles" style="width: 17px; height: 17px; color: #b45309;"></i></a>
+                            <a href="ai-mentor.html?mode=voice" title="Voice AI Mentor" aria-label="Voice AI Mentor" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 8px; background: #F96D24; color: #ffffff; text-decoration: none; box-shadow: 0 6px 16px rgba(249, 109, 36, 0.28);"><i data-lucide="mic" style="width: 19px; height: 19px;"></i></a>
+                            <a href="ai-mentor.html" title="Chat with AI Mentor" aria-label="Chat with AI Mentor" style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 8px; background: #F96D24; color: #ffffff; text-decoration: none; box-shadow: 0 6px 16px rgba(249, 109, 36, 0.28);"><i data-lucide="message-square" style="width: 19px; height: 19px;"></i></a>
                         </div>
                     </div>
-                    <div class="hero-image fade-in">
-                        <div role="button" tabindex="0" aria-label="Watch Demo Class Video" onclick="openDemoModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDemoModal();}" style="background: #FBF9F5; border-radius: 14px; padding: 20px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06); border: 1px solid #E5E4DE; width: 100%; max-width: 500px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; flex-direction: column; cursor: pointer; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                            <div style="width: 64px; height: 64px; border-radius: 8px; background: #EA5823; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; box-shadow: 0 10px 24px rgba(234, 88, 35, 0.28);">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M6 4L20 12L6 20V4Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                            <span style="color: #1A1A1A; font-weight: 700; font-size: 1.05rem;">Watch Demo Class</span>
-                        </div>
+                    <div class="hero-image fade-in" style="position:relative;background:transparent;box-shadow:none;border:none;display:flex;align-items:center;justify-content:center;">
+                        <svg viewBox="0 0 400 400" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;max-width:520px;margin:auto;pointer-events:none;z-index:0;">
+                            <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(234,88,35,0.16)" stroke-width="1.2"/>
+                            <circle cx="200" cy="200" r="155" fill="none" stroke="rgba(234,88,35,0.11)" stroke-width="1"/>
+                            <circle cx="200" cy="200" r="192" fill="none" stroke="rgba(234,88,35,0.07)" stroke-width="1" stroke-dasharray="4 4"/>
+                        </svg>
+                        <img src="assets/india-hero-map.png" alt="Tech Indro AI-Powered Learning Across India" onclick="showIndiaStateGreeting(event, this)" style="position:relative;z-index:1;width:100%;max-width:760px;height:auto;display:block;margin:0 auto;transform:scale(1.08);cursor:pointer;">
+                        <div id="indiaMapGreeting" style="display:none;position:absolute;z-index:5;background:#ffffff;color:#18181B;border:1.5px solid #F96D24;box-shadow:0 10px 24px rgba(249,109,36,0.22);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none;transform:translate(-50%,-120%);white-space:nowrap;"></div>
+                        <script>
+                            function showIndiaStateGreeting(e, img) {
+                                var rect = img.getBoundingClientRect();
+                                var xPct = ((e.clientX - rect.left) / rect.width) * 100;
+                                var yPct = ((e.clientY - rect.top) / rect.height) * 100;
+                                var msg = 'नमस्ते • India';
+                                if (yPct < 36) msg = 'नमस्ते • North India';
+                                else if (xPct < 42 && yPct >= 36 && yPct < 65) msg = 'नमस्कार / કેમ છો • West India';
+                                else if (xPct >= 56 && yPct >= 36 && yPct < 62) msg = 'নমস্কার / प्रणाम • East India';
+                                else if (yPct >= 62 && yPct < 78) msg = 'నమస్కారం • Deccan & South';
+                                else if (yPct >= 78) msg = 'வணக்கம் / നമസ്കാരം • South India';
+                                var tip = document.getElementById('indiaMapGreeting');
+                                tip.textContent = msg;
+                                tip.style.left = (e.clientX - img.parentElement.getBoundingClientRect().left) + 'px';
+                                tip.style.top = (e.clientY - img.parentElement.getBoundingClientRect().top) + 'px';
+                                tip.style.display = 'block';
+                                clearTimeout(window._tiMapTipTimer);
+                                window._tiMapTipTimer = setTimeout(function(){ tip.style.display = 'none'; }, 2200);
+                            }
+                        </script>
                     </div>
                 </div>
+            </div>
+            <div class="container" style="max-width:1240px;margin:20px auto 0 auto;text-align:center;overflow:hidden;">
+                <div style="display:inline-block;background:#fff7ed;color:#F96D24;border:1px solid #fed7aa;padding:6px 16px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-top:14px;margin-bottom:-14px;position:relative;z-index:2;">
+                    EMPOWERING STUDENTS ACROSS EVERY STATE &bull; BUILT FOR BHARAT
+                </div>
+                <img src="assets/india-students-banner.png" alt="Indian Students Learning Together on Tech Indro" style="width:94%;max-width:720px;height:auto;display:block;margin:-4% auto -14% auto;">
             </div>
         </section>
 
@@ -4155,7 +4223,8 @@
                         </p>
                         <div style="display: flex; gap: 10px; margin-top: 1.25rem; align-items: center; flex-wrap: wrap;">
                             <a href="https://play.google.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 40px; cursor: pointer;">
+                                <div style="font-size:11px;font-weight:700;color:#EA5823;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;">Mobile Apps &middot; Coming Soon</div>
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play (Coming Soon)" style="height: 40px; opacity: 0.78; cursor: default;">
                             </a>
                             <a href="https://apple.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
                                 <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" style="height: 40px; cursor: pointer;">
@@ -4235,6 +4304,10 @@
                 </div>
             </div>
 
+            <div style="width:100%;overflow:hidden;text-align:center;padding:8px 12px 12px;user-select:none;">
+                <div style="font-size:clamp(2.6rem, 11vw, 9rem);font-weight:900;letter-spacing:-0.04em;line-height:0.95;color:rgba(255,255,255,0.08);">BuildforBharat<span style="display:inline-block;width:0.13em;height:0.13em;border-radius:50%;background:#EA5823;margin-left:0.05em;"></span></div>
+            </div>
+
             <!-- Bottom Bar -->
             <div style="border-top: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 0;">
                 <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -4247,7 +4320,7 @@
                     </div>
                 </div>
             </div>
-        </footer>
+</footer>
 
     <!-- Video Demo Modal with Coursera Features (Feature 2: Checkpoint Quiz & Feature 7: Timestamped Doubts) -->
     <div id="demoModal" style="display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); align-items: flex-start; justify-content: center; padding: 20px 16px; overflow-y: auto;">
@@ -5563,7 +5636,7 @@ vector<int> twoSum(vector<int>& nums, int target) {
 
     // 1. Slow Left-to-Right Hero H1 + Subtitle Typewriter
     const h1 = document.querySelector('.hero-text h1');
-    if (h1) {
+    if (false && h1) {
       const segments = [
         { text: "India's First ", orange: false },
         { text: "AI-", orange: true, br: true },
@@ -5611,5 +5684,52 @@ vector<int> twoSum(vector<int>& nums, int target) {
     }
   });
 </script>
+    <!-- Quick Command Palette (Ctrl+K / Cmd+K) -->
+    <div id="tiCmdPalette" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);z-index:99999;align-items:flex-start;justify-content:center;padding-top:12vh;" onclick="if(event.target===this)this.style.display='none'">
+        <div style="width:92%;max-width:520px;background:#ffffff;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.25);overflow:hidden;border:1px solid #e2e8f0;">
+            <input id="tiCmdInput" type="text" placeholder="Jump to page (e.g., Library, Pricing, AI Mentor, Admin)..." style="width:100%;padding:16px 18px;border:none;border-bottom:1px solid #e2e8f0;font-size:15px;font-family:inherit;outline:none;" oninput="filterTiCmd(this.value)">
+            <div id="tiCmdList" style="max-height:300px;overflow-y:auto;padding:8px;"></div>
+        </div>
+    </div>
+    <script>
+        (function(){
+            const pages = [
+                { name: 'About Tech Indro', url: 'about.html' },
+                { name: 'Digital Library (Books & Papers)', url: 'library.html' },
+                { name: '24/7 AI Mentor (Socratic & Research Briefs)', url: 'ai-mentor.html' },
+                { name: 'System Design Lab', url: 'system-design.html' },
+                { name: 'Space AI Lab (Rohini)', url: 'isro-lab.html' },
+                { name: 'Python Coding Lab', url: 'shikshak-coding.html' },
+                { name: 'Pricing (₹0 / ₹99 / ₹149)', url: 'pricing.html' },
+                { name: 'MCP Agent Hub', url: 'mcp-hub.html' },
+                { name: 'Executive Admin Console', url: 'admin.html' }
+            ];
+            window.filterTiCmd = function(q) {
+                const list = document.getElementById('tiCmdList');
+                const term = (q || '').toLowerCase();
+                list.innerHTML = pages.filter(p => p.name.toLowerCase().includes(term)).map(p =>
+                    `<a href="${p.url}" style="display:block;padding:10px 14px;border-radius:10px;text-decoration:none;color:#0f172a;font-weight:600;font-size:14px;" onmouseover="this.style.background='#fff7ed';this.style.color='#EA5823'" onmouseout="this.style.background='transparent';this.style.color='#0f172a'">${p.name}</a>`
+                ).join('');
+            };
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    const pal = document.getElementById('tiCmdPalette');
+                    pal.style.display = pal.style.display === 'flex' ? 'none' : 'flex';
+                    if (pal.style.display === 'flex') {
+                        filterTiCmd('');
+                        setTimeout(() => document.getElementById('tiCmdInput').focus(), 20);
+                    }
+                } else if (e.key === 'Escape') {
+                    document.getElementById('tiCmdPalette').style.display = 'none';
+                }
+            });
+        })();
+    </script>
+    <script>
+        window.openDemoModal = function() {};
+        var dm = document.getElementById('demoModal');
+        if (dm) dm.remove();
+    </script>
 </body>
 </html>
