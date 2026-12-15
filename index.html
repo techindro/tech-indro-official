@@ -1523,6 +1523,17 @@
         @media (min-width: 1024px) {
             .container .cert-showcase-container { height: 749px; width: 1149px; max-width: 100%; }
         }
+        @media (max-width: 899px) {
+            main .hero { padding-top: 84px !important; }
+            .hero-content { grid-template-columns: 1fr !important; text-align: center !important; gap: 20px !important; }
+            .hero-text { transform: none !important; padding-top: 0 !important; }
+            .hero-text h1 { font-size: clamp(2rem, 8.5vw, 3rem) !important; transform: none !important; }
+            .hero-text h1 span { white-space: normal !important; }
+            .hero-stats { justify-content: center !important; }
+            .hero-cta { justify-content: center !important; flex-wrap: wrap !important; transform: none !important; }
+            .hero-image img { transform: none !important; max-width: 100% !important; }
+            .trust-content { flex-wrap: wrap !important; justify-content: center !important; gap: 12px !important; }
+        }
     </style>
 </head>
 <body>
@@ -1598,11 +1609,11 @@
     </header>
 
     <main>
-        <section class="hero" style="background-color:#FAF6F0;background-image:linear-gradient(to right, rgba(234,88,35,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,88,35,0.06) 1px, transparent 1px);background-size:36px 36px;padding:96px 0 0 !important;margin-bottom:0;overflow:hidden;border-radius:0;border-bottom-left-radius:24px;border-bottom-right-radius:24px;overflow:hidden;">
+        <section class="hero" style="background-color:#FAF6F0;background-image:linear-gradient(to right, rgba(234,88,35,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,88,35,0.06) 1px, transparent 1px);background-size:36px 36px;padding:96px 0 0 !important;margin-bottom:0;overflow:hidden;border-radius:0;border-bottom-left-radius:24px;border-bottom-right-radius:24px;border-bottom:1px solid #E7D8C9;overflow:hidden;">
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
-                        <div style="display:inline-block;background:#fff7ed;color:#F96D24;border:1px solid #fed7aa;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:14px;">TECH INDRO &times; TECH4BHARAT</div>
+                        <div style="display:inline-block;background:#ffffff;color:#F96D24;border:1px solid #fed7aa;padding:5px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.06em;margin-bottom:14px;">TECH INDRO &times; TECH4BHARAT</div>
                         <h1 style="margin-top: 18px; font-family:'Plus Jakarta Sans', sans-serif !important; color: #18181B; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.6rem, 4.8vw, 4rem);">
                         <span style="white-space: nowrap; color: #18181B;">India's First</span><br>
                         <span style="color: #F96D24; font-weight: 800; white-space: nowrap;">AI-Powered</span><br>
@@ -5730,6 +5741,73 @@ vector<int> twoSum(vector<int>& nums, int target) {
         window.openDemoModal = function() {};
         var dm = document.getElementById('demoModal');
         if (dm) dm.remove();
+    </script>
+    <style id="ti-scroll-anim-css">
+        @keyframes tiMapTwinkle {
+            0%, 55%, 100% { filter: drop-shadow(0 0 6px rgba(249, 109, 36, 0.22)) brightness(1); opacity: 0.97; }
+            75% { filter: drop-shadow(0 0 20px rgba(249, 109, 36, 0.55)) brightness(1.06); opacity: 1; }
+        }
+        .hero-image img { animation: tiMapTwinkle 5.5s ease-in-out infinite; }
+        .ti-reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ti-reveal.ti-in { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) { .ti-reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+    <script>
+        (function() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            // 1. Slow Left-to-Right 4-Line Hero Typewriter (preserving exact colors & layout)
+            var h1 = document.querySelector('.hero-text h1');
+            if (h1) {
+                var lines = [
+                    { text: "India's First", color: "#18181B" },
+                    { text: "AI-Powered", color: "#F96D24" },
+                    { text: "Learning", color: "#F96D24" },
+                    { text: "Platform", color: "#18181B" }
+                ];
+                h1.style.minHeight = h1.offsetHeight + 'px';
+                h1.innerHTML = lines.map(function(l) {
+                    return '<span style="white-space:nowrap;color:' + l.color + ';font-weight:800;"></span>';
+                }).join('<br>');
+                var spans = h1.querySelectorAll('span');
+                var li = 0, ci = 0;
+                function typeNext() {
+                    if (li >= lines.length) {
+                        setTimeout(function() {
+                            spans.forEach(function(s) { s.textContent = ''; });
+                            li = 0; ci = 0;
+                            typeNext();
+                        }, 2800);
+                        return;
+                    }
+                    var cur = lines[li].text;
+                    if (ci < cur.length) {
+                        spans[li].textContent += cur.charAt(ci++);
+                        setTimeout(typeNext, 55);
+                    } else {
+                        li++; ci = 0;
+                        setTimeout(typeNext, 140);
+                    }
+                }
+                setTimeout(typeNext, 250);
+            }
+
+            // 2. Smooth Left-to-Right Scroll Reveal across the page
+            var targets = document.querySelectorAll('main section:not(.hero), .card, .batch-card, .feature-card, .project-card');
+            if ('IntersectionObserver' in window && targets.length) {
+                var io = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(en) {
+                        if (en.isIntersecting) {
+                            en.target.classList.add('ti-in');
+                            io.unobserve(en.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                targets.forEach(function(el) {
+                    el.classList.add('ti-reveal');
+                    io.observe(el);
+                });
+            }
+        })();
     </script>
 </body>
 </html>
