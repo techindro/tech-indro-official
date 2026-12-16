@@ -16987,9 +16987,9 @@
                 savedUser = JSON.parse(localStorage.getItem('currentUser') || localStorage.getItem('user') || 'null');
             } catch (e) {}
 
-            const custName = savedUser?.name || 'Tech Indro Student';
-            const custEmail = savedUser?.email || 'student@techindro.com';
-            const custPhone = savedUser?.phone || '9876543210';
+            const custName = savedUser?.name || '';
+            const custEmail = savedUser?.email || '';
+            const custPhone = savedUser?.phone || '';
             const amount = 199;
 
             if (typeof Razorpay === 'undefined') {

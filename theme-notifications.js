@@ -4,34 +4,13 @@
  */
 
 (function () {
-    // 1. Theme Engine
-    const savedTheme = localStorage.getItem('tech_indro_theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
+    // 1. Theme Engine (Fixed Clean Light Theme)
+    document.documentElement.setAttribute('data-theme', 'light');
+    try { localStorage.removeItem('tech_indro_theme'); } catch (e) {}
 
-    window.toggleTheme = function () {
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('tech_indro_theme', newTheme);
-        updateThemeToggleIcons(newTheme);
-        window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: newTheme } }));
-    };
+    window.toggleTheme = function () {};
 
-    function updateThemeToggleIcons(theme) {
-        const toggleBtns = document.querySelectorAll('.btn-theme-toggle');
-        toggleBtns.forEach(btn => {
-            if (theme === 'dark') {
-                btn.innerHTML = `<i data-lucide="sun" style="width:18px;height:18px;color:#ffd700;"></i>`;
-                btn.setAttribute('title', 'Switch to Light Mode');
-            } else {
-                btn.innerHTML = `<i data-lucide="moon" style="width:18px;height:18px;color:#475569;"></i>`;
-                btn.setAttribute('title', 'Switch to Dark Mode');
-            }
-        });
-        if (window.lucide) {
-            window.lucide.createIcons();
-        }
-    }
+    function updateThemeToggleIcons() {}
 
     // 2. Notification Center State (Real API-backed, zero fake items)
     let liveNotifications = [];
@@ -323,18 +302,14 @@
                 </div>
                 <div class="notif-items-container" id="notifList"></div>
             </div>
-
-            <!-- Dark / Light Mode Toggle Button -->
-            <button class="btn-header-action btn-theme-toggle" onclick="window.toggleTheme()" title="Toggle Theme">
-                <i data-lucide="moon" style="width:16px;height:16px;"></i>
-            </button>
         `;
 
-        // Insert controls group before login button or at the end
-        const loginBtn = navContainer.querySelector('.login-btn') || navContainer.querySelector('a[href="login.html"]');
-        if (loginBtn) {
-            const targetNode = navContainer.tagName === 'UL' ? loginBtn.parentElement : loginBtn;
-            targetNode.insertAdjacentElement('beforebegin', controlsGroup);
+        // Insert controls group at top-level nav bar (never inside dropdown menus)
+        const directLogin = Array.from(navContainer.children).find(el =>
+            el.tagName === 'A' && (el.classList.contains('login-btn') || el.getAttribute('href') === 'login.html')
+        );
+        if (directLogin) {
+            directLogin.insertAdjacentElement('beforebegin', controlsGroup);
         } else {
             navContainer.appendChild(controlsGroup);
         }

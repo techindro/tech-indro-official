@@ -460,42 +460,42 @@
                 </div>
 
                 <div class="profile-name">
-                    <span id="profileDisplayName">Student Name</span>
+                    <span id="profileDisplayName">Student</span>
                     <i data-lucide="badge-check" style="width: 20px; height: 20px; color: #0284c7; fill: #0284c7;"></i>
                 </div>
-                <div class="profile-email" id="profileDisplayEmail">student@techindro.com</div>
+                <div class="profile-email" id="profileDisplayEmail"></div>
 
                 <div class="badge-pill" id="profileRoleBadge">
-                    <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Pro Learner
+                    <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Free Student
                 </div>
 
                 <p id="profileDisplayBio" style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 24px;">
-                    Bittu &amp; Chittu Coding Explorer. Mastering modern engineering with Tech Indro!
+                    Add your bio using the form.
                 </p>
 
                 <!-- Stats summary -->
                 <div class="stats-mini-grid">
                     <div class="stat-mini-card">
                         <div class="stat-mini-val" id="profileXpVal" style="color: #ff9600;">
-                            <i data-lucide="zap" style="width: 18px; height: 18px; fill: #ff9600;"></i> 1,150
+                            <i data-lucide="zap" style="width: 18px; height: 18px; fill: #ff9600;"></i> 0
                         </div>
                         <div class="stat-mini-label">Total XP</div>
                     </div>
                     <div class="stat-mini-card">
                         <div class="stat-mini-val" id="profileStreakVal" style="color: #f97316;">
-                            <i data-lucide="flame" style="width: 18px; height: 18px; fill: #f97316;"></i> 7 Days
+                            <i data-lucide="flame" style="width: 18px; height: 18px; fill: #f97316;"></i> 0 Days
                         </div>
                         <div class="stat-mini-label">Day Streak</div>
                     </div>
                     <div class="stat-mini-card">
                         <div class="stat-mini-val" id="profileGemsVal" style="color: #1cb0f6;">
-                            <i data-lucide="gem" style="width: 18px; height: 18px; fill: #1cb0f6;"></i> 450
+                            <i data-lucide="gem" style="width: 18px; height: 18px; fill: #1cb0f6;"></i> 0
                         </div>
                         <div class="stat-mini-label">Indro Gems</div>
                     </div>
                     <div class="stat-mini-card">
                         <div class="stat-mini-val" id="profileCompletedVal" style="color: #10b981;">
-                            <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> 14
+                            <i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> 0
                         </div>
                         <div class="stat-mini-label">Lessons Solved</div>
                     </div>
@@ -522,44 +522,44 @@
                     <div class="form-row-2">
                         <div class="form-group">
                             <label class="form-label" for="inputName">Full Name *</label>
-                            <input type="text" id="inputName" class="form-input" placeholder="e.g., Shubham Sharma" required oninput="previewNameChange(this.value)">
+                            <input type="text" id="inputName" class="form-input" placeholder="Enter your full name" required oninput="previewNameChange(this.value)">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="inputEmail">Email Address</label>
-                            <input type="email" id="inputEmail" class="form-input" placeholder="student@example.com">
+                            <input type="email" id="inputEmail" class="form-input" placeholder="Enter your email address">
                         </div>
                     </div>
 
                     <div class="form-row-2">
                         <div class="form-group">
                             <label class="form-label" for="inputPhone">Mobile Number (+91)</label>
-                            <input type="tel" id="inputPhone" class="form-input" placeholder="e.g., 9876543210" pattern="[0-9]{10}">
+                            <input type="tel" id="inputPhone" class="form-input" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="inputCollege">College / School / Organization</label>
-                            <input type="text" id="inputCollege" class="form-input" placeholder="e.g., IIT Delhi / Delhi University">
+                            <input type="text" id="inputCollege" class="form-input" placeholder="Enter your college, school, or organization">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="inputHeadline">Headline / Bio</label>
-                        <textarea id="inputHeadline" class="form-textarea" rows="2" placeholder="e.g., Passionate student exploring Python, Machine Learning and Data Structures with Bittu & Chittu!"></textarea>
+                        <textarea id="inputHeadline" class="form-textarea" rows="2" placeholder="Write a short headline or bio"></textarea>
                     </div>
 
                     <div class="form-row-2">
                         <div class="form-group">
                             <label class="form-label" for="inputGithub">GitHub Profile URL</label>
-                            <input type="url" id="inputGithub" class="form-input" placeholder="https://github.com/username">
+                            <input type="url" id="inputGithub" class="form-input" placeholder="https://github.com/your-username">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="inputLinkedin">LinkedIn Profile URL</label>
-                            <input type="url" id="inputLinkedin" class="form-input" placeholder="https://linkedin.com/in/username">
+                            <input type="url" id="inputLinkedin" class="form-input" placeholder="https://linkedin.com/in/your-username">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="inputSkills">Primary Skills (Comma Separated)</label>
-                        <input type="text" id="inputSkills" class="form-input" placeholder="Python, JavaScript, SQL, DSA, AI/ML, React">
+                        <input type="text" id="inputSkills" class="form-input" placeholder="Enter your skills separated by commas">
                     </div>
 
                     <!-- Password Update Section (Optional) -->
@@ -587,6 +587,23 @@
                     </div>
 
                 </form>
+
+                <!-- Danger Zone: Permanent Account Deletion -->
+                <div style="margin-top: 32px; padding: 20px; border-radius: 14px; border: 1.5px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.05);">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+                        <div>
+                            <h3 style="margin: 0 0 4px; font-size: 1rem; font-weight: 800; color: #dc2626; display: flex; align-items: center; gap: 8px;">
+                                <i data-lucide="alert-triangle" style="width: 18px; height: 18px;"></i> Danger Zone — Delete Account
+                            </h3>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text-sub); line-height: 1.45;">
+                                Permanently delete your Tech Indro account, saved profile, and active session. This action cannot be undone.
+                            </p>
+                        </div>
+                        <button type="button" id="btnOpenDeleteAccount" onclick="openDeleteAccountModal()" style="padding: 10px 18px; border-radius: 10px; border: 1.5px solid #dc2626; background: #dc2626; color: #ffffff; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap;">
+                            Delete My Account
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -720,21 +737,21 @@
             document.getElementById('notLoggedInView').style.display = 'none';
             document.getElementById('loggedInView').style.display = 'grid';
 
-            const name = user.name || 'Tech Indro Student';
-            const email = user.email || 'student@techindro.com';
+            const name = user.name || '';
+            const email = user.email || '';
             const phone = user.phone || '';
             const avatar = user.avatar || user.photo || 'assets/bittu-character.jpg';
-            const bio = user.bio || user.headline || 'Bittu & Chittu Coding Explorer. Mastering modern engineering with Tech Indro!';
+            const bio = user.bio || user.headline || '';
             const college = user.college || '';
             const github = user.github || '';
             const linkedin = user.linkedin || '';
-            const skills = Array.isArray(user.skills) ? user.skills.join(', ') : (user.skills || 'Python, JavaScript, SQL');
+            const skills = Array.isArray(user.skills) ? user.skills.join(', ') : (user.skills || '');
 
-            // Left card elements
-            document.getElementById('profileDisplayName').innerText = name;
-            document.getElementById('profileDisplayEmail').innerText = email;
+            // Left card elements (neutral fallback labels only, never written to form inputs)
+            document.getElementById('profileDisplayName').innerText = name || 'Student';
+            document.getElementById('profileDisplayEmail').innerText = email || 'No email added';
             document.getElementById('profileAvatarImg').src = avatar;
-            document.getElementById('profileDisplayBio').innerText = bio;
+            document.getElementById('profileDisplayBio').innerText = bio || 'Add your bio using the form.';
 
             // Role badge
             const isPro = localStorage.getItem('bittu_is_pro') === 'true' || user.role === 'pro';
@@ -747,12 +764,12 @@
                 badgeEl.innerHTML = '<i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Free Student';
             }
 
-            // Sync Bittu-Chittu stats from bittu_stats
+            // Sync Bittu-Chittu stats from bittu_stats (real values only, 0 if none)
             try {
-                const bittuStats = JSON.parse(localStorage.getItem('bittu_stats') || '{"xp": 1150, "streak": 7, "gems": 450, "completed": {}}');
-                document.getElementById('profileXpVal').innerHTML = `<i data-lucide="zap" style="width: 18px; height: 18px; fill: #ff9600;"></i> ${bittuStats.xp || 1150}`;
-                document.getElementById('profileStreakVal').innerHTML = `<i data-lucide="flame" style="width: 18px; height: 18px; fill: #f97316;"></i> ${bittuStats.streak || 7} Days`;
-                document.getElementById('profileGemsVal').innerHTML = `<i data-lucide="gem" style="width: 18px; height: 18px; fill: #1cb0f6;"></i> ${bittuStats.gems || 450}`;
+                const bittuStats = JSON.parse(localStorage.getItem('bittu_stats') || '{"xp": 0, "streak": 0, "gems": 0, "completed": {}}');
+                document.getElementById('profileXpVal').innerHTML = `<i data-lucide="zap" style="width: 18px; height: 18px; fill: #ff9600;"></i> ${Number(bittuStats.xp) || 0}`;
+                document.getElementById('profileStreakVal').innerHTML = `<i data-lucide="flame" style="width: 18px; height: 18px; fill: #f97316;"></i> ${Number(bittuStats.streak) || 0} Days`;
+                document.getElementById('profileGemsVal').innerHTML = `<i data-lucide="gem" style="width: 18px; height: 18px; fill: #1cb0f6;"></i> ${Number(bittuStats.gems) || 0}`;
                 
                 let totalCompleted = 0;
                 if (bittuStats.completed) {
@@ -760,10 +777,10 @@
                         totalCompleted += bittuStats.completed[lang].length;
                     }
                 }
-                document.getElementById('profileCompletedVal').innerHTML = `<i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> ${totalCompleted || 14}`;
+                document.getElementById('profileCompletedVal').innerHTML = `<i data-lucide="check-circle" style="width: 18px; height: 18px;"></i> ${totalCompleted}`;
             } catch (e) {}
 
-            // Populate form inputs
+            // Populate form inputs with real user values only (empty string if unset)
             document.getElementById('inputName').value = name;
             document.getElementById('inputEmail').value = email;
             document.getElementById('inputPhone').value = phone;
@@ -946,6 +963,112 @@
                 }
             }
         }
+
+        function openDeleteAccountModal() {
+            const modal = document.getElementById('deleteAccountModal');
+            if (!modal) return;
+            document.getElementById('delAccountPassword').value = '';
+            document.getElementById('delConfirmText').value = '';
+            const fb = document.getElementById('delAccountFeedback');
+            fb.style.display = 'none';
+            fb.textContent = '';
+            modal.style.display = 'flex';
+        }
+
+        function closeDeleteAccountModal() {
+            const modal = document.getElementById('deleteAccountModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function confirmAccountDeletion(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnConfirmDeleteAccount');
+            const fb = document.getElementById('delAccountFeedback');
+            const password = document.getElementById('delAccountPassword').value;
+            const confirmText = document.getElementById('delConfirmText').value.trim();
+
+            if (confirmText.toUpperCase() !== 'DELETE') {
+                fb.textContent = 'Please type DELETE in uppercase to confirm.';
+                fb.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Deleting Account...';
+            fb.style.display = 'none';
+
+            try {
+                const apiBase = (window.TechIndroAuth && window.TechIndroAuth.API_URL) || window.location.origin;
+                let csrfToken = '';
+                if (window.TechIndroAuth && typeof window.TechIndroAuth.ensureCsrfToken === 'function') {
+                    csrfToken = await window.TechIndroAuth.ensureCsrfToken();
+                } else {
+                    const csrfRes = await fetch(`${apiBase}/api/csrf-token`, { credentials: 'include' });
+                    const csrfData = await csrfRes.json();
+                    csrfToken = csrfData.csrfToken;
+                }
+
+                const res = await fetch(`${apiBase}/api/auth/delete-account`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-Token': csrfToken
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ password, confirmText })
+                });
+
+                const data = await res.json();
+                if (!res.ok) {
+                    fb.textContent = data.error || 'Could not delete account.';
+                    fb.style.display = 'block';
+                    return;
+                }
+
+                localStorage.removeItem('techIndroUser');
+                localStorage.removeItem('techIndroToken');
+                localStorage.removeItem('currentUser');
+                if (typeof showToast === 'function') {
+                    showToast('Account permanently deleted. Redirecting...');
+                }
+                closeDeleteAccountModal();
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 900);
+            } catch (err) {
+                fb.textContent = 'Network error while deleting account.';
+                fb.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Permanently Delete';
+            }
+        }
     </script>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div id="deleteAccountModal" role="dialog" aria-modal="true" aria-labelledby="delModalTitle" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.78); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px;">
+        <div style="width:100%; max-width:440px; background:var(--card-bg, #ffffff); color:var(--text-main, #0f172a); border:1px solid rgba(239,68,68,0.35); border-radius:18px; padding:26px; box-shadow:0 24px 60px rgba(0,0,0,0.45); position:relative;">
+            <button type="button" onclick="closeDeleteAccountModal()" aria-label="Close" style="position:absolute; top:14px; right:16px; background:rgba(148,163,184,0.18); border:none; color:inherit; width:32px; height:32px; border-radius:50%; font-size:18px; cursor:pointer;">&times;</button>
+            <h3 id="delModalTitle" style="margin:0 0 8px; font-size:1.25rem; font-weight:800; color:#dc2626;">Permanently Delete Account</h3>
+            <p style="margin:0 0 16px; font-size:0.88rem; color:var(--text-sub, #475569); line-height:1.5;">
+                Your profile, login credentials, and session will be permanently removed. Type <strong>DELETE</strong> below to confirm.
+            </p>
+            <div id="delAccountFeedback" style="display:none; padding:10px 12px; border-radius:10px; background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.4); color:#dc2626; font-size:0.84rem; margin-bottom:14px;"></div>
+            <form onsubmit="confirmAccountDeletion(event)">
+                <div style="margin-bottom:12px;">
+                    <label for="delAccountPassword" style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">Current Password (if set)</label>
+                    <input id="delAccountPassword" type="password" placeholder="Enter your password (leave blank for OTP-only accounts)" style="width:100%; padding:11px 13px; border-radius:10px; border:1px solid #cbd5e1; font-size:0.92rem; box-sizing:border-box;">
+                </div>
+                <div style="margin-bottom:16px;">
+                    <label for="delConfirmText" style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">Type <span style="color:#dc2626;">DELETE</span> to confirm</label>
+                    <input id="delConfirmText" type="text" required placeholder="DELETE" style="width:100%; padding:11px 13px; border-radius:10px; border:1px solid #cbd5e1; font-size:0.92rem; box-sizing:border-box;">
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button type="button" onclick="closeDeleteAccountModal()" style="padding:10px 16px; border-radius:10px; border:1px solid #cbd5e1; background:transparent; color:inherit; font-weight:600; cursor:pointer;">Cancel</button>
+                    <button id="btnConfirmDeleteAccount" type="submit" style="padding:10px 18px; border-radius:10px; border:none; background:#dc2626; color:#ffffff; font-weight:700; cursor:pointer;">Permanently Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

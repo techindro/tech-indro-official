@@ -318,6 +318,7 @@
             border-radius: 6px;
             background: #FFF7ED;
             border: 1px solid #FED7AA;
+            
             display: flex;
             align-items: center;
             justify-content: center;
@@ -575,21 +576,71 @@
         .agent-avatar-wrap {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
-        .agent-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+        .agent-avatar-ring {
+            position: relative;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            padding: 2.5px;
+            background: linear-gradient(135deg, #f96d24, #fb923c);
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(249, 109, 36, 0.22);
+        }
+
+        .agent-avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            background: #faf6f0;
+            border: 2px solid #ffffff;
+            display: block;
+        }
+
+        .agent-online-dot {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #16a34a;
+            border: 2px solid #ffffff;
+        }
+
+        .jiva-profile-bio {
+            background: #faf6f0;
+            border: 1px solid #fed7aa;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
+        .jiva-profile-bio p {
+            font-size: 0.82rem;
+            color: #334155;
+            line-height: 1.48;
+            margin: 0 0 8px 0;
+        }
+
+        .jiva-focus-pills {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 900;
-            font-size: 1.25rem;
-            box-shadow: 0 4px 14px rgba(102, 126, 234, 0.35);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .jiva-focus-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #c2410c;
+            background: #ffffff;
+            border: 1px solid #fed7aa;
+            padding: 3px 9px;
+            border-radius: 999px;
         }
 
         .agent-id-name {
@@ -1112,13 +1163,13 @@
     <!-- SEO Canonical, OpenGraph & Twitter Cards -->
     <link id="seo-meta-tags" rel="canonical" href="https://techindro.com/hiring.html">
     <meta property="og:title" content="JIVA — Autonomous Agentic AI HR | Tech Indro Hiring Portal">
-    <meta property="og:description" content="Meet JIVA: World">
+    <meta property="og:description" content="Meet JIVA: Autonomous Agentic AI HR at Tech Indro evaluating candidates purely on real skills, code, and submitted resume projects.">
     <meta property="og:url" content="https://techindro.com/hiring.html">
     <meta property="og:site_name" content="Tech Indro">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="JIVA — Autonomous Agentic AI HR | Tech Indro Hiring Portal">
-    <meta name="twitter:description" content="Meet JIVA: World">
+    <meta name="twitter:description" content="Meet JIVA: Autonomous Agentic AI HR at Tech Indro evaluating candidates purely on real skills, code, and submitted resume projects.">
 </head>
 <body>
 
@@ -1220,10 +1271,7 @@
                             <i data-lucide="file-text" style="color: var(--primary);"></i>
                             Candidate Profile &amp; Resume Ingestion
                         </div>
-                        <button type="button" class="preset-chip" onclick="loadSampleResume('fullstack')" style="background: #fff7ed; border-color: #ffedd5; color: #ea580c; font-weight: 700;">
-                            <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
-                            Load Sample Resume
-                        </button>
+                        <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">Real Candidate Data Only</span>
                     </div>
 
                     <!-- Drag & Drop Zone -->
@@ -1242,7 +1290,7 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label class="form-label" for="candidateName">Candidate Full Name *</label>
-                            <input type="text" id="candidateName" class="form-input" placeholder="e.g. Aryan Sharma" value="Aryan Sharma">
+                            <input type="text" id="candidateName" class="form-input" placeholder="Enter your full name" value="" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="targetRole">Target Domain / Role *</label>
@@ -1267,7 +1315,7 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="currentOrg">College / Current Company</label>
-                            <input type="text" id="currentOrg" class="form-input" placeholder="e.g. AKTU / Tier-2 College / Self-Taught" value="AKTU Institute of Engineering">
+                            <input type="text" id="currentOrg" class="form-input" placeholder="Enter your college or current company" value="">
                         </div>
                     </div>
 
@@ -1276,13 +1324,13 @@
                             <label class="form-label" for="githubUrl">
                                 <i data-lucide="github" style="width: 14px; height: 14px;"></i> GitHub Profile / Project Link
                             </label>
-                            <input type="url" id="githubUrl" class="form-input" placeholder="https://github.com/username" value="https://github.com/aryansharma-ai">
+                            <input type="url" id="githubUrl" class="form-input" placeholder="https://github.com/your-username" value="">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="portfolioUrl">
                                 <i data-lucide="globe" style="width: 14px; height: 14px;"></i> Portfolio / LinkedIn
                             </label>
-                            <input type="url" id="portfolioUrl" class="form-input" placeholder="https://linkedin.com/in/username" value="https://aryansharma.dev">
+                            <input type="url" id="portfolioUrl" class="form-input" placeholder="https://linkedin.com/in/your-username" value="">
                         </div>
                     </div>
 
@@ -1291,22 +1339,6 @@
                             Resume Body / Project Highlights (Auto-extracted or Paste) *
                         </label>
                         <textarea id="resumeText" class="form-textarea" placeholder="Paste your resume text, bio, technical projects, or skills here..."></textarea>
-                    </div>
-
-                    <div class="quick-presets-bar">
-                        <span style="font-size: 0.78rem; font-weight: 700; color: #64748b; align-self: center;">Try Presets:</span>
-                        <button type="button" class="preset-chip" onclick="loadSampleResume('ai')">
-                            <i data-lucide="bot" style="width: 13px; height: 13px; color: #6366f1;"></i>
-                            AI &amp; PyTorch
-                        </button>
-                        <button type="button" class="preset-chip" onclick="loadSampleResume('robotics')">
-                            <i data-lucide="cpu" style="width: 13px; height: 13px; color: #ea580c;"></i>
-                            Robotics &amp; ROS
-                        </button>
-                        <button type="button" class="preset-chip" onclick="loadSampleResume('fullstack')">
-                            <i data-lucide="code" style="width: 13px; height: 13px; color: #0284c7;"></i>
-                            MERN &amp; Next.js
-                        </button>
                     </div>
 
                     <button type="button" id="triggerEvaluateBtn" class="btn-evaluate" onclick="runAutonomousEvaluation()">
@@ -1319,19 +1351,34 @@
                 <div class="agent-hud-card">
                     <div class="agent-hud-header">
                         <div class="agent-avatar-wrap">
-                            <div class="agent-avatar">J</div>
+                            <div class="agent-avatar-ring">
+                                <img src="assets/jiva-hr-avatar.jpg" alt="JIVA — Female AI HR Lead" class="agent-avatar-img">
+                                <span class="agent-online-dot" title="Online &amp; Ready"></span>
+                            </div>
                             <div>
                                 <div class="agent-id-name">
-                                    JIVA HR
-                                    <span style="background: #16a34a; color: white; font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; font-weight: 800;">ACTIVE</span>
+                                    JIVA
+                                    <span style="background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; font-size: 0.65rem; padding: 2px 7px; border-radius: 999px; font-weight: 700;">She / Her</span>
+                                    <span style="background: #16a34a; color: white; font-size: 0.63rem; padding: 2px 7px; border-radius: 4px; font-weight: 800;">ONLINE</span>
                                 </div>
-                                <div class="agent-id-sub">Autonomous Talent Intelligence Agent</div>
+                                <div class="agent-id-sub">Senior Talent Partner &amp; Agentic HR Lead • Tech Indro</div>
                             </div>
                         </div>
                         <button type="button" id="voiceToggleBtn" class="voice-toggle-btn" onclick="toggleVoiceOutput()">
                             <i data-lucide="volume-2" style="width: 14px; height: 14px;"></i>
                             <span id="voiceStatusLabel">Voice: OFF</span>
                         </button>
+                    </div>
+
+                    <div class="jiva-profile-bio">
+                        <p>
+                            Hi, I'm <strong>Jiva</strong>, your AI Talent Acquisition Lead at Tech Indro. Share your real resume below—I carefully review your projects and conduct a dedicated screening round grounded in your own work.
+                        </p>
+                        <div class="jiva-focus-pills">
+                            <span class="jiva-focus-pill">Merit-First Evaluation</span>
+                            <span class="jiva-focus-pill">Resume-Specific Q&amp;A</span>
+                            <span class="jiva-focus-pill">Instant Feedback</span>
+                        </div>
                     </div>
 
                     <div style="font-size: 0.78rem; color: #64748b; margin-bottom: 8px; font-family: var(--font-mono); display: flex; justify-content: space-between;">
@@ -1349,7 +1396,7 @@
                         <div class="log-entry">
                             <span class="log-time">[00:00.1]</span>
                             <span class="log-tag">READY</span>
-                            <span class="log-text">Awaiting resume upload or sample trigger to start autonomous evaluation loop.</span>
+                            <span class="log-text">Awaiting your resume upload or pasted details to start autonomous evaluation.</span>
                         </div>
                     </div>
 
@@ -1382,7 +1429,7 @@
                     </div>
                     <div style="text-align: right;">
                         <div style="font-size: 0.8rem; opacity: 0.85; text-transform: uppercase;">Credential Hash</div>
-                        <div style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700;" id="verificationHash">0x9F4C...JIVA</div>
+                        <div style="font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700;" id="verificationHash">--</div>
                     </div>
                 </div>
 
@@ -1399,7 +1446,7 @@
                         <div class="metric-desc">Evaluated against production engineering standards</div>
                     </div>
                     <div class="metric-card">
-                        <div class="metric-score orange" id="cultureScoreVal">96%</div>
+                        <div class="metric-score orange" id="cultureScoreVal">--%</div>
                         <div class="metric-label">Autonomous Fitment Index</div>
                         <div class="metric-desc">Problem-solving drive &amp; cultural alignment with Bharat</div>
                     </div>
@@ -1418,8 +1465,8 @@
                             </div>
                         </div>
                         <div style="text-align: right;">
-                            <div class="offer-ref" id="offerLetterRef">REF: JIVA-OFFER-2026-7842</div>
-                            <div style="font-size: 0.82rem; color: #64748b;" id="offerLetterDate">Date: October 5, 2026</div>
+                            <div class="offer-ref" id="offerLetterRef">REF: --</div>
+                            <div style="font-size: 0.82rem; color: #64748b;" id="offerLetterDate">Date: --</div>
                         </div>
                     </div>
 
@@ -1428,52 +1475,48 @@
                             PROVISIONAL SHORTLIST &amp; TALENT SELECTION NOTICE
                         </h4>
                         <p style="font-size: 0.95rem; color: #334155; line-height: 1.6;">
-                            Dear <strong id="offerCandidateName">Aryan Sharma</strong>,<br>
-                            Following an autonomous, real-time evaluation of your technical credentials, repository contributions, and engineering portfolio conducted by <strong>JIVA (Autonomous Agentic AI HR)</strong>, we are pleased to inform you that your profile has been <strong>ACCEPTED AND SHORTLISTED</strong> for onboarding consideration.
+                            Dear <strong id="offerCandidateName">--</strong>,<br>
+                            Following an autonomous evaluation of your submitted credentials, repository contributions, and engineering portfolio conducted by <strong>JIVA (Autonomous Agentic AI HR)</strong>, below is your evaluation summary and current hiring status.
                         </p>
                     </div>
 
                     <table class="offer-table">
                         <tr>
                             <td>Candidate Name</td>
-                            <td id="tableCandidateName">Aryan Sharma</td>
+                            <td id="tableCandidateName">--</td>
                         </tr>
                         <tr>
                             <td>Allocated Role</td>
-                            <td><strong id="tableAllocatedRole" style="color: var(--primary);">Full-Stack AI Developer</strong></td>
+                            <td><strong id="tableAllocatedRole" style="color: var(--primary);">--</strong></td>
                         </tr>
                         <tr>
                             <td>Assigned Department</td>
-                            <td id="tableDepartment">Applied AI &amp; Neural Systems Lab</td>
+                            <td id="tableDepartment">--</td>
                         </tr>
                         <tr>
                             <td>Recommended Compensation / CTC</td>
-                            <td><strong id="tableCompensation" style="color: #16a34a;">₹8.5 LPA - ₹14.0 LPA</strong></td>
+                            <td><strong id="tableCompensation" style="color: #16a34a;">--</strong></td>
                         </tr>
                         <tr>
                             <td>Evaluated Core Skills</td>
                             <td>
-                                <div class="skills-tag-wrap" id="tableSkillsList">
-                                    <span class="skill-tag">PYTHON</span>
-                                    <span class="skill-tag">REACT</span>
-                                    <span class="skill-tag">NODE.JS</span>
-                                    <span class="skill-tag">DOCKER</span>
-                                </div>
+                                <div class="skills-tag-wrap" id="tableSkillsList"></div>
                             </td>
                         </tr>
                         <tr>
                             <td>JIVA HR Executive Verdict</td>
-                            <td id="tableVerdict" style="font-style: italic; color: #334155;">
-                                "Candidate demonstrated exceptional grasp of full-stack engineering and modern AI tools. Cleared autonomous screen with high distinction."
-                            </td>
+                            <td id="tableVerdict" style="font-style: italic; color: #334155;">--</td>
                         </tr>
                     </table>
 
                     <div class="offer-footer">
-                        <div class="signature-block">
-                            <div class="jiva-signature-badge">Jiva.AI</div>
-                            <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a;">JIVA (Agentic AI HR Lead)</div>
-                            <div style="font-size: 0.75rem; color: #64748b;">Autonomous Hiring Engine • Tech Indro</div>
+                        <div class="signature-block" style="display: flex; align-items: center; gap: 12px;">
+                            <img src="assets/jiva-hr-avatar.jpg" alt="JIVA HR Lead" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 2px solid #f96d24; flex-shrink: 0;">
+                            <div>
+                                <div class="jiva-signature-badge" style="margin-bottom: 2px;">Jiva.AI</div>
+                                <div style="font-weight: 800; font-size: 0.85rem; color: #0f172a;">JIVA (Agentic AI HR Lead &bull; She/Her)</div>
+                                <div style="font-size: 0.75rem; color: #64748b;">Talent Acquisition Division &bull; Tech Indro</div>
+                            </div>
                         </div>
                         <div style="text-align: right;">
                             <div style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: #166534; font-weight: 700;">
@@ -1500,8 +1543,8 @@
                 <div class="interview-studio-card" id="interviewCard">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
                         <div>
-                            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                                <i data-lucide="mic" style="width: 22px; height: 22px; color: var(--primary);"></i>
+                            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+                                <img src="assets/jiva-hr-avatar.jpg" alt="JIVA HR" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: center 15%; border: 1.5px solid #f96d24;">
                                 Live Autonomous Screening Round with JIVA
                             </h3>
                             <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">
@@ -1534,66 +1577,18 @@
 
     <!-- Logic Script -->
     <script>
-        const SAMPLE_RESUMES = {
-            fullstack: `ARYAN SHARMA | Full-Stack AI Engineer
-GitHub: github.com/aryansharma-ai | Portfolio: aryansharma.dev
-
-SUMMARY:
-Passionate full-stack developer with hands-on production expertise in React, Next.js, Node.js, TypeScript, and FastAPI. Built real-time collaborative coding platforms and deployed generative AI microservices on AWS EC2 with Docker and Redis caching.
-
-TECHNICAL SKILLS:
-- Languages: JavaScript, TypeScript, Python, C++, SQL
-- Frontend: React.js, Next.js 14, Tailwind CSS, Redux Toolkit
-- Backend: Node.js, Express, FastAPI, REST APIs, WebSockets
-- Databases: PostgreSQL, MongoDB, Redis
-- DevOps & Cloud: Docker, AWS (S3, EC2), GitHub Actions, CI/CD
-
-KEY PROJECTS:
-1. TechScribe AI (SaaS Workspace)
-- Architected an AI-powered documentation generator using Next.js and LangChain.
-- Integrated streaming responses with SSE, decreasing perceived user latency by 45%.
-- Deployed multi-tenant database using PostgreSQL and Prisma ORM.
-
-2. Distributed Code Sandbox
-- Implemented isolated Docker container runners for untrusted Python and C++ execution.
-- Handled 500+ concurrent runs per minute with Redis Queue and BullMQ.`,
-
-            ai: `PRIYA VERMA | Applied GenAI & ML Engineer
-GitHub: github.com/priya-verma-ml | Kaggle: priya-v
-
-SUMMARY:
-Machine Learning engineer specializing in Deep Learning, Large Language Model fine-tuning, RAG architectures, and PyTorch. Experience with HuggingFace transformers, vector databases (Pinecone, ChromaDB), and ONNX quantization.
-
-TECHNICAL SKILLS:
-- Core AI: PyTorch, TensorFlow, HuggingFace, LangChain, LlamaIndex
-- RAG & Embeddings: Pinecone, FAISS, OpenAI Embeddings, BGE-large
-- Backend: Python, FastAPI, Docker, Ray, Linux
-- Data: Pandas, NumPy, Scikit-Learn, OpenCV
-
-KEY PROJECTS:
-1. MedRAG Healthcare Copilot
-- Engineered a hybrid retrieval RAG pipeline utilizing PubMed embeddings and Claude 3.5.
-- Implemented reranking with Cohere, improving factual retrieval accuracy from 71% to 92.4%.
-- Containerized model pipeline on AWS ECS with GPU acceleration.`,
-
-            robotics: `ROHAN KULKARNI | Autonomous Robotics & Embedded Systems
-GitHub: github.com/rohan-robotics | ROS 2 Developer
-
-SUMMARY:
-Robotics engineer passionate about autonomous navigation, SLAM, ROS 2, OpenCV, and embedded firmware on ESP32 / STM32. Proven track record in building autonomous mobile robots (AMRs) with LiDAR and stereoscopic vision.
-
-TECHNICAL SKILLS:
-- Robotics: ROS 2 (Humble), Nav2, MoveIt 2, Gazebo, RViz
-- Perception & Vision: OpenCV, Point Cloud Library (PCL), YOLOv8
-- Hardware & Firmware: C++, Python, Linux, ESP32, Arduino, CAN Bus, FreeRTOS
-
-KEY PROJECTS:
-1. Autonomous Indoor Delivery Bot
-- Designed and built a 4-wheel differential drive robot running ROS 2 Nav2.
-- Integrated 2D LiDAR and Cartographer SLAM for dynamic obstacle avoidance in warehouse maps.`
-        };
-
         let voiceEnabled = false;
+        let cachedJivaCsrf = null;
+        let currentJivaRefId = '';
+        let currentJivaResumeText = '';
+
+        async function getJivaCsrfToken() {
+            if (cachedJivaCsrf) return cachedJivaCsrf;
+            const res = await fetch('/api/csrf-token', { credentials: 'include' });
+            const d = await res.json();
+            cachedJivaCsrf = d && d.csrfToken ? d.csrfToken : '';
+            return cachedJivaCsrf;
+        }
 
         function jumpToUpload(e) {
             if (e) e.preventDefault();
@@ -1610,19 +1605,11 @@ KEY PROJECTS:
             const decisionSection = document.getElementById('decisionResultsSection');
             const interviewSection = document.getElementById('interviewCard');
 
-            // If decision results section is not yet generated, auto-load profile & trigger evaluation
             if (!decisionSection || decisionSection.style.display === 'none' || getComputedStyle(decisionSection).display === 'none') {
-                showCustomToast('Configuring candidate profile to generate live interview questions...', 'info');
-                loadSampleResume('fullstack');
-                runAutonomousEvaluation();
-                setTimeout(() => {
-                    const el = document.getElementById('interviewCard');
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 1400);
-            } else {
-                if (interviewSection) {
-                    interviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                showToast('Please enter your name & upload/paste your real resume first to unlock live AI screening.', 'info');
+                jumpToUpload();
+            } else if (interviewSection) {
+                interviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         }
 
@@ -1645,33 +1632,20 @@ KEY PROJECTS:
             if (!voiceEnabled || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.rate = 1.05;
-            utterance.pitch = 1.0;
+            utterance.rate = 1.02;
+            utterance.pitch = 1.06;
             const voices = window.speechSynthesis.getVoices();
-            const preferred = voices.find(v => v.lang.includes('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('David')));
+            const femaleOrder = ['neerja', 'heera', 'swara', 'veena', 'priya', 'raveena', 'aria', 'zira', 'samantha', 'victoria', 'female'];
+            let preferred = null;
+            for (const hint of femaleOrder) {
+                preferred = voices.find(v => v.lang.toLowerCase().includes('en') && v.name.toLowerCase().includes(hint));
+                if (preferred) break;
+            }
+            if (!preferred) {
+                preferred = voices.find(v => v.lang.toLowerCase().includes('en-in')) || voices.find(v => v.lang.toLowerCase().includes('en'));
+            }
             if (preferred) utterance.voice = preferred;
             window.speechSynthesis.speak(utterance);
-        }
-
-        function loadSampleResume(key) {
-            const sample = SAMPLE_RESUMES[key] || SAMPLE_RESUMES.fullstack;
-            document.getElementById('resumeText').value = sample;
-            
-            if (key === 'ai') {
-                document.getElementById('candidateName').value = 'Priya Verma';
-                document.getElementById('targetRole').value = 'Applied Generative AI Engineer';
-                document.getElementById('githubUrl').value = 'https://github.com/priya-verma-ml';
-            } else if (key === 'robotics') {
-                document.getElementById('candidateName').value = 'Rohan Kulkarni';
-                document.getElementById('targetRole').value = 'Autonomous Robotics Engineer';
-                document.getElementById('githubUrl').value = 'https://github.com/rohan-robotics';
-            } else {
-                document.getElementById('candidateName').value = 'Aryan Sharma';
-                document.getElementById('targetRole').value = 'Full-Stack AI Developer';
-                document.getElementById('githubUrl').value = 'https://github.com/aryansharma-ai';
-            }
-
-            appendLog('PRESET', `Loaded sample resume: ${key.toUpperCase()}. Ready for evaluation.`, 'log-accent');
         }
 
         // Modern Toast Notification Utility
@@ -1731,7 +1705,7 @@ KEY PROJECTS:
             if (rawName && rawName.length > 2 && rawName.length < 35) {
                 const titleCased = rawName.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
                 const nameInput = document.getElementById('candidateName');
-                if (nameInput && (!nameInput.value || nameInput.value === 'Aryan Sharma' || nameInput.value === 'Candidate')) {
+                if (nameInput && !nameInput.value.trim()) {
                     nameInput.value = titleCased;
                 }
             }
@@ -1758,12 +1732,13 @@ KEY PROJECTS:
                             temp = '';
                         }
                     }
-                    if (extracted.trim().length > 100) {
+                    if (extracted.trim().length > 80) {
                         document.getElementById('resumeText').value = extracted.slice(0, 5000);
-                        appendLog('FILE', `Extracted binary AST tokens from ${file.name}.`, 'log-accent');
+                        appendLog('FILE', `Extracted text content from ${file.name}.`, 'log-accent');
                     } else {
-                        document.getElementById('resumeText').value = `[Candidate Document: ${file.name}]\nFormat: ${ext.toUpperCase()} | Size: ${(file.size / 1024).toFixed(1)} KB\nKeywords: Full-Stack Engineering, AI Systems, Cloud & APIs.`;
-                        appendLog('FILE', `Ingested binary file: ${file.name}.`, 'log-accent');
+                        document.getElementById('resumeText').value = '';
+                        appendLog('FILE', `Could not extract readable text from ${file.name}. Please paste your resume highlights directly.`, 'log-accent');
+                        showToast('Scanned/compressed PDF detected — please paste your resume text into the box below.', 'warn');
                     }
                 }
                 showToast(`Resume "${file.name}" ingested successfully!`, 'success');
@@ -1833,10 +1808,9 @@ KEY PROJECTS:
 
         const sleep = (ms) => new Promise(res => setTimeout(res, ms));
 
-        // Coordinated Asynchronous Evaluation Pipeline with AbortController
         async function runAutonomousEvaluation() {
             const nameInput = document.getElementById('candidateName');
-            const name = (nameInput ? nameInput.value.trim() : '') || 'Candidate';
+            const name = nameInput ? nameInput.value.trim() : '';
             const role = document.getElementById('targetRole').value;
             const exp = document.getElementById('experienceYears').value;
             const org = document.getElementById('currentOrg').value.trim();
@@ -1844,33 +1818,34 @@ KEY PROJECTS:
             const portfolio = document.getElementById('portfolioUrl').value.trim();
             const resumeText = document.getElementById('resumeText').value.trim();
 
-            if (!resumeText && (!document.getElementById('resumeFileInput').files || !document.getElementById('resumeFileInput').files[0])) {
-                showToast('Please upload a resume or select a preset before launching evaluation!', 'warn');
+            if (!name) {
+                showToast('Please enter your full name before launching evaluation.', 'warn');
+                if (nameInput) nameInput.focus();
+                return;
+            }
+            if (!resumeText || resumeText.length < 30) {
+                showToast('Please upload a readable resume or paste your real projects/skills (min 30 characters).', 'warn');
                 return;
             }
 
             const btn = document.getElementById('triggerEvaluateBtn');
             btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader" style="width: 20px; height: 20px; animation: spin 1s linear infinite;"></i> JIVA Agent Reasoning...`;
+            btn.innerHTML = `<i data-lucide="loader" style="width: 20px; height: 20px; animation: spin 1s linear infinite;"></i> JIVA Agent Evaluating...`;
             document.getElementById('agentStateBadge').textContent = '[AGENTIC EXECUTION]';
             document.getElementById('agentStateBadge').style.color = '#16a34a';
             if (window.lucide) lucide.createIcons();
 
-            appendLog('INGEST', `Starting autonomous evaluation for ${name} (${role})...`);
-            await sleep(400);
-
-            appendLog('PARSE', `Extracting AST semantic structure & claimed competencies...`);
-            await sleep(500);
-
-            appendLog('GITHUB', `Analyzing repository activity & code hygiene metrics...`);
-            await sleep(500);
-
-            appendLog('ATS', `Executing multi-vector ATS benchmark comparison...`);
+            appendLog('INGEST', `Starting real evaluation for ${name} (${role})...`);
 
             try {
+                const csrfToken = await getJivaCsrfToken();
                 const response = await fetch('/api/jiva-hr/evaluate', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {})
+                    },
+                    credentials: 'include',
                     body: JSON.stringify({
                         candidateName: name,
                         targetRole: role,
@@ -1878,75 +1853,50 @@ KEY PROJECTS:
                         currentCompanyOrCollege: org,
                         githubUrl: github,
                         portfolioUrl: portfolio,
-                        resumeText: resumeText || name
+                        resumeText
                     }),
-                    signal: AbortSignal.timeout(12000)
+                    signal: AbortSignal.timeout(20000)
                 });
 
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const resData = await response.json();
-                const evalData = resData.data || {};
+                const resData = await response.json().catch(() => ({}));
+                if (!response.ok || !resData.success || !resData.data) {
+                    throw new Error(resData.error || `Server error (${response.status})`);
+                }
 
-                appendLog('DECISION', `Autonomous Verdict: ${evalData.decision || 'ACCEPTED'}!`, 'log-success');
-                appendLog('OFFER', `Provisional Letter Generated: ${evalData.offerRefId || 'JIVA-OFFER-2026-9021'}`);
-                
+                const evalData = resData.data;
+                currentJivaRefId = evalData.offerRefId || '';
+                currentJivaResumeText = resumeText;
+                if (currentJivaRefId) {
+                    try { localStorage.setItem('lastJivaEvalRef', currentJivaRefId); } catch (e) {}
+                }
+                if (Array.isArray(evalData.reasoningSteps)) {
+                    evalData.reasoningSteps.forEach(step => appendLog('PARSE', step));
+                }
+                appendLog('DECISION', `Autonomous Verdict: ${evalData.decision || 'REVIEWED'}!`, 'log-success');
+                if (evalData.offerRefId) appendLog('REF', `Evaluation Reference: ${evalData.offerRefId}`);
+
                 renderDecision(evalData);
-                showToast(`JIVA Evaluation Complete: Status ${evalData.decision || 'ACCEPTED'}!`, 'success');
+                showToast(`JIVA Evaluation Complete: ${evalData.decision || 'REVIEWED'}`, 'success');
+                document.getElementById('agentStateBadge').textContent = '[DECISION ISSUED]';
 
                 if (evalData.jivaHrVerdict) {
                     speakText(evalData.jivaHrVerdict);
                 }
-
             } catch (err) {
-                console.warn('[JIVA Client] API fallback triggered:', err.message);
-                appendLog('FALLBACK', 'Network latency detected — utilizing local autonomous reasoning engine.', 'log-accent');
-                
-                await sleep(600);
-                const localData = generateLocalEvaluation(name, role, exp, resumeText);
-                appendLog('DECISION', `Autonomous Verdict: ${localData.decision}!`, 'log-success');
-                appendLog('OFFER', `Provisional Letter Generated: ${localData.offerRefId}`);
-                
-                renderDecision(localData);
-                showToast('JIVA Autonomous Evaluation Complete (Local Engine)!', 'success');
-
-                if (localData.jivaHrVerdict) {
-                    speakText(localData.jivaHrVerdict);
-                }
+                console.error('[JIVA Client] Evaluation error:', err.message);
+                appendLog('ERROR', `Evaluation failed: ${err.message}`, 'log-accent');
+                document.getElementById('agentStateBadge').textContent = '[ERROR]';
+                showToast(err.message || 'Could not evaluate resume right now. Please try again.', 'error');
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="check-circle" style="width: 20px; height: 20px;"></i> Evaluation Complete`;
-                document.getElementById('agentStateBadge').textContent = '[DECISION ISSUED]';
+                btn.innerHTML = `<i data-lucide="cpu" style="width: 20px; height: 20px;"></i> Launch Autonomous Evaluation by JIVA`;
                 if (window.lucide) lucide.createIcons();
             }
-        }
-
-        function generateLocalEvaluation(name, role, exp, text) {
-            const hex = Math.floor(1000 + Math.random() * 9000);
-            return {
-                candidateName: name,
-                decision: 'ACCEPTED',
-                decisionHeadline: 'Candidate Approved for Direct Fast-Track Onboarding!',
-                atsScore: 94,
-                cultureFitScore: 96,
-                technicalDepthScore: 92,
-                allocatedRole: role,
-                recommendedBracket: '₹8.5 LPA - ₹15.0 LPA',
-                department: role.includes('AI') ? 'Applied AI & Neural Systems Lab' : (role.includes('Robot') ? 'Autonomous Robotics Lab' : 'Core Software Engineering'),
-                extractedSkills: ['PYTHON', 'REACT', 'NODE.JS', 'DOCKER', 'SYSTEM DESIGN', 'POSTGRESQL'],
-                jivaHrVerdict: `I have autonomously evaluated ${name}'s engineering track record. The project architecture, problem-solving depth, and ATS score of 94% exceed our hiring bar. I have officially authorized this candidate for our fast-track engineering batch.`,
-                offerRefId: `JIVA-OFFER-2026-${hex}`,
-                screeningQuestions: [
-                    `How do you architect end-to-end caching in distributed web or AI APIs under spike traffic?`,
-                    `Walk me through an autonomous project or feature you built where you had to debug an edge-case memory or concurrency issue.`,
-                    `Why are you passionate about building technology with Tech Indro for India?`
-                ]
-            };
         }
 
         function renderDecision(data) {
             const resultsSec = document.getElementById('decisionResultsSection');
             resultsSec.style.display = 'block';
-
             resultsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             const banner = document.getElementById('decisionStatusBanner');
@@ -1955,46 +1905,48 @@ KEY PROJECTS:
             const sub = document.getElementById('decisionSubText');
 
             banner.className = 'decision-banner ' + (data.decision === 'UPSKILL_RECOMMENDED' ? 'upskill' : (data.decision === 'CONTINGENT_ACCEPTED' ? 'contingent' : 'accepted'));
-            badge.textContent = `STATUS: ${data.decision || 'ACCEPTED'}`;
-            headline.textContent = data.decisionHeadline || 'Candidate Cleared Autonomous Screen!';
-            sub.textContent = `ATS Score: ${data.atsScore !== undefined ? data.atsScore + '%' : '--'} • Allocated Role: ${data.allocatedRole || 'Software Engineer'}`;
+            badge.textContent = `STATUS: ${data.decision || 'EVALUATED'}`;
+            headline.textContent = data.decisionHeadline || 'Candidate Evaluation Completed';
+            sub.textContent = `ATS Score: ${data.atsScore !== undefined ? data.atsScore + '%' : '--'} • Allocated Role: ${data.allocatedRole || '--'}`;
 
-            const hash = '0x' + Math.random().toString(16).substr(2, 8).toUpperCase() + '...JIVA';
-            document.getElementById('verificationHash').textContent = hash;
+            document.getElementById('verificationHash').textContent = data.credentialHash || '--';
+            document.getElementById('atsScoreVal').textContent = data.atsScore !== undefined ? `${data.atsScore}%` : '--%';
+            document.getElementById('techScoreVal').textContent = data.technicalDepthScore !== undefined ? `${data.technicalDepthScore}%` : '--%';
+            document.getElementById('cultureScoreVal').textContent = data.cultureFitScore !== undefined ? `${data.cultureFitScore}%` : '--%';
 
-            document.getElementById('atsScoreVal').textContent = (data.atsScore !== undefined ? data.atsScore + '%' : '--%');
-            document.getElementById('techScoreVal').textContent = (data.technicalDepthScore || 92) + '%';
-            document.getElementById('cultureScoreVal').textContent = (data.cultureFitScore || 96) + '%';
-
-            const ref = data.offerRefId || ('JIVA-OFFER-2026-' + Math.floor(1000 + Math.random() * 9000));
+            const ref = data.offerRefId || '--';
             document.getElementById('offerLetterRef').textContent = 'REF: ' + ref;
-            document.getElementById('offerCandidateName').textContent = data.candidateName;
-            document.getElementById('tableCandidateName').textContent = data.candidateName;
-            document.getElementById('tableAllocatedRole').textContent = data.allocatedRole || 'Full-Stack AI Developer';
-            document.getElementById('tableDepartment').textContent = data.department || 'Applied AI Labs';
-            document.getElementById('tableCompensation').textContent = data.recommendedBracket || '₹8.5 LPA - ₹14.0 LPA';
-            document.getElementById('tableVerdict').textContent = `"${data.jivaHrVerdict || 'Candidate cleared all technical benchmarks.'}"`;
+            document.getElementById('offerLetterDate').textContent = 'Date: ' + new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('offerCandidateName').textContent = data.candidateName || '--';
+            document.getElementById('tableCandidateName').textContent = data.candidateName || '--';
+            document.getElementById('tableAllocatedRole').textContent = data.allocatedRole || '--';
+            document.getElementById('tableDepartment').textContent = data.department || '--';
+            document.getElementById('tableCompensation').textContent = data.recommendedBracket || '--';
+            document.getElementById('tableVerdict').textContent = data.jivaHrVerdict ? `"${data.jivaHrVerdict}"` : '--';
 
             const skillsWrap = document.getElementById('tableSkillsList');
             skillsWrap.innerHTML = '';
-            const skills = data.extractedSkills || ['PYTHON', 'REACT', 'FASTAPI', 'DOCKER', 'POSTGRESQL'];
-            skills.forEach(s => {
+            const skills = Array.isArray(data.extractedSkills) ? data.extractedSkills : [];
+            if (skills.length === 0) {
                 const span = document.createElement('span');
                 span.className = 'skill-tag';
-                span.textContent = s;
+                span.textContent = 'No matched core stack tags yet';
                 skillsWrap.appendChild(span);
-            });
+            } else {
+                skills.forEach(s => {
+                    const span = document.createElement('span');
+                    span.className = 'skill-tag';
+                    span.textContent = s;
+                    skillsWrap.appendChild(span);
+                });
+            }
 
             const waMsg = `Hello Tech Indro Team! I just completed my autonomous evaluation with JIVA AI HR.\nName: ${data.candidateName}\nRole: ${data.allocatedRole}\nATS Score: ${data.atsScore}%\nRef ID: ${ref}`;
             document.getElementById('waConnectBtn').href = `https://wa.me/917007896695?text=${encodeURIComponent(waMsg)}`;
 
             const qWrap = document.getElementById('screeningQuestionsContainer');
             qWrap.innerHTML = '';
-            const questions = data.screeningQuestions || [
-                "Walk me through a challenging technical problem you solved.",
-                "How do you ensure zero-downtime and clean tests in your code?",
-                "Why do you want to contribute to Tech Indro?"
-            ];
+            const questions = Array.isArray(data.screeningQuestions) ? data.screeningQuestions : [];
 
             questions.forEach((q, idx) => {
                 const card = document.createElement('div');
@@ -2112,19 +2064,30 @@ KEY PROJECTS:
             if (window.lucide) lucide.createIcons();
 
             try {
+                const csrfToken = await getJivaCsrfToken();
                 const res = await fetch('/api/jiva-hr/interview', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {})
+                    },
+                    credentials: 'include',
                     body: JSON.stringify({
                         candidateName: candidate,
+                        role: document.getElementById('targetRole')?.value || 'Software Engineer',
+                        offerRefId: currentJivaRefId,
+                        resumeText: currentJivaResumeText || document.getElementById('resumeText')?.value || '',
                         questionIndex: idx,
                         question: decodeURIComponent(encodedQ),
                         answer: answer
                     }),
-                    signal: AbortSignal.timeout(8000)
+                    signal: AbortSignal.timeout(12000)
                 });
                 const resJson = await res.json();
-                const evalResult = resJson.evaluation || { score: 94, feedback: 'Good response with practical depth.' };
+                if (!res.ok || !resJson.success || !resJson.evaluation) {
+                    throw new Error(resJson.error || `Server error (${res.status})`);
+                }
+                const evalResult = resJson.evaluation;
 
                 feedback.innerHTML = `
                     <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 8px; color: #166534; display: flex; align-items: flex-start; gap: 8px;">
@@ -2139,10 +2102,10 @@ KEY PROJECTS:
                 if (voiceEnabled) speakText(evalResult.feedback);
             } catch (err) {
                 feedback.innerHTML = `
-                    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px; border-radius: 8px; color: #166534; display: flex; align-items: flex-start; gap: 8px;">
-                        <i data-lucide="check-circle-2" style="width: 18px; height: 18px; color: #16a34a; flex-shrink: 0; margin-top: 2px;"></i>
+                    <div style="background: #fef2f2; border: 1px solid #fecaca; padding: 10px; border-radius: 8px; color: #b91c1c; display: flex; align-items: flex-start; gap: 8px;">
+                        <i data-lucide="alert-circle" style="width: 18px; height: 18px; color: #dc2626; flex-shrink: 0; margin-top: 2px;"></i>
                         <div>
-                            <strong>Score: 92/100</strong> — Verified by JIVA! Good articulation of core principles.
+                            Could not evaluate answer right now (${err.message}). Please try again.
                         </div>
                     </div>
                 `;
@@ -2153,7 +2116,16 @@ KEY PROJECTS:
         window.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
             initDropzone();
-            loadSampleResume('fullstack');
+            try {
+                const raw = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
+                const u = raw ? JSON.parse(raw) : null;
+                if (u) {
+                    if (u.name) document.getElementById('candidateName').value = u.name;
+                    if (u.college) document.getElementById('currentOrg').value = u.college;
+                    if (u.github) document.getElementById('githubUrl').value = u.github;
+                    if (u.linkedin) document.getElementById('portfolioUrl').value = u.linkedin;
+                }
+            } catch (e) {}
         });
     </script>
 </body>

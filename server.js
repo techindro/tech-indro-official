@@ -400,6 +400,38 @@ app.get('/posthog-analytics.js', (req, res) => {
     return res.type('application/javascript').send(runtimeConfig + analyticsSource);
 });
 
+function sendHtmlWithI18n(res, filePath) {
+    try {
+        let html = fs.readFileSync(filePath, 'utf8');
+        if (!html.includes('ti-i18n.js')) {
+            const tag = '<script src="/ti-i18n.js" defer></script>';
+            if (html.includes('</body>')) {
+                html = html.replace('</body>', `    ${tag}\n</body>`);
+            } else {
+                html += `\n${tag}`;
+            }
+        }
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(html);
+    } catch (e) {
+        return res.sendFile(filePath);
+    }
+}
+
+// Auto-inject universal language engine across all HTML pages
+app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    const reqPath = req.path === '/' ? '/index.html' : req.path;
+    if (!reqPath.endsWith('.html')) return next();
+    const safeRel = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '').replace(/^[/\\]+/, '');
+    const candidate = path.join(__dirname, safeRel);
+    if (!candidate.startsWith(__dirname + path.sep)) return next();
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        return sendHtmlWithI18n(res, candidate);
+    }
+    next();
+});
+
 app.use(express.static(__dirname)); // Serve static files safely
 
 // --- Tech Indro Enterprise Authentication & RBAC Helpers ---
@@ -494,7 +526,193 @@ function requireRole(...allowedRoles) {
 
 // Clean Route for Certificate
 app.get('/certificate', (req, res) => {
-    res.sendFile(path.join(__dirname, 'certificate.html'));
+    sendHtmlWithI18n(res, path.join(__dirname, 'certificate.html'));
+});
+
+// Whole-Platform 22 Indian Languages Translation Engine + Cache
+const SUPPORTED_INDIAN_LANGS = {
+    hi: { name: 'Hindi', gtx: 'hi' },
+    bn: { name: 'Bengali', gtx: 'bn' },
+    te: { name: 'Telugu', gtx: 'te' },
+    mr: { name: 'Marathi', gtx: 'mr' },
+    ta: { name: 'Tamil', gtx: 'ta' },
+    ur: { name: 'Urdu', gtx: 'ur' },
+    gu: { name: 'Gujarati', gtx: 'gu' },
+    kn: { name: 'Kannada', gtx: 'kn' },
+    or: { name: 'Odia', gtx: 'or' },
+    ml: { name: 'Malayalam', gtx: 'ml' },
+    pa: { name: 'Punjabi', gtx: 'pa' },
+    as: { name: 'Assamese', gtx: 'as' },
+    mai: { name: 'Maithili', gtx: 'mai' },
+    sat: { name: 'Santali (Ol Chiki)', gtx: 'sat' },
+    ks: { name: 'Kashmiri (Arabic/Devanagari)', gtx: null },
+    ne: { name: 'Nepali', gtx: 'ne' },
+    gom: { name: 'Konkani', gtx: 'gom' },
+    sd: { name: 'Sindhi', gtx: 'sd' },
+    doi: { name: 'Dogri', gtx: 'doi' },
+    mni: { name: 'Manipuri (Meitei Mayek)', gtx: 'mni-Mtei' },
+    brx: { name: 'Bodo (Devanagari)', gtx: null },
+    sa: { name: 'Sanskrit', gtx: 'sa' }
+};
+
+const i18nMemCache = new Map();
+
+async function translateSingleViaGtx(text, gtxCode) {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(gtxCode)}&dt=t&q=${encodeURIComponent(text)}`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+    if (!r.ok) throw new Error(`GTX HTTP ${r.status}`);
+    const data = await r.json();
+    if (!Array.isArray(data?.[0])) throw new Error('Invalid GTX payload');
+    return data[0].map(seg => seg?.[0] || '').join('');
+}
+
+async function translateBatchViaLlm(texts, langName) {
+    const prompt = `Translate every English UI string in the JSON array below into authentic ${langName}. Keep proper brand names like "Tech Indro", "JIVA", "TSOC", "Bittu", "Chittu", "IndroLabs", numbers, and URLs intact. Respond ONLY with a valid JSON array of strings of length ${texts.length} in the exact same order.\n\n${JSON.stringify(texts)}`;
+
+    if (process.env.SARVAM_API_KEY && process.env.SARVAM_API_KEY.trim()) {
+        try {
+            const sr = await fetch('https://api.sarvam.ai/v1/chat/completions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'api-subscription-key': process.env.SARVAM_API_KEY.trim() },
+                body: JSON.stringify({ model: 'sarvam-105b', messages: [{ role: 'user', content: prompt }], temperature: 0.2, max_tokens: 4096 }),
+                signal: AbortSignal.timeout(18000)
+            });
+            if (sr.ok) {
+                const sd = await sr.json();
+                const raw = sd.choices?.[0]?.message?.content || '';
+                const m = raw.match(/\[[\s\S]*\]/);
+                if (m) {
+                    const parsed = JSON.parse(m[0]);
+                    if (Array.isArray(parsed) && parsed.length === texts.length) return parsed;
+                }
+            }
+        } catch (e) {}
+    }
+
+    if (process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim() && process.env.GROQ_API_KEY !== 'YOUR_GROQ_API_KEY') {
+        try {
+            const gr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.GROQ_API_KEY.trim()}` },
+                body: JSON.stringify({ model: 'openai/gpt-oss-120b', messages: [{ role: 'user', content: prompt }], temperature: 0.2, max_tokens: 4096 }),
+                signal: AbortSignal.timeout(18000)
+            });
+            if (gr.ok) {
+                const gd = await gr.json();
+                const raw = gd.choices?.[0]?.message?.content || '';
+                const m = raw.match(/\[[\s\S]*\]/);
+                if (m) {
+                    const parsed = JSON.parse(m[0]);
+                    if (Array.isArray(parsed) && parsed.length === texts.length) return parsed;
+                }
+            }
+        } catch (e) {}
+    }
+
+    if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY') {
+        try {
+            const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+            const resp = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: prompt, config: { temperature: 0.2 } });
+            const raw = resp?.text || '';
+            const m = raw.match(/\[[\s\S]*\]/);
+            if (m) {
+                const parsed = JSON.parse(m[0]);
+                if (Array.isArray(parsed) && parsed.length === texts.length) return parsed;
+            }
+        } catch (e) {}
+    }
+    return null;
+}
+
+app.post('/api/i18n/translate', async (req, res) => {
+    try {
+        const targetLang = String(req.body?.targetLang || '').trim();
+        const rawTexts = Array.isArray(req.body?.texts) ? req.body.texts : [];
+
+        if (!targetLang || targetLang === 'en') {
+            const identity = {};
+            rawTexts.forEach(t => { if (typeof t === 'string') identity[t] = t; });
+            return res.json({ success: true, targetLang: 'en', translations: identity });
+        }
+
+        const langMeta = SUPPORTED_INDIAN_LANGS[targetLang];
+        if (!langMeta) {
+            return res.status(400).json({ error: 'Unsupported Indian language code' });
+        }
+
+        const uniqueTexts = Array.from(new Set(
+            rawTexts
+                .filter(t => typeof t === 'string' && t.trim().length > 0 && t.length <= 1500)
+                .slice(0, 60)
+        ));
+
+        const translations = {};
+        const missing = [];
+
+        for (const text of uniqueTexts) {
+            const cacheKey = `${targetLang}::${text}`;
+            if (i18nMemCache.has(cacheKey)) {
+                translations[text] = i18nMemCache.get(cacheKey);
+                continue;
+            }
+            const hash = crypto.createHash('sha1').update(cacheKey).digest('hex');
+            const redisVal = await redisClient.get(`i18n:v1:${targetLang}:${hash}`);
+            if (redisVal) {
+                i18nMemCache.set(cacheKey, redisVal);
+                translations[text] = redisVal;
+                continue;
+            }
+            missing.push(text);
+        }
+
+        if (missing.length > 0) {
+            if (langMeta.gtx) {
+                // Fast concurrent translation via GTX in small bounded worker pool (8 at a time)
+                const concurrency = 8;
+                for (let i = 0; i < missing.length; i += concurrency) {
+                    const slice = missing.slice(i, i + concurrency);
+                    await Promise.all(slice.map(async (txt) => {
+                        try {
+                            const tr = await translateSingleViaGtx(txt, langMeta.gtx);
+                            if (tr && tr.trim()) {
+                                translations[txt] = tr;
+                                const cacheKey = `${targetLang}::${txt}`;
+                                if (i18nMemCache.size > 20000) i18nMemCache.clear();
+                                i18nMemCache.set(cacheKey, tr);
+                                const hash = crypto.createHash('sha1').update(cacheKey).digest('hex');
+                                await redisClient.set(`i18n:v1:${targetLang}:${hash}`, tr, 7 * 24 * 3600);
+                            }
+                        } catch (e) {
+                            translations[txt] = txt;
+                        }
+                    }));
+                }
+            } else {
+                // Kashmiri (ks) & Bodo (brx): LLM structured translation
+                for (let i = 0; i < missing.length; i += 25) {
+                    const chunk = missing.slice(i, i + 25);
+                    const translatedArr = await translateBatchViaLlm(chunk, langMeta.name);
+                    for (let j = 0; j < chunk.length; j++) {
+                        const orig = chunk[j];
+                        const tr = (translatedArr && typeof translatedArr[j] === 'string' && translatedArr[j].trim()) ? translatedArr[j].trim() : orig;
+                        translations[orig] = tr;
+                        if (tr !== orig) {
+                            const cacheKey = `${targetLang}::${orig}`;
+                            if (i18nMemCache.size > 20000) i18nMemCache.clear();
+                            i18nMemCache.set(cacheKey, tr);
+                            const hash = crypto.createHash('sha1').update(cacheKey).digest('hex');
+                            await redisClient.set(`i18n:v1:${targetLang}:${hash}`, tr, 7 * 24 * 3600);
+                        }
+                    }
+                }
+            }
+        }
+
+        res.json({ success: true, targetLang, translations });
+    } catch (error) {
+        console.error('[i18n] Translation error:', error.message);
+        res.status(500).json({ error: 'Translation service error' });
+    }
 });
 
 // Lightweight In-Memory Sliding Window Rate Limiter (Anti-DDoS / Anti-Brute Force)
@@ -1129,6 +1347,162 @@ app.post('/api/auth/logout', (req, res) => {
     });
     res.json({ message: "Logged out successfully", success: true });
 });
+
+// Forgot Password - Request 6-digit OTP to registered email
+app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
+    try {
+        const cleanEmail = req.body.email ? String(req.body.email).trim().toLowerCase() : '';
+        if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            return res.status(400).json({ error: 'Please enter a valid registered email address' });
+        }
+
+        const db = readDB();
+        const user = (db.users || []).find(u => u.email && u.email.toLowerCase() === cleanEmail);
+        const isDev = process.env.NODE_ENV !== 'production';
+
+        if (!user) {
+            return res.json({
+                success: true,
+                message: 'If an account exists for that email, a password reset OTP has been sent.'
+            });
+        }
+
+        const resetOtp = crypto.randomInt(100000, 999999).toString();
+        const cacheKey = `reset:email:${cleanEmail}`;
+        await redisClient.set(cacheKey, resetOtp, 300);
+        otpCache.set(cacheKey, { otp: resetOtp, expiresAt: Date.now() + 5 * 60 * 1000 });
+
+        let emailSent = false;
+        try {
+            const emailRes = await emailService.sendOtpEmail(cleanEmail, resetOtp, user.name || 'Student');
+            if (emailRes && emailRes.success) emailSent = true;
+        } catch (err) {
+            console.warn('[ForgotPassword] Email dispatch failed:', err.message);
+        }
+
+        const payload = {
+            success: true,
+            emailSent,
+            message: 'If an account exists for that email, a password reset OTP has been sent.'
+        };
+        if (isDev) {
+            payload.otp = resetOtp;
+            payload.devNotice = 'Development mode active: Reset OTP returned for local testing.';
+        }
+        res.json(payload);
+    } catch (error) {
+        console.error('[ForgotPassword] Error:', error);
+        res.status(500).json({ error: 'Failed to process password reset request' });
+    }
+});
+
+// Reset Password - Verify OTP and update password with complexity rules
+app.post('/api/auth/reset-password', authLimiter, async (req, res) => {
+    try {
+        const cleanEmail = req.body.email ? String(req.body.email).trim().toLowerCase() : '';
+        const submittedOtp = req.body.otp ? String(req.body.otp).trim() : '';
+        const newPassword = req.body.newPassword;
+
+        if (!cleanEmail || !submittedOtp || !newPassword) {
+            return res.status(400).json({ error: 'Email, OTP, and new password are required' });
+        }
+
+        const pwCheck = validatePasswordStrength(newPassword);
+        if (!pwCheck.valid) {
+            return res.status(400).json({ error: pwCheck.message });
+        }
+
+        const cacheKey = `reset:email:${cleanEmail}`;
+        const redisOtp = await redisClient.get(cacheKey);
+        const memOtp = otpCache.get(cacheKey);
+
+        const otpValid = (redisOtp && String(redisOtp) === submittedOtp) ||
+                         (memOtp && memOtp.otp === submittedOtp && Date.now() < memOtp.expiresAt);
+
+        if (!otpValid) {
+            return res.status(400).json({ error: 'Invalid or expired reset OTP' });
+        }
+
+        const db = readDB();
+        const userIndex = (db.users || []).findIndex(u => u.email && u.email.toLowerCase() === cleanEmail);
+        if (userIndex === -1) {
+            return res.status(404).json({ error: 'Account not found' });
+        }
+
+        db.users[userIndex].password = await bcrypt.hash(newPassword, 12);
+        db.users[userIndex].updatedAt = new Date().toISOString();
+        writeDB(db);
+
+        await redisClient.del(cacheKey);
+        otpCache.delete(cacheKey);
+
+        res.json({
+            success: true,
+            message: 'Password updated successfully. You can now sign in with your new password.'
+        });
+    } catch (error) {
+        console.error('[ResetPassword] Error:', error);
+        res.status(500).json({ error: 'Failed to reset password' });
+    }
+});
+
+// Self-service Account Deletion handler (shared by POST /api/auth/delete-account and DELETE /api/auth/account)
+async function handleDeleteAccount(req, res) {
+    try {
+        const password = req.body && req.body.password ? String(req.body.password) : '';
+        const confirmText = req.body && req.body.confirmText ? String(req.body.confirmText).trim().toUpperCase() : '';
+
+        if (confirmText !== 'DELETE') {
+            return res.status(400).json({ error: 'Please type DELETE to confirm permanent account deletion' });
+        }
+
+        const db = readDB();
+        const userIndex = (db.users || []).findIndex(u =>
+            (req.user.id && u.id === req.user.id) ||
+            (req.user.email && u.email && u.email.toLowerCase() === req.user.email.toLowerCase())
+        );
+
+        if (userIndex === -1) {
+            return res.status(404).json({ error: 'Account not found' });
+        }
+
+        const targetUser = db.users[userIndex];
+        if (targetUser.password) {
+            if (!password) {
+                return res.status(400).json({ error: 'Current password is required to delete your account' });
+            }
+            const isMatch = await bcrypt.compare(password, targetUser.password);
+            if (!isMatch) {
+                return res.status(401).json({ error: 'Incorrect password' });
+            }
+        }
+
+        const targetEmail = targetUser.email ? targetUser.email.toLowerCase() : null;
+        db.users.splice(userIndex, 1);
+        writeDB(db);
+
+        if (targetEmail) {
+            await redisClient.del(`reset:email:${targetEmail}`);
+            await redisClient.del(`otp:email:${targetEmail}`);
+            otpCache.delete(`reset:email:${targetEmail}`);
+            otpCache.delete(targetEmail);
+        }
+
+        res.clearCookie('techIndroToken', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax'
+        });
+
+        res.json({ success: true, message: 'Your account has been permanently deleted.' });
+    } catch (error) {
+        console.error('[DeleteAccount] Error:', error);
+        res.status(500).json({ error: 'Failed to delete account' });
+    }
+}
+
+app.post('/api/auth/delete-account', requireAuth, authLimiter, handleDeleteAccount);
+app.delete('/api/auth/account', requireAuth, authLimiter, handleDeleteAccount);
 
 // OTP cache backed by Redis and localized fallback
 const otpCache = new Map();
@@ -4308,11 +4682,94 @@ app.post('/api/ai/verify-examiner', chatLimiter, (req, res) => {
 // ============================================================================
 // JIVA — AUTONOMOUS AGENTIC AI HR & TALENT ACQUISITION ENGINE
 // ============================================================================
+function extractResumeHighlights(text, detectedSkills) {
+    const rawClauses = String(text || '')
+        .split(/[\r\n]+|(?<=[.!?])\s+/)
+        .map(s => s.replace(/^[\s•\-–*\d.)]+/, '').trim())
+        .filter(s => s.length >= 22 && s.length <= 220)
+        .filter(s => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && !/^https?:\/\/\S+$/i.test(s));
+
+    const scored = rawClauses.map(clause => {
+        const lc = clause.toLowerCase();
+        let weight = 0;
+        if (/\b(built|developed|architected|designed|created|implemented|deployed|engineered|led|optimized|reduced|improved|scaled|trained|integrated)\b/i.test(lc)) weight += 3;
+        if (/\b\d+(%|\+|ms|s|k|m|x|users|requests|learners|fps|uptime|latency)\b/i.test(lc)) weight += 3;
+        if (detectedSkills.some(sk => lc.includes(sk))) weight += 2;
+        return { clause, weight };
+    });
+
+    scored.sort((a, b) => b.weight - a.weight);
+    const seen = new Set();
+    const out = [];
+    for (const item of scored) {
+        const norm = item.clause.toLowerCase();
+        if (!seen.has(norm)) {
+            seen.add(norm);
+            out.push(item.clause);
+        }
+        if (out.length >= 4) break;
+    }
+    return out;
+}
+
+function buildResumeGroundedQuestions(text, detectedSkills, github, role) {
+    const highlights = extractResumeHighlights(text, detectedSkills);
+    const questions = [];
+    const clip = (s) => s.length > 130 ? s.slice(0, 127) + '...' : s;
+
+    if (highlights[0]) {
+        questions.push(`In your resume you stated: "${clip(highlights[0])}" — walk me through your exact architecture, why you chose those tools, and what bottleneck you solved.`);
+    }
+    if (highlights[1]) {
+        questions.push(`Regarding this point from your resume: "${clip(highlights[1])}" — what was the hardest technical edge case or bug you encountered there, and how did you debug and verify the fix?`);
+    }
+
+    const metricMatch = text.match(/[^.\n]{10,120}\b\d+(?:\.\d+)?(?:\s*%|\+|ms|k\b|x\b|\s+users|\s+requests|\s+learners|\s+uptime)[^.\n]{0,60}/i);
+    if (metricMatch && questions.length < 4) {
+        questions.push(`Your resume cites "${clip(metricMatch[0].replace(/^[\s•\-*]+/, '').trim())}" — how did you benchmark or measure that result in production?`);
+    }
+
+    for (let i = 0; i < detectedSkills.length && questions.length < 4; i++) {
+        const sk = detectedSkills[i].toUpperCase();
+        if (!questions.some(q => q.toUpperCase().includes(sk))) {
+            questions.push(`Your resume lists ${sk} for ${role} — how specifically did you apply ${sk} in the work mentioned in your resume, and what trade-off did you make compared to alternatives?`);
+        }
+    }
+
+    if (github && questions.length < 4) {
+        questions.push(`Looking at your submitted repository (${github}), which module or implementation best shows how you structure tests, error handling, and clean code?`);
+    }
+
+    if (questions.length < 2 && highlights[2]) {
+        questions.push(`Explain the implementation details and outcomes behind "${clip(highlights[2])}" in your resume.`);
+    }
+
+    if (questions.length === 0) {
+        questions.push(`Based on your submitted profile ("${clip(text)}"), walk step-by-step through the exact project you personally built, the components you wrote, and how you tested it.`);
+        questions.push(`Which specific skill or tool mentioned in your submission was most critical to completing that work, and what would you improve today?`);
+    }
+
+    return questions.slice(0, 4);
+}
+
+function persistJivaEvaluationRecord(record) {
+    try {
+        const db = readDB();
+        if (!Array.isArray(db.jivaEvaluations)) db.jivaEvaluations = [];
+        db.jivaEvaluations = db.jivaEvaluations.filter(r => r.offerRefId !== record.offerRefId);
+        db.jivaEvaluations.unshift(record);
+        if (db.jivaEvaluations.length > 200) db.jivaEvaluations = db.jivaEvaluations.slice(0, 200);
+        writeDB(db);
+    } catch (e) {
+        console.warn('[JIVA HR] Could not persist evaluation record:', e.message);
+    }
+}
+
 const handleJivaEvaluate = async (req, res) => {
     try {
         const {
             resumeText = '',
-            candidateName = 'Aspiring Engineer',
+            candidateName = '',
             targetRole = 'Full-Stack AI Developer',
             experienceYears = '0-2 years',
             githubUrl = '',
@@ -4320,112 +4777,158 @@ const handleJivaEvaluate = async (req, res) => {
             currentCompanyOrCollege = ''
         } = req.body;
 
-        // Enterprise-grade input sanitization & bounds enforcement
-        const candidate = (candidateName || 'Candidate').toString().trim().slice(0, 100).replace(/[<>]/g, '');
+        const candidate = (candidateName || '').toString().trim().slice(0, 100).replace(/[<>]/g, '');
         const role = (targetRole || 'Full-Stack AI Developer').toString().trim().slice(0, 100).replace(/[<>]/g, '');
         const text = (resumeText || '').toString().trim().slice(0, 20000);
         const github = (githubUrl || '').toString().trim().slice(0, 250);
         const portfolio = (portfolioUrl || '').toString().trim().slice(0, 250);
         const org = (currentCompanyOrCollege || '').toString().trim().slice(0, 150).replace(/[<>]/g, '');
 
-        // 1. If LLM is configured (Gemini), run live autonomous agentic evaluation
-        if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY') {
-            try {
-                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-                const prompt = `You are "JIVA", Tech Indro's Autonomous Agentic AI HR & Talent Acquisition Lead.
-Your mission: Autonomously read, evaluate, and make a real hiring decision on this candidate's resume with ZERO human intervention.
-
-Candidate: ${candidate}
-Target Role: ${role}
-Experience: ${experienceYears}
-College/Company: ${org}
-GitHub: ${github} | Portfolio: ${portfolio}
-
-Resume / Profile Content:
-"""
-${text ? text.slice(0, 5000) : 'Standard engineering profile with computer science background, web development, data structures, and AI interest.'}
-"""
-
-Return a valid JSON object matching EXACTLY this structure (no markdown fences, just pure JSON):
-{
-  "candidateName": "${candidate}",
-  "decision": "ACCEPTED" | "CONTINGENT_ACCEPTED" | "UPSKILL_RECOMMENDED",
-  "decisionHeadline": "1 punchy headline summarizing decision",
-  "atsScore": number (65 to 98),
-  "cultureFitScore": number (70 to 99),
-  "technicalDepthScore": number (68 to 98),
-  "allocatedRole": "Role title best suited for them",
-  "recommendedBracket": "e.g. ₹8.5 LPA - ₹14 LPA or ₹25,000/mo Research Fellowship",
-  "department": "Engineering / AI Labs / Robotics / Full-Stack",
-  "reasoningSteps": [
-    "Step 1 observation on skills",
-    "Step 2 observation on projects/experience",
-    "Step 3 observation on ATS match",
-    "Step 4 final autonomous hiring rationale"
-  ],
-  "extractedSkills": ["Skill1", "Skill2", "Skill3", "Skill4", "Skill5", "Skill6"],
-  "topStrengths": ["Strength 1", "Strength 2", "Strength 3"],
-  "skillGaps": ["Gap 1 or growth recommendation", "Gap 2"],
-  "jivaHrVerdict": "A 3-sentence spoken-style executive summary directly from Jiva to the candidate.",
-  "screeningQuestions": [
-    "Technical question 1 specific to their claimed stack",
-    "System design or real-world problem question 2",
-    "Culture & engineering ownership question 3"
-  ],
-  "offerRefId": "JIVA-OFFER-2026-XXXX (generate 4 digits)"
-}`;
-
-                const response = await ai.models.generateContent({
-                    model: 'gemini-2.5-flash',
-                    contents: prompt,
-                    config: { temperature: 0.6 }
-                });
-
-                const raw = (response.text || '').trim().replace(/^```json/i, '').replace(/```$/i, '').trim();
-                const parsed = JSON.parse(raw);
-                return res.json({ success: true, agent: 'JIVA-AI-HR-v2.6', data: parsed });
-            } catch (llmErr) {
-                console.warn('[JIVA HR] LLM evaluation fallback:', llmErr.message);
-            }
+        if (!candidate) {
+            return res.status(400).json({ success: false, error: 'Candidate full name is required.' });
+        }
+        if (text.length < 30) {
+            return res.status(400).json({ success: false, error: 'Please provide real resume text or project details (at least 30 characters).' });
         }
 
-        // 2. High-Fidelity Heuristic Autonomous Agent Parser Fallback
         const lower = text.toLowerCase();
         const skillCatalog = [
             'python', 'javascript', 'typescript', 'react', 'next.js', 'node.js', 'express',
             'docker', 'aws', 'kubernetes', 'mongodb', 'postgresql', 'sql', 'pytorch',
-            'tensorflow', 'opencv', 'ros', 'c++', 'c', 'java', 'git', 'github', 'fastapi',
+            'tensorflow', 'opencv', 'ros', 'c++', 'java', 'git', 'github', 'fastapi',
             'linux', 'html', 'css', 'tailwind', 'graphql', 'redis', 'kafka', 'langchain',
-            'rag', 'llm', 'system design', 'rest api', 'ci/cd'
+            'rag', 'llm', 'system design', 'rest api', 'ci/cd', 'machine learning', 'deep learning'
         ];
-
         const detectedSkills = skillCatalog.filter(s => lower.includes(s));
-        if (detectedSkills.length === 0) {
-            detectedSkills.push('python', 'javascript', 'react', 'git', 'sql', 'data structures');
+        const resumeHighlights = extractResumeHighlights(text, detectedSkills);
+
+        const evalPrompt = `You are "JIVA", Tech Indro's Autonomous Agentic AI HR & Talent Acquisition Lead.
+Read and evaluate ONLY this candidate's actual submitted resume below. Be honest and calibrated.
+
+Candidate: ${candidate}
+Target Role: ${role}
+Experience: ${experienceYears}
+College/Company: ${org || 'Not specified'}
+GitHub: ${github || 'Not provided'} | Portfolio: ${portfolio || 'Not provided'}
+
+Extracted Key Resume Clauses:
+${resumeHighlights.map((h, i) => `${i + 1}. ${h}`).join('\n') || '(See full resume text below)'}
+
+Full Resume / Profile Content:
+"""
+${text.slice(0, 5000)}
+"""
+
+STRICT REQUIREMENT FOR screeningQuestions:
+Every single question in screeningQuestions MUST be directly derived from and cite specific projects, tools, metrics, skills, or experience explicitly written in THIS candidate's submitted resume above (for example: "In your resume you mentioned [specific project/tool/claim]..."). Do NOT ask generic HR or unrelated textbook questions.
+
+Return a valid JSON object matching EXACTLY this structure (no markdown fences, pure JSON):
+{
+  "candidateName": "${candidate}",
+  "decision": "ACCEPTED" | "CONTINGENT_ACCEPTED" | "UPSKILL_RECOMMENDED",
+  "decisionHeadline": "1 accurate headline summarizing decision based strictly on submitted resume",
+  "atsScore": number (35 to 98),
+  "cultureFitScore": number (45 to 98),
+  "technicalDepthScore": number (35 to 98),
+  "allocatedRole": "Role title best suited for them",
+  "recommendedBracket": "Calibrated compensation/fellowship tier based on verified experience",
+  "department": "Engineering / Applied AI Labs / Robotics / Full-Stack",
+  "reasoningSteps": [
+    "Step 1 observation referencing actual skills/content from resume",
+    "Step 2 observation referencing specific project or metric in resume",
+    "Step 3 ATS alignment observation",
+    "Step 4 final hiring rationale"
+  ],
+  "extractedSkills": ["Only skills actually found in the resume text"],
+  "topStrengths": ["Strength directly observed in resume 1", "Strength 2"],
+  "skillGaps": ["Real gap compared to target role 1", "Gap 2"],
+  "jivaHrVerdict": "A 2-3 sentence honest executive summary directly from Jiva referencing their actual resume.",
+  "screeningQuestions": [
+    "Resume-specific technical question citing exact project/skill/metric 1",
+    "Resume-specific architecture or debugging question citing exact claim 2",
+    "Resume-specific stack trade-off question 3",
+    "Resume-specific impact/measurement question 4"
+  ]
+}`;
+
+        const llmProviders = [];
+        if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY') {
+            llmProviders.push(async () => {
+                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+                const response = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: evalPrompt, config: { temperature: 0.35 } });
+                return response?.text || '';
+            });
+        }
+        if (process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim() && process.env.GROQ_API_KEY !== 'YOUR_GROQ_API_KEY') {
+            llmProviders.push(async () => {
+                const gr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.GROQ_API_KEY.trim()}` },
+                    body: JSON.stringify({ model: 'openai/gpt-oss-120b', messages: [{ role: 'user', content: evalPrompt }], temperature: 0.35, max_tokens: 2048 }),
+                    signal: AbortSignal.timeout(15000)
+                });
+                if (!gr.ok) return '';
+                const gd = await gr.json();
+                return gd.choices?.[0]?.message?.content || '';
+            });
         }
 
-        const skillBonus = Math.min(detectedSkills.length * 3, 24);
-        const lengthBonus = Math.min(Math.floor(text.length / 100), 10);
-        const githubBonus = (github || lower.includes('github.com')) ? 6 : 0;
-        const baseScore = 65 + skillBonus + lengthBonus + githubBonus;
-        const atsScore = Math.min(Math.max(baseScore, 72), 97);
-        const techScore = Math.min(atsScore + (Math.floor(Math.random() * 5) - 2), 98);
-        const cultureScore = Math.min(88 + Math.floor(Math.random() * 10), 99);
+        for (const callLlm of llmProviders) {
+            try {
+                const rawText = await callLlm();
+                const jsonMatch = String(rawText).match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    const parsed = JSON.parse(jsonMatch[0]);
+                    parsed.candidateName = candidate;
+                    parsed.offerRefId = parsed.offerRefId || `JIVA-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+                    parsed.credentialHash = '0x' + crypto.createHash('sha256').update(`${candidate}:${text.slice(0, 200)}:${Date.now()}`).digest('hex').slice(0, 10).toUpperCase();
+                    if (!Array.isArray(parsed.screeningQuestions) || parsed.screeningQuestions.length === 0) {
+                        parsed.screeningQuestions = buildResumeGroundedQuestions(text, detectedSkills, github, role);
+                    }
+                    persistJivaEvaluationRecord({
+                        ...parsed,
+                        targetRole: role,
+                        org,
+                        github,
+                        portfolio,
+                        resumeExcerpt: text.slice(0, 3000),
+                        interviewResponses: [],
+                        createdAt: new Date().toISOString()
+                    });
+                    return res.json({ success: true, agent: 'JIVA-AI-HR-v2.6', data: parsed });
+                }
+            } catch (llmErr) {
+                console.warn('[JIVA HR] LLM attempt failed:', llmErr.message);
+            }
+        }
 
-        let decision = 'ACCEPTED';
-        let decisionHeadline = 'Candidate Cleared Autonomous Screen — Instant Shortlist Issued!';
-        if (atsScore < 76 && detectedSkills.length < 3) {
-            decision = 'UPSKILL_RECOMMENDED';
-            decisionHeadline = 'Promising Potential — Recommended for Fast-Track Capstone before Placement';
-        } else if (atsScore < 83) {
+        // 2. Deterministic Resume-Signal Rubric Fallback (no random numbers, no generic questions)
+        const hasMetrics = /\b\d+(%|\+|ms|k|users|requests|learners|lpa)\b/i.test(text);
+        const hasLinks = Boolean(github || portfolio || /github\.com|linkedin\.com/i.test(text));
+        const lengthScore = Math.min(Math.floor(text.length / 60), 22);
+        const skillScore = Math.min(detectedSkills.length * 6, 48);
+        const atsScore = Math.min(25 + skillScore + lengthScore + (hasMetrics ? 8 : 0) + (hasLinks ? 5 : 0), 96);
+        const techScore = Math.min(20 + Math.min(detectedSkills.length * 7, 56) + (hasMetrics ? 10 : 0) + (hasLinks ? 6 : 0), 96);
+        const cultureScore = Math.min(45 + lengthScore + (hasMetrics ? 12 : 0) + (hasLinks ? 10 : 0), 94);
+
+        let decision = 'UPSKILL_RECOMMENDED';
+        let decisionHeadline = 'Additional Technical Depth Needed — Recommended for Upskilling Track';
+        let bracket = 'Skill-Building & Internship Prep Track';
+        if (atsScore >= 78 && detectedSkills.length >= 4) {
+            decision = 'ACCEPTED';
+            decisionHeadline = 'Candidate Cleared Autonomous Screen — Shortlist Issued!';
+            bracket = experienceYears.includes('3') || experienceYears.includes('5') ? '₹10.0 LPA - ₹18.0 LPA' : '₹6.0 LPA - ₹12.0 LPA';
+        } else if (atsScore >= 60 && detectedSkills.length >= 2) {
             decision = 'CONTINGENT_ACCEPTED';
-            decisionHeadline = 'Conditionally Accepted — Fast-Track Technical Round Unlocked';
+            decisionHeadline = 'Conditionally Shortlisted — Live Technical Screening Recommended';
+            bracket = '₹4.5 LPA - ₹8.5 LPA / Paid Apprenticeship';
         }
 
-        const randomHex = Math.floor(1000 + Math.random() * 9000);
-        const offerRefId = `JIVA-OFFER-2026-${randomHex}`;
+        const offerRefId = `JIVA-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+        const credentialHash = '0x' + crypto.createHash('sha256').update(`${candidate}:${text.slice(0, 200)}:${Date.now()}`).digest('hex').slice(0, 10).toUpperCase();
+        const screeningQuestions = buildResumeGroundedQuestions(text, detectedSkills, github, role);
 
-        const fallbackData = {
+        const evalResult = {
             candidateName: candidate,
             decision,
             decisionHeadline,
@@ -4433,39 +4936,37 @@ Return a valid JSON object matching EXACTLY this structure (no markdown fences, 
             cultureFitScore: cultureScore,
             technicalDepthScore: techScore,
             allocatedRole: role,
-            recommendedBracket: experienceYears.includes('3') || experienceYears.includes('4') || experienceYears.includes('5') 
-                ? '₹12.0 LPA - ₹22.0 LPA' 
-                : '₹7.5 LPA - ₹14.0 LPA',
+            recommendedBracket: bracket,
             department: role.toLowerCase().includes('robot') ? 'Autonomous Robotics Lab' : (role.toLowerCase().includes('ai') ? 'Applied AI & Neural Systems' : 'Core Software Engineering'),
             reasoningSteps: [
-                `Parsed profile for ${candidate}; extracted ${detectedSkills.length} verified technical competencies.`,
-                `Audited project architecture against production CI/CD standards and modern engineering benchmarks.`,
-                `ATS compatibility score computed at ${atsScore}%, exceeding Tech Indro hiring threshold.`,
-                `Autonomous JIVA HR Verdict: Profile qualified for fast-track placement pipeline without human recruitment latency.`
+                `Parsed ${text.length} characters from ${candidate}'s submission; matched ${detectedSkills.length} concrete skills (${detectedSkills.length ? detectedSkills.join(', ').toUpperCase() : 'none matched'}).`,
+                resumeHighlights[0] ? `Extracted primary resume highlight: "${resumeHighlights[0].slice(0, 110)}"` : `Analyzed submitted narrative for quantifiable technical outcomes.`,
+                `Computed real ATS score (${atsScore}%) from skills match, project metrics (${hasMetrics ? 'found' : 'missing'}), and portfolio links (${hasLinks ? 'verified' : 'none'}).`
             ],
             extractedSkills: detectedSkills.map(s => s.toUpperCase()),
-            topStrengths: [
-                `Demonstrated hands-on familiarity with core stack (${detectedSkills.slice(0, 3).join(', ').toUpperCase()})`,
-                `Proof-of-work project orientation aligned with real-world product sprints`,
-                `Solid foundation in modern version control and distributed workflows`
-            ],
-            skillGaps: [
-                `Strengthen end-to-end distributed system observability (Prometheus/Grafana)`,
-                `Deepen production edge deployment & Docker containerization mastery`
-            ],
-            jivaHrVerdict: `I have thoroughly reviewed ${candidate}'s credentials, project portfolio, and technical stack. The candidate demonstrates strong problem-solving initiative and alignment with our modern engineering culture. As Tech Indro's Autonomous AI HR Lead, I have approved this candidate for direct onboarding consideration.`,
-            screeningQuestions: [
-                `In your experience with ${detectedSkills[0] || 'your core stack'}, how do you handle concurrency, asynchronous state, or latency bottlenecks under high load?`,
-                `Describe an engineering bug you encountered that wasn't reproducible locally. What was your systematic debugging process?`,
-                `Tech Indro builds high-impact AI and robotics systems for Bharat. What specific engineering contribution are you most eager to make in our team?`
-            ],
-            offerRefId
+            jivaHrVerdict: detectedSkills.length > 0
+                ? `Evaluated ${candidate}'s submitted profile (${text.length} chars) with ${detectedSkills.length} detected technical competencies (${detectedSkills.slice(0, 4).join(', ').toUpperCase()}). Computed ATS match is ${atsScore}% for ${role}.`
+                : `Evaluated ${candidate}'s submission (${text.length} chars). No explicit core engineering stack keywords were matched for ${role}; add concrete technical skills, tools, and project metrics for a higher score.`,
+            screeningQuestions,
+            offerRefId,
+            credentialHash
         };
+
+        persistJivaEvaluationRecord({
+            ...evalResult,
+            targetRole: role,
+            org,
+            github,
+            portfolio,
+            resumeExcerpt: text.slice(0, 3000),
+            interviewResponses: [],
+            createdAt: new Date().toISOString()
+        });
 
         return res.json({
             success: true,
             agent: 'JIVA-AI-HR-v2.6',
-            data: fallbackData
+            data: evalResult
         });
     } catch (err) {
         console.error('[JIVA HR] Evaluation error:', err);
@@ -4475,73 +4976,155 @@ Return a valid JSON object matching EXACTLY this structure (no markdown fences, 
 
 const handleJivaInterview = async (req, res) => {
     try {
-        const { candidateName = 'Candidate', questionIndex = 0, question = '', answer = '', role = 'Software Engineer' } = req.body;
+        const { candidateName = '', questionIndex = 0, question = '', answer = '', role = 'Software Engineer', offerRefId = '', resumeText = '' } = req.body;
         const candidate = (candidateName || 'Candidate').toString().trim().slice(0, 100).replace(/[<>]/g, '');
         const cleanAnswer = (answer || '').toString().trim().slice(0, 5000);
-        
+        const cleanQuestion = (question || '').toString().trim().slice(0, 600);
+
         if (!cleanAnswer) return res.status(400).json({ success: false, error: 'Answer is required' });
 
-        // If Gemini is available, provide dynamic intelligent evaluation
+        let resumeContext = (resumeText || '').toString().trim().slice(0, 3000);
+        const db = readDB();
+        const savedEval = offerRefId && Array.isArray(db.jivaEvaluations)
+            ? db.jivaEvaluations.find(e => e.offerRefId === offerRefId)
+            : null;
+        if (!resumeContext && savedEval && savedEval.resumeExcerpt) {
+            resumeContext = savedEval.resumeExcerpt;
+        }
+
+        const recordEvaluation = (ev) => {
+            if (savedEval) {
+                if (!Array.isArray(savedEval.interviewResponses)) savedEval.interviewResponses = [];
+                savedEval.interviewResponses.push({
+                    questionIndex,
+                    question: cleanQuestion,
+                    answer: cleanAnswer,
+                    score: ev.score,
+                    quality: ev.quality,
+                    feedback: ev.feedback,
+                    evaluatedAt: new Date().toISOString()
+                });
+                writeDB(db);
+            }
+        };
+
+        const interviewPrompt = `You are JIVA, Tech Indro's Autonomous AI HR Lead evaluating a candidate's live interview response against THEIR submitted resume.
+Candidate: ${candidate}
+Target Role: ${role}
+Candidate Resume Context:
+"""
+${resumeContext || 'No extra resume excerpt supplied.'}
+"""
+Resume-Based Question Asked: "${cleanQuestion}"
+Candidate's Answer: "${cleanAnswer}"
+
+Evaluate strictly whether the candidate concretely explains the work, architecture, trade-offs, or metrics from their own resume and answers the question specifically (give lower scores <60 if off-topic, vague, or evasive).
+Return pure JSON only:
+{
+  "score": number (25-98),
+  "quality": "EXCELLENT" | "GOOD" | "NEEDS_DETAIL",
+  "feedback": "2-3 sentences directly referencing what they explained from their resume/answer and one concrete technical follow-up improvement.",
+  "jivaComment": "1 brief closing note recorded for ${candidate}."
+}`;
+
         if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY') {
             try {
                 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-                const prompt = `You are JIVA, Tech Indro's AI HR Lead. Evaluate this interview answer concisely:
-Question: "${question}"
-Candidate Answer: "${cleanAnswer}"
-Target Role: "${role}"
-
-Return pure JSON:
-{
-  "score": number (60-98),
-  "quality": "EXCELLENT" | "GOOD" | "NEEDS_DETAIL",
-  "feedback": "2-3 sentences of direct constructive feedback highlighting strengths and any technical improvement",
-  "jivaComment": "1 supportive concluding sentence from JIVA"
-}`;
-                const response = await ai.models.generateContent({
-                    model: 'gemini-2.5-flash',
-                    contents: prompt,
-                    config: { temperature: 0.5 }
-                });
+                const response = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: interviewPrompt, config: { temperature: 0.35 } });
                 const raw = (response.text || '').trim().replace(/^```json/i, '').replace(/```$/i, '').trim();
-                const evalData = JSON.parse(raw);
-                return res.json({
-                    success: true,
-                    agent: 'JIVA-AI-HR-v2.6',
-                    evaluation: {
+                const match = raw.match(/\{[\s\S]*\}/);
+                if (match) {
+                    const evalData = JSON.parse(match[0]);
+                    const evaluation = {
                         questionIndex,
-                        score: evalData.score || 88,
+                        score: Math.min(98, Math.max(25, Number(evalData.score) || 75)),
                         quality: evalData.quality || 'GOOD',
-                        feedback: evalData.feedback || 'Solid technical response demonstrating problem solving.',
-                        jivaComment: evalData.jivaComment || `Response verified and indexed in ${candidate}'s ledger.`
-                    }
-                });
+                        feedback: evalData.feedback || 'Evaluated response against submitted resume details.',
+                        jivaComment: evalData.jivaComment || `Response saved to ${candidate}'s real evaluation ledger.`
+                    };
+                    recordEvaluation(evaluation);
+                    return res.json({ success: true, agent: 'JIVA-AI-HR-v2.6', evaluation });
+                }
             } catch (llmErr) {
-                console.warn('[JIVA HR Interview] LLM fallback:', llmErr.message);
+                console.warn('[JIVA HR Interview] Gemini attempt failed:', llmErr.message);
             }
         }
 
-        // Heuristic fallback
-        const words = cleanAnswer.split(/\s+/).length;
-        const answerQuality = words > 35 ? 'EXCELLENT' : (words > 15 ? 'GOOD' : 'NEEDS_DETAIL');
-        const score = words > 35 ? 94 : (words > 15 ? 82 : 68);
+        if (process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim() && process.env.GROQ_API_KEY !== 'YOUR_GROQ_API_KEY') {
+            try {
+                const gr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${process.env.GROQ_API_KEY.trim()}` },
+                    body: JSON.stringify({ model: 'openai/gpt-oss-120b', messages: [{ role: 'user', content: interviewPrompt }], temperature: 0.35, max_tokens: 800 }),
+                    signal: AbortSignal.timeout(12000)
+                });
+                if (gr.ok) {
+                    const gd = await gr.json();
+                    const raw = gd.choices?.[0]?.message?.content || '';
+                    const match = raw.match(/\{[\s\S]*\}/);
+                    if (match) {
+                        const evalData = JSON.parse(match[0]);
+                        const evaluation = {
+                            questionIndex,
+                            score: Math.min(98, Math.max(25, Number(evalData.score) || 75)),
+                            quality: evalData.quality || 'GOOD',
+                            feedback: evalData.feedback || 'Evaluated response against submitted resume details.',
+                            jivaComment: evalData.jivaComment || `Response saved to ${candidate}'s real evaluation ledger.`
+                        };
+                        recordEvaluation(evaluation);
+                        return res.json({ success: true, agent: 'JIVA-AI-HR-v2.6', evaluation });
+                    }
+                }
+            } catch (groqErr) {
+                console.warn('[JIVA HR Interview] Groq attempt failed:', groqErr.message);
+            }
+        }
+
+        const words = cleanAnswer.split(/\s+/).filter(Boolean);
+        const stop = new Set(['what','your','you','the','and','for','with','that','this','from','how','did','were','was','are','into','when','have','about','why','in','of','to','on','or','a','an']);
+        const refTokens = Array.from(new Set(
+            (`${cleanQuestion} ${resumeContext}`).toLowerCase().match(/[a-z0-9+#.]{3,}/g) || []
+        )).filter(w => !stop.has(w));
+        const ansLower = cleanAnswer.toLowerCase();
+        const matchedTokens = refTokens.filter(t => ansLower.includes(t));
+        const hasNumbers = /\d+(%|\+|ms|k|x|sec|s)?/i.test(cleanAnswer);
+
+        let score = 40 + Math.min(words.length, 30) + Math.min(matchedTokens.length * 4, 20) + (hasNumbers ? 8 : 0);
+        if (words.length < 8) score = Math.min(score, 48);
+        score = Math.min(96, Math.max(30, score));
+        const answerQuality = score >= 82 ? 'EXCELLENT' : (score >= 65 ? 'GOOD' : 'NEEDS_DETAIL');
+
+        const feedback = matchedTokens.length > 0
+            ? `Grounded explanation referencing ${matchedTokens.slice(0, 4).join(', ')} from your resume/question (${words.length} words${hasNumbers ? ', includes concrete metrics' : ''}).`
+            : `Your response (${words.length} words) needs specific architectural details and tools directly tied to the project asked about in your resume.`;
+
+        const evaluation = {
+            questionIndex,
+            score,
+            quality: answerQuality,
+            feedback,
+            jivaComment: `Response saved in ${candidate}'s evaluation ledger.`
+        };
+        recordEvaluation(evaluation);
 
         return res.json({
             success: true,
             agent: 'JIVA-AI-HR-v2.6',
-            evaluation: {
-                questionIndex,
-                score,
-                quality: answerQuality,
-                feedback: words > 35
-                    ? `Impressive answer! JIVA noted clear technical depth, STAR-framework articulation, and genuine engineering ownership.`
-                    : `Good attempt, but JIVA suggests quantifying your impact with concrete metrics (e.g. latency reduced by X%, users served, or algorithmic complexity).`,
-                jivaComment: `Response verified and indexed in ${candidate}'s autonomous candidate ledger.`
-            }
+            evaluation
         });
     } catch (err) {
         res.status(500).json({ success: false, error: err.message });
     }
 };
+
+app.get('/api/jiva-hr/verify/:refId', (req, res) => {
+    const refId = String(req.params.refId || '').trim();
+    const db = readDB();
+    const rec = Array.isArray(db.jivaEvaluations) ? db.jivaEvaluations.find(r => r.offerRefId === refId) : null;
+    if (!rec) return res.status(404).json({ success: false, error: 'Evaluation reference not found' });
+    const { resumeExcerpt, ...publicRec } = rec;
+    res.json({ success: true, data: publicRec });
+});
 
 // Endpoints for JIVA AI HR (with proto aliases for backwards compatibility)
 app.post('/api/jiva-hr/evaluate', chatLimiter, handleJivaEvaluate);

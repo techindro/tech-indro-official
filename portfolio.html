@@ -397,11 +397,11 @@
         <div class="resume-sheet" id="resumePreview">
             <div class="resume-header">
                 <div>
-                    <h1 class="resume-name" id="previewName">Rahul Sharma</h1>
-                    <div class="resume-headline" id="previewHeadline">Full Stack & AI Systems Engineer</div>
+                    <h1 class="resume-name" id="previewName">Your Name</h1>
+                    <div class="resume-headline" id="previewHeadline">Engineering Student &amp; Builder</div>
                     <div class="resume-contact-row">
-                        <span id="previewEmail"><i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> rahul.sharma@techindro.dev</span>
-                        <span id="previewGithub"><i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> github.com/rahul-techindro</span>
+                        <span id="previewEmail"><i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> Add email in Edit Details</span>
+                        <span id="previewGithub"><i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> Add GitHub link in Edit Details</span>
                         <span><i data-lucide="map-pin" style="width:14px;height:14px;vertical-align:middle;"></i> New Delhi, India</span>
                     </div>
                 </div>
@@ -495,19 +495,19 @@
             <h2 style="margin-top:0; color:#0f172a; font-size:1.4rem; font-weight:800;">Customize Resume Profile</h2>
             <div class="form-group">
                 <label class="form-label">Full Name</label>
-                <input type="text" id="inputName" class="form-input" value="Rahul Sharma">
+                <input type="text" id="inputName" class="form-input" value="" placeholder="Enter your full name">
             </div>
             <div class="form-group">
                 <label class="form-label">Professional Headline</label>
-                <input type="text" id="inputHeadline" class="form-input" value="Full Stack & AI Systems Engineer">
+                <input type="text" id="inputHeadline" class="form-input" value="" placeholder="Enter your role or headline">
             </div>
             <div class="form-group">
                 <label class="form-label">Email Address</label>
-                <input type="email" id="inputEmail" class="form-input" value="rahul.sharma@techindro.dev">
+                <input type="email" id="inputEmail" class="form-input" value="" placeholder="Enter your email address">
             </div>
             <div class="form-group">
                 <label class="form-label">GitHub / Portfolio Link</label>
-                <input type="text" id="inputGithub" class="form-input" value="github.com/rahul-techindro">
+                <input type="text" id="inputGithub" class="form-input" value="" placeholder="https://github.com/your-username">
             </div>
             <button class="btn-ai-enhance" onclick="saveProfile()" style="background:#10b981; box-shadow:0 4px 14px rgba(16,185,129,0.3);">
                 <i data-lucide="check"></i> Save & View Resume
@@ -529,7 +529,34 @@
     <script>
         lucide.createIcons();
 
+        (function hydrateRealPortfolioUser() {
+            try {
+                const raw = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
+                const u = raw ? JSON.parse(raw) : null;
+                if (!u) return;
+                if (u.name) {
+                    document.getElementById('inputName').value = u.name;
+                    document.getElementById('previewName').innerText = u.name;
+                }
+                if (u.headline || u.bio) {
+                    const hl = u.headline || u.bio;
+                    document.getElementById('inputHeadline').value = hl;
+                    document.getElementById('previewHeadline').innerText = hl;
+                }
+                if (u.email) {
+                    document.getElementById('inputEmail').value = u.email;
+                    document.getElementById('previewEmail').innerHTML = `<i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.email)}`;
+                }
+                if (u.github) {
+                    document.getElementById('inputGithub').value = u.github;
+                    document.getElementById('previewGithub').innerHTML = `<i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.github)}`;
+                }
+                lucide.createIcons();
+            } catch (e) {}
+        })();
+
         function toggleView(mode) {
+        
             const preview = document.getElementById('resumePreview');
             const edit = document.getElementById('editForm');
             const btnView = document.getElementById('btnViewMode');
@@ -547,6 +574,32 @@
                 btnEdit.classList.add('active');
             }
             lucide.createIcons();
+
+        (function hydrateRealPortfolioUser() {
+            try {
+                const raw = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
+                const u = raw ? JSON.parse(raw) : null;
+                if (!u) return;
+                if (u.name) {
+                    document.getElementById('inputName').value = u.name;
+                    document.getElementById('previewName').innerText = u.name;
+                }
+                if (u.headline || u.bio) {
+                    const hl = u.headline || u.bio;
+                    document.getElementById('inputHeadline').value = hl;
+                    document.getElementById('previewHeadline').innerText = hl;
+                }
+                if (u.email) {
+                    document.getElementById('inputEmail').value = u.email;
+                    document.getElementById('previewEmail').innerHTML = `<i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.email)}`;
+                }
+                if (u.github) {
+                    document.getElementById('inputGithub').value = u.github;
+                    document.getElementById('previewGithub').innerHTML = `<i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.github)}`;
+                }
+                lucide.createIcons();
+            } catch (e) {}
+        })();
         }
 
         function escapeHTML(str) {
@@ -563,12 +616,64 @@
             document.getElementById('previewGithub').innerHTML = `<i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(document.getElementById('inputGithub').value)}`;
             toggleView('preview');
             lucide.createIcons();
+
+        (function hydrateRealPortfolioUser() {
+            try {
+                const raw = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
+                const u = raw ? JSON.parse(raw) : null;
+                if (!u) return;
+                if (u.name) {
+                    document.getElementById('inputName').value = u.name;
+                    document.getElementById('previewName').innerText = u.name;
+                }
+                if (u.headline || u.bio) {
+                    const hl = u.headline || u.bio;
+                    document.getElementById('inputHeadline').value = hl;
+                    document.getElementById('previewHeadline').innerText = hl;
+                }
+                if (u.email) {
+                    document.getElementById('inputEmail').value = u.email;
+                    document.getElementById('previewEmail').innerHTML = `<i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.email)}`;
+                }
+                if (u.github) {
+                    document.getElementById('inputGithub').value = u.github;
+                    document.getElementById('previewGithub').innerHTML = `<i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.github)}`;
+                }
+                lucide.createIcons();
+            } catch (e) {}
+        })();
         }
 
         function enhanceWithAi() {
             const btn = document.getElementById('btnAiEnhance');
             btn.innerHTML = `<i data-lucide="loader-2" class="animate-spin" style="width:16px;height:16px;animation:spin 1s linear infinite;"></i> Enhancing...`;
             lucide.createIcons();
+
+        (function hydrateRealPortfolioUser() {
+            try {
+                const raw = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
+                const u = raw ? JSON.parse(raw) : null;
+                if (!u) return;
+                if (u.name) {
+                    document.getElementById('inputName').value = u.name;
+                    document.getElementById('previewName').innerText = u.name;
+                }
+                if (u.headline || u.bio) {
+                    const hl = u.headline || u.bio;
+                    document.getElementById('inputHeadline').value = hl;
+                    document.getElementById('previewHeadline').innerText = hl;
+                }
+                if (u.email) {
+                    document.getElementById('inputEmail').value = u.email;
+                    document.getElementById('previewEmail').innerHTML = `<i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.email)}`;
+                }
+                if (u.github) {
+                    document.getElementById('inputGithub').value = u.github;
+                    document.getElementById('previewGithub').innerHTML = `<i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.github)}`;
+                }
+                lucide.createIcons();
+            } catch (e) {}
+        })();
 
             setTimeout(() => {
                 document.getElementById('bulletsList1').innerHTML = `
@@ -585,6 +690,32 @@
 
                 btn.innerHTML = `<i data-lucide="check"></i> AI Enhanced! ✨`;
                 lucide.createIcons();
+
+        (function hydrateRealPortfolioUser() {
+            try {
+                const raw = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
+                const u = raw ? JSON.parse(raw) : null;
+                if (!u) return;
+                if (u.name) {
+                    document.getElementById('inputName').value = u.name;
+                    document.getElementById('previewName').innerText = u.name;
+                }
+                if (u.headline || u.bio) {
+                    const hl = u.headline || u.bio;
+                    document.getElementById('inputHeadline').value = hl;
+                    document.getElementById('previewHeadline').innerText = hl;
+                }
+                if (u.email) {
+                    document.getElementById('inputEmail').value = u.email;
+                    document.getElementById('previewEmail').innerHTML = `<i data-lucide="mail" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.email)}`;
+                }
+                if (u.github) {
+                    document.getElementById('inputGithub').value = u.github;
+                    document.getElementById('previewGithub').innerHTML = `<i data-lucide="github" style="width:14px;height:14px;vertical-align:middle;"></i> ${escapeHTML(u.github)}`;
+                }
+                lucide.createIcons();
+            } catch (e) {}
+        })();
                 alert("✨ AI Optimization Complete!\nResume bullet points upgraded with recruiter action verbs, ATS keywords, and quantifiable metrics.");
             }, 1000);
         }

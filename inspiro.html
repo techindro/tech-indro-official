@@ -2788,7 +2788,7 @@
                             <input type="file" id="avatarFileInput" accept="image/*" style="display: none;" onchange="handleAvatarFileUpload(event)">
                         </label>
                         <span style="font-size: 0.78rem; color: var(--text-muted);">or paste image URL:</span>
-                        <input type="url" id="customAvatarUrlInput" class="form-input" style="flex: 1; min-width: 180px; padding: 7px 12px; font-size: 0.82rem;" placeholder="https://example.com/avatar.jpg" oninput="applyCustomAvatarUrl(this.value)">
+                        <input type="url" id="customAvatarUrlInput" class="form-input" style="flex: 1; min-width: 180px; padding: 7px 12px; font-size: 0.82rem;" placeholder="https://your-image-url.com/avatar.jpg" oninput="applyCustomAvatarUrl(this.value)">
                     </div>
                 </div>
 
@@ -2796,18 +2796,18 @@
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label" for="editNameInput">Full Name *</label>
-                        <input type="text" id="editNameInput" class="form-input" placeholder="e.g. Aarav Sharma" oninput="updateLivePreview()">
+                        <input type="text" id="editNameInput" class="form-input" placeholder="Enter your full name" oninput="updateLivePreview()">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="editRoleInput">Professional Headline / Role *</label>
-                        <input type="text" id="editRoleInput" class="form-input" placeholder="e.g. Forward Deployed Engineer (FDE)" oninput="updateLivePreview()">
+                        <input type="text" id="editRoleInput" class="form-input" placeholder="Enter your headline or role" oninput="updateLivePreview()">
                     </div>
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label" for="editCollegeInput">College / University / Company *</label>
-                        <input type="text" id="editCollegeInput" class="form-input" placeholder="e.g. IIT BHU / Tech Indro Academy" oninput="updateLivePreview()">
+                        <input type="text" id="editCollegeInput" class="form-input" placeholder="Enter your college, university, or company" oninput="updateLivePreview()">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="editProgramSelect">Enrolled Track / Program</label>
@@ -2824,7 +2824,7 @@
 
                 <div class="form-group">
                     <label class="form-label" for="editStatusBadgeInput">Status / Availability Badge</label>
-                    <input type="text" id="editStatusBadgeInput" class="form-input" placeholder="e.g. Available for Collaboration" oninput="updateLivePreview()">
+                    <input type="text" id="editStatusBadgeInput" class="form-input" placeholder="Enter your current availability status" oninput="updateLivePreview()">
                 </div>
 
                 <div class="form-group">
@@ -2838,7 +2838,7 @@
                 <!-- SKILLS PICKER -->
                 <div class="form-group">
                     <label class="form-label">Tech Stack &amp; Skills (Click pills or type comma-separated)</label>
-                    <input type="text" id="editSkillsInput" class="form-input" placeholder="Python, FastAPI, Docker, PySpark, React" oninput="updateLivePreview(); updateSkillsPillsActive();">
+                    <input type="text" id="editSkillsInput" class="form-input" placeholder="Enter your tech stack separated by commas" oninput="updateLivePreview(); updateSkillsPillsActive();">
                     <div class="skills-chips-cloud" id="skillsQuickPills">
                         <!-- Populated dynamically via JS -->
                     </div>
@@ -2848,11 +2848,11 @@
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label" for="editGithubInput">GitHub Profile URL or Username</label>
-                        <input type="text" id="editGithubInput" class="form-input" placeholder="https://github.com/username">
+                        <input type="text" id="editGithubInput" class="form-input" placeholder="https://github.com/your-username">
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="editLinkedinInput">LinkedIn Profile URL</label>
-                        <input type="text" id="editLinkedinInput" class="form-input" placeholder="https://linkedin.com/in/username">
+                        <input type="text" id="editLinkedinInput" class="form-input" placeholder="https://linkedin.com/in/your-username">
                     </div>
                 </div>
 
@@ -3140,16 +3140,16 @@
 
         let myProfile = {
             id: "me",
-            name: "Aarav Sharma",
-            role: "AI & Full Stack Engineer",
-            college: "IIT BHU (Varanasi)",
+            name: "",
+            role: "",
+            college: "",
             program: "Forward Deployed Engineer (FDE)",
-            avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80",
-            bio: "Building real-time AI agents and distributed systems. Tech Indro fellow exploring RAG & cloud systems.",
-            skills: ["Python", "FastAPI", "Docker", "React", "PySpark"],
-            github: "https://github.com",
-            linkedin: "https://linkedin.com",
-            statusBadge: "Available for Collaboration"
+            avatar: "assets/bittu-character.jpg",
+            bio: "",
+            skills: [],
+            github: "",
+            linkedin: "",
+            statusBadge: ""
         };
 
         let tempSelectedAvatar = myProfile.avatar;
@@ -3227,8 +3227,8 @@
             // Navbar
             const navAvatar = document.getElementById('myAvatarImg');
             const navName = document.getElementById('myProfileName');
-            if (navAvatar) navAvatar.src = myProfile.avatar;
-            if (navName) navName.innerText = myProfile.name.split(' ')[0];
+            if (navAvatar) navAvatar.src = myProfile.avatar || 'assets/bittu-character.jpg';
+            if (navName) navName.innerText = (myProfile.name || 'Student').split(' ')[0];
 
             // Navbar Dropdown
             const dropAvatar = document.getElementById('dropdownAvatarImg');

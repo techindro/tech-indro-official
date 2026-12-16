@@ -382,9 +382,9 @@
             savedUser = JSON.parse(localStorage.getItem('currentUser') || localStorage.getItem('user') || 'null');
         } catch (e) {}
 
-        const defaultName = savedUser?.name || 'Tech Indro Student';
-        const defaultEmail = savedUser?.email || 'student@techindro.com';
-        const defaultPhone = savedUser?.phone || '9876543210';
+        const defaultName = savedUser?.name || '';
+        const defaultEmail = savedUser?.email || '';
+        const defaultPhone = savedUser?.phone || '';
 
         document.addEventListener("DOMContentLoaded", () => {
             const mount = document.getElementById("dynamicPaymentMount");
@@ -406,16 +406,16 @@
                 <form id="paymentForm">
                     <div class="form-group">
                         <label>Student Full Name</label>
-                        <input type="text" id="custName" value="${defaultName}" required>
+                        <input type="text" id="custName" value="${defaultName}" placeholder="Enter your full name" required>
                     </div>
                     <div style="display: flex; gap: 10px;">
                         <div class="form-group" style="flex: 1;">
                             <label>Email Address</label>
-                            <input type="email" id="custEmail" value="${defaultEmail}" required>
+                            <input type="email" id="custEmail" value="${defaultEmail}" placeholder="Enter your email address" required>
                         </div>
                         <div class="form-group" style="flex: 1;">
                             <label>Mobile Number</label>
-                            <input type="tel" id="custPhone" value="${defaultPhone}" required>
+                            <input type="tel" id="custPhone" value="${defaultPhone}" placeholder="Enter 10-digit mobile number" required>
                         </div>
                     </div>
 

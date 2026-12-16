@@ -520,6 +520,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         document.head.appendChild(s);
     }
-    const saved = localStorage.getItem('tech_indro_theme') || 'light';
-    document.documentElement.setAttribute('data-theme', saved);
+    try { localStorage.removeItem('tech_indro_theme'); } catch (e) {}
+    document.documentElement.setAttribute('data-theme', 'light');
 })();
