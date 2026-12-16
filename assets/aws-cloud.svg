@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" width="64" height="40" role="img" aria-label="AWS Cloud">
+  <text x="32" y="21" text-anchor="middle" font-family="Inter, Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="-0.5" fill="#232F3E">aws</text>
+  <path d="M12 27.5C23.5 34.5 40.5 34.5 52 27.5" fill="none" stroke="#FF9900" stroke-width="3" stroke-linecap="round"/>
+  <path d="M47 25.8L53.2 26.8L50.8 32.5" fill="none" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
