@@ -229,6 +229,7 @@
                 <i data-lucide="play" style="width: 14px; height: 14px; margin-right: 5px; vertical-align: middle;"></i> Run Code
             </button>
             <button style="background: #EA5823; color: white; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-left: 8px;" onclick="runTests()">Run Tests</button>
+            <button style="background: #0ea5e9; color: #ffffff; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-left: 8px;" onclick="runShikshakDebuggerAgent('')">AI Debugger Agent</button>
             <a href="dashboard.html" style="color: #9ca3af; text-decoration: none; margin-left: 15px; font-size: 0.9rem;">Exit</a>
         </div>
     </div>
@@ -246,9 +247,19 @@
 
 </textarea>
             
-            <!-- Feedback/Console Display Area -->
+            <!-- Feedback/Console & Active AI Debugger Area -->
             <div class="console-pane" id="consoleOutput">
                 > System Ready. Waiting for Python code...
+            </div>
+            <div id="shikshakAgentDock" style="background:#0f172a; border-top:1px solid #334155; padding:10px 14px; font-size:0.82rem; color:#e2e8f0; max-height:190px; overflow-y:auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong style="color:#ff6b35; font-size:0.78rem; letter-spacing:0.04em;">ACTIVE AI DEBUGGER AGENT</strong>
+                    <div style="display:inline-flex; background:#1e293b; border-radius:6px; padding:2px;">
+                        <button type="button" id="shDbgEnBtn" onclick="setShikshakDbgLang('en')" style="border:none; background:#ff6b35; color:#fff; font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:4px; cursor:pointer;">EN</button>
+                        <button type="button" id="shDbgHiBtn" onclick="setShikshakDbgLang('hi')" style="border:none; background:transparent; color:#94a3b8; font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:4px; cursor:pointer;">HI</button>
+                    </div>
+                </div>
+                <div id="shikshakAgentBody" style="color:#94a3b8;">Auto-detects Python syntax/logic bugs with Hindi/English explanations and adaptive next problems.</div>
             </div>
         </div>
 
@@ -330,9 +341,12 @@
                     output.innerHTML += "<br>" + stdoutBuf.map(line => escapeHtml(line)).join("<br>");
                 }
                 if (stderrBuf.length) {
+                    const errText = stderrBuf.join("\n");
                     output.innerHTML += "<br><span style='color: #ef4444;'>" + stderrBuf.map(line => escapeHtml(line)).join("<br>") + "</span>";
+                    runShikshakDebuggerAgent(errText);
+                } else {
+                    output.innerHTML += "<br>> <span style='color: #10b981;'>Executed successfully!</span>";
                 }
-                output.innerHTML += "<br>> <span style='color: #10b981;'>Executed successfully!</span>";
 
                 if (step === 1 && code.replace(/\s+/g, '') === "score=100") {
                     if (history) {
@@ -345,7 +359,9 @@
                     step = 2;
                 }
             } catch (err) {
-                output.innerHTML += "<br>> <span style='color: #ef4444;'>" + escapeHtml(err.message || String(err)) + "</span>";
+                const errMsg = err.message || String(err);
+                output.innerHTML += "<br>> <span style='color: #ef4444;'>" + escapeHtml(errMsg) + "</span>";
+                runShikshakDebuggerAgent(errMsg);
             }
             output.scrollTop = output.scrollHeight;
         }
@@ -388,6 +404,81 @@
         document.getElementById('codeInput')?.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCode(); }
         });
+
+        let shikshakDiagnosis = null;
+        let shikshakDbgLang = 'en';
+
+        function setShikshakDbgLang(lang) {
+            shikshakDbgLang = lang === 'hi' ? 'hi' : 'en';
+            const enBtn = document.getElementById('shDbgEnBtn');
+            const hiBtn = document.getElementById('shDbgHiBtn');
+            if (enBtn && hiBtn) {
+                enBtn.style.background = shikshakDbgLang === 'en' ? '#ff6b35' : 'transparent';
+                enBtn.style.color = shikshakDbgLang === 'en' ? '#fff' : '#94a3b8';
+                hiBtn.style.background = shikshakDbgLang === 'hi' ? '#ff6b35' : 'transparent';
+                hiBtn.style.color = shikshakDbgLang === 'hi' ? '#fff' : '#94a3b8';
+            }
+            if (shikshakDiagnosis) renderShikshakAgentDock(shikshakDiagnosis);
+        }
+
+        function renderShikshakAgentDock(d) {
+            const body = document.getElementById('shikshakAgentBody');
+            if (!body || !d) return;
+            const isClean = d.status === 'clean_optimized';
+            const msg = shikshakDbgLang === 'hi' ? d.explanationHi : d.explanationEn;
+            const nextP = d.nextAdaptiveProblem || {};
+            body.innerHTML = `
+                <div style="margin-bottom:4px;">
+                    <strong style="color:${isClean ? '#34d399' : '#fca5a5'};">${escapeHtml(d.bugType)}</strong>
+                    ${d.failingLine > 0 ? `<span style="margin-left:8px; color:#fdba74;">Line ${d.failingLine}</span>` : ''}
+                </div>
+                ${d.failingCode ? `<pre style="background:#020617; border-left:3px solid #ef4444; padding:4px 8px; margin:4px 0; color:#fca5a5;">${d.failingLine}: ${escapeHtml(d.failingCode)}</pre>` : ''}
+                <div style="margin-bottom:6px; color:#e2e8f0;">${escapeHtml(msg)}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    ${!isClean && d.fixedCode ? `<button type="button" onclick="applyShikshakFix()" style="background:#10b981; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;">Apply Auto-Fix</button>` : ''}
+                    ${nextP.title ? `<button type="button" onclick="loadShikshakAdaptive()" style="background:#ff6b35; color:#fff; border:none; border-radius:6px; padding:4px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;">Next Adaptive Problem: ${escapeHtml(nextP.title)}</button>` : ''}
+                </div>
+            `;
+        }
+
+        function applyShikshakFix() {
+            const input = document.getElementById('codeInput');
+            if (input && shikshakDiagnosis && shikshakDiagnosis.fixedCode) {
+                input.value = shikshakDiagnosis.fixedCode;
+                runShikshakDebuggerAgent('');
+            }
+        }
+
+        function loadShikshakAdaptive() {
+            const input = document.getElementById('codeInput');
+            const nextP = shikshakDiagnosis && shikshakDiagnosis.nextAdaptiveProblem;
+            if (input && nextP && nextP.starterCode && nextP.starterCode.python) {
+                input.value = nextP.starterCode.python;
+            }
+        }
+
+        async function runShikshakDebuggerAgent(errText) {
+            const body = document.getElementById('shikshakAgentBody');
+            const code = document.getElementById('codeInput')?.value || '';
+            if (body) body.innerHTML = 'Analyzing Python code and traceback...';
+            try {
+                const csrfRes = await fetch('/api/csrf-token', { credentials: 'include' });
+                const csrfData = await csrfRes.json();
+                const res = await fetch('/api/agents/debug-code', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfData.csrfToken || '' },
+                    body: JSON.stringify({ language: 'python', code, terminalOutput: errText || '' })
+                });
+                const data = await res.json();
+                if (data.success && data.diagnosis) {
+                    shikshakDiagnosis = data.diagnosis;
+                    renderShikshakAgentDock(shikshakDiagnosis);
+                }
+            } catch (e) {
+                if (body) body.innerHTML = 'Debugger unavailable right now.';
+            }
+        }
 
         function askAI() {
             const input = document.getElementById('chatInput');

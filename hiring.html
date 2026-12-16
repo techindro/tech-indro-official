@@ -1181,7 +1181,6 @@
                     <img src="assets/logo.svg" alt="Tech Indro Logo">
                     <span class="logo-text" style="font-family: 'Calibri', sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 1px;">TECH INDRO</span>
                     <span class="jiva-nav-pill">
-                        <span class="jiva-status-dot"></span>
                         JIVA AI HR
                     </span>
                 </a>
@@ -1202,7 +1201,6 @@
     <section class="hero" aria-labelledby="heroHeading">
         <div class="container hero-center">
             <div class="agent-kicker" role="status" aria-live="polite" aria-label="Portal status: Active">
-                <span class="jiva-status-dot" aria-hidden="true"></span>
                 <span>Tech Indro Fast-Track Career Portal &bull; Powered by JIVA</span>
             </div>
             <h1 class="hero-h1" id="heroHeading">
@@ -1353,7 +1351,6 @@
                         <div class="agent-avatar-wrap">
                             <div class="agent-avatar-ring">
                                 <img src="assets/jiva-hr-avatar.jpg" alt="JIVA — Female AI HR Lead" class="agent-avatar-img">
-                                <span class="agent-online-dot" title="Online &amp; Ready"></span>
                             </div>
                             <div>
                                 <div class="agent-id-name">
@@ -1561,6 +1558,257 @@
                     </div>
                 </div>
 
+            </section>
+
+            <!-- Autonomous AI Agents Working For You 24/7 (Integrated inside Jiva AI HR Portal) -->
+            <section id="jivaAutonomousAgents" aria-labelledby="agentsHubHeading" style="margin-top: 38px;">
+                <style>
+                    .jiva-agents-shell {
+                        background: #ffffff;
+                        border: 1.5px solid #e2e8f0;
+                        border-radius: 24px;
+                        padding: 28px;
+                        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+                    }
+                    .jiva-agent-tabs {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                        border-bottom: 1.5px solid #f1f5f9;
+                        padding-bottom: 14px;
+                        margin-bottom: 20px;
+                    }
+                    .jiva-agent-tab {
+                        background: #f8fafc;
+                        border: 1.5px solid #e2e8f0;
+                        color: #334155;
+                        border-radius: 12px;
+                        padding: 10px 16px;
+                        font-size: 0.88rem;
+                        font-weight: 700;
+                        font-family: inherit;
+                        cursor: pointer;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        transition: all 0.2s;
+                    }
+                    .jiva-agent-tab:hover { border-color: #ff6b35; color: #ff6b35; }
+                    .jiva-agent-tab.active {
+                        background: #ff6b35;
+                        border-color: #ff6b35;
+                        color: #ffffff;
+                        box-shadow: 0 6px 16px rgba(255, 107, 53, 0.28);
+                    }
+                    .jiva-agent-panel { display: none; }
+                    .jiva-agent-panel.active { display: block; }
+                    .jiva-agent-grid {
+                        display: grid;
+                        grid-template-columns: 1.1fr 1fr;
+                        gap: 20px;
+                        align-items: start;
+                    }
+                    .jiva-agent-box {
+                        background: #f8fafc;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 18px;
+                        padding: 18px;
+                    }
+                    .jiva-rm-track {
+                        background: #ffffff;
+                        border: 1.5px solid #cbd5e1;
+                        color: #334155;
+                        border-radius: 10px;
+                        padding: 8px 13px;
+                        font-size: 0.84rem;
+                        font-weight: 700;
+                        cursor: pointer;
+                        font-family: inherit;
+                    }
+                    .jiva-rm-track.active {
+                        background: #0f172a;
+                        border-color: #0f172a;
+                        color: #ffffff;
+                    }
+                    .jiva-rm-day {
+                        background: #ffffff;
+                        border: 1px solid #cbd5e1;
+                        border-radius: 9px;
+                        padding: 5px 11px;
+                        font-size: 0.78rem;
+                        font-weight: 700;
+                        cursor: pointer;
+                        color: #475569;
+                        font-family: inherit;
+                    }
+                    .jiva-rm-day.active {
+                        background: #ff6b35;
+                        border-color: #ff6b35;
+                        color: #ffffff;
+                    }
+                    .jiva-rm-task {
+                        background: #ffffff;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 12px;
+                        padding: 11px 13px;
+                        display: flex;
+                        align-items: flex-start;
+                        gap: 10px;
+                        margin-bottom: 8px;
+                        cursor: pointer;
+                    }
+                    .jiva-rm-task.done {
+                        background: #f0fdf4;
+                        border-color: #bbf7d0;
+                        opacity: 0.88;
+                    }
+                    @media (max-width: 900px) {
+                        .jiva-agent-grid { grid-template-columns: 1fr; }
+                        .jiva-agents-shell { padding: 18px; }
+                    }
+                </style>
+
+                <div class="jiva-agents-shell">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+                        <div>
+                            <span style="display:inline-flex; align-items:center; gap:7px; padding:5px 14px; background:#fff7ed; border:1px solid #fed7aa; color:#ea580c; border-radius:999px; font-size:0.76rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:8px;">
+                                JIVA AUTONOMOUS CAREER SUITE
+                            </span>
+                            <h2 id="agentsHubHeading" style="margin:0 0 4px; font-size:clamp(1.45rem, 2.5vw, 1.95rem); font-weight:800; color:#0f172a;">
+                                Autonomous AI Agents Working For You <span style="color:#ff6b35;">24/7</span>
+                            </h2>
+                            <p style="margin:0; font-size:0.94rem; color:#475569;">
+                                Connected directly with your JIVA resume profile for 12-40 LPA product roles, GATE/ISRO prep, and Hindi/English code debugging.
+                            </p>
+                        </div>
+                        <a href="cyber-playground.html" style="background:#0f172a; color:#ffffff; text-decoration:none; padding:9px 16px; border-radius:10px; font-size:0.84rem; font-weight:700;">Open IndroLabs Debugger IDE</a>
+                    </div>
+
+                    <div class="jiva-agent-tabs" role="tablist">
+                        <button type="button" class="jiva-agent-tab active" onclick="window.switchJivaAgentTab('jobmatch', this)">
+                            <i data-lucide="briefcase" style="width:16px;height:16px;"></i>
+                            1. Auto-Apply &amp; Startup Match Agent
+                        </button>
+                        <button type="button" class="jiva-agent-tab" onclick="window.switchJivaAgentTab('roadmap', this)">
+                            <i data-lucide="compass" style="width:16px;height:16px;"></i>
+                            2. Career &amp; GATE/ISRO Roadmap Agent
+                        </button>
+                        <button type="button" class="jiva-agent-tab" onclick="window.switchJivaAgentTab('debugger', this)">
+                            <i data-lucide="bug" style="width:16px;height:16px;"></i>
+                            3. Code-Debugger Agent
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: Auto-Apply & Startup Job Matching Agent -->
+                    <div class="jiva-agent-panel active" id="jivaAgentPanel-jobmatch">
+                        <div class="jiva-agent-grid">
+                            <div class="jiva-agent-box">
+                                <div style="font-weight:800; color:#0f172a; font-size:0.98rem; margin-bottom:6px;">Sync Resume &amp; IndroLabs Projects with Live Jobs</div>
+                                <p style="font-size:0.85rem; color:#475569; margin:0 0 12px;">Analyzes your Jiva HR profile &amp; IndroLabs builds to score active 12-40 LPA roles &amp; internships, and writes custom cover letters + referral pitches.</p>
+                                <label style="display:block; font-size:0.74rem; font-weight:800; color:#475569; margin-bottom:4px;">SKILLS &amp; STACK</label>
+                                <input id="jivaMatchSkills" type="text" value="Python, JavaScript, React, Node.js, SQL, DSA, System Design" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.88rem; margin-bottom:10px; font-family:inherit;">
+                                <label style="display:block; font-size:0.74rem; font-weight:800; color:#475569; margin-bottom:4px;">INDROLABS / PORTFOLIO PROJECTS</label>
+                                <input id="jivaMatchProjects" type="text" value="IndroLabs AI Code Sandbox, Real-Time WebSocket Engine, Distributed Rate Limiter" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.88rem; margin-bottom:12px; font-family:inherit;">
+                                <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                                    <select id="jivaJobsFilterType" onchange="window.loadJivaAgentJobs()" style="padding:9px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.85rem; font-weight:700; font-family:inherit;">
+                                        <option value="">All Roles &amp; Internships</option>
+                                        <option value="job">High-Package Jobs (12-40 LPA)</option>
+                                        <option value="internship">Startup Internships (PPO)</option>
+                                        <option value="research-internship">ISRO / Research Fellowships</option>
+                                    </select>
+                                    <button type="button" onclick="window.loadJivaAgentJobs()" style="background:#ff6b35; color:#ffffff; border:none; border-radius:10px; padding:10px 18px; font-weight:700; font-size:0.86rem; cursor:pointer; font-family:inherit;">Refresh Matches</button>
+                                </div>
+                                <div id="jivaSelectedPitchBox" style="margin-top:14px;"></div>
+                            </div>
+
+                            <div class="jiva-agent-box">
+                                <div style="font-weight:800; color:#0f172a; font-size:0.96rem; margin-bottom:10px;">Active High-Package Roles &amp; Startup Internships</div>
+                                <div id="jivaLiveJobsList" style="display:flex; flex-direction:column; gap:10px;">
+                                    <div style="font-size:0.86rem; color:#64748b;">Loading active 12-40 LPA opportunities...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Autonomous Career & Exam Roadmap Agent -->
+                    <div class="jiva-agent-panel" id="jivaAgentPanel-roadmap">
+                        <div class="jiva-agent-grid">
+                            <div class="jiva-agent-box">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                                    <span style="font-weight:800; color:#0f172a; font-size:0.98rem;">Personal Planner Agent</span>
+                                    <span style="font-size:0.75rem; font-weight:700; color:#059669; background:#ecfdf5; border:1px solid #a7f3d0; padding:3px 10px; border-radius:999px;">Auto-Rebalancer Active</span>
+                                </div>
+                                <div style="font-size:0.74rem; font-weight:800; color:#475569; margin-bottom:6px;">GOAL TRACK</div>
+                                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                                    <button type="button" class="jiva-rm-track" data-jiva-track="placement" onclick="window.selectJivaRoadmapTrack('placement', this)">High-Package Placement (12-40 LPA)</button>
+                                    <button type="button" class="jiva-rm-track" data-jiva-track="gate-isro" onclick="window.selectJivaRoadmapTrack('gate-isro', this)">GATE / ISRO Exam</button>
+                                    <button type="button" class="jiva-rm-track active" data-jiva-track="dual" onclick="window.selectJivaRoadmapTrack('dual', this)">Dual Track</button>
+                                </div>
+                                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                                    <label for="jivaRmHours" style="font-size:0.82rem; font-weight:700; color:#334155;">Daily Budget:</label>
+                                    <select id="jivaRmHours" onchange="window.generateJivaRoadmap()" style="padding:7px 11px; border:1px solid #cbd5e1; border-radius:9px; font-weight:700; font-family:inherit;">
+                                        <option value="3">3 hrs / day</option>
+                                        <option value="4" selected>4 hrs / day</option>
+                                        <option value="6">6 hrs / day</option>
+                                        <option value="8">8 hrs / day</option>
+                                    </select>
+                                    <button type="button" onclick="window.rebalanceJivaMissedDay()" style="background:#0f172a; color:#ffffff; border:none; border-radius:10px; padding:8px 14px; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit;">Missed a Day? Auto-Rebalance</button>
+                                </div>
+                                <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+                                    <div style="font-size:0.74rem; font-weight:800; color:#64748b; text-transform:uppercase; margin-bottom:6px;">Agent Execution Log</div>
+                                    <ul id="jivaRmLogList" style="margin:0; padding-left:18px; font-size:0.83rem; color:#334155; display:flex; flex-direction:column; gap:4px;"></ul>
+                                </div>
+                            </div>
+
+                            <div class="jiva-agent-box">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                                    <span style="font-weight:800; color:#0f172a; font-size:0.96rem;">Daily Execution Checklist</span>
+                                    <span id="jivaRmProgress" style="font-size:0.78rem; font-weight:800; color:#ff6b35;">0% Complete</span>
+                                </div>
+                                <div id="jivaRmDayTabs" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+                                <div id="jivaRmTasksList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Autonomous Code-Debugger Agent -->
+                    <div class="jiva-agent-panel" id="jivaAgentPanel-debugger">
+                        <div class="jiva-agent-grid">
+                            <div class="jiva-agent-box">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                                    <span style="font-weight:800; color:#0f172a; font-size:0.96rem;">Quick Syntax &amp; Logic Bug Scanner</span>
+                                    <span style="font-size:0.74rem; font-weight:700; background:#e0f2fe; color:#0369a1; padding:3px 10px; border-radius:999px;">Hindi + English Output</span>
+                                </div>
+                                <textarea id="jivaDebugCodeInput" spellcheck="false" style="width:100%; height:170px; background:#0f172a; color:#38bdf8; border:1px solid #1e293b; border-radius:12px; padding:12px; font-family:ui-monospace,monospace; font-size:0.85rem; line-height:1.55; outline:none;">def find_max_pair(nums):
+    best = 0
+    for i in range(len(nums)):
+        if nums[i + 1] > best:
+            best = nums[i + 1]
+    return best
+
+print(find_max_pair([4, 9, 2, 11]))</textarea>
+                                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                                    <button type="button" onclick="window.runJivaDebuggerAgent()" style="background:#ff6b35; color:#ffffff; border:none; border-radius:10px; padding:9px 16px; font-weight:700; font-size:0.86rem; cursor:pointer; font-family:inherit;">Run Debugger Agent</button>
+                                    <a href="cyber-playground.html" style="background:#0f172a; color:#ffffff; text-decoration:none; border-radius:10px; padding:9px 15px; font-weight:700; font-size:0.86rem;">Full IndroLabs IDE</a>
+                                    <a href="shikshak-coding.html" style="background:#ffffff; color:#0f172a; border:1.5px solid #cbd5e1; text-decoration:none; border-radius:10px; padding:9px 15px; font-weight:700; font-size:0.86rem;">Python Coding Lab</a>
+                                </div>
+                            </div>
+
+                            <div class="jiva-agent-box">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                                    <span style="font-weight:800; color:#0f172a; font-size:0.95rem;">Active Line Diagnosis &amp; Next Problem</span>
+                                    <div style="display:inline-flex; background:#e2e8f0; border-radius:8px; padding:2px;">
+                                        <button type="button" id="jivaDbgEnBtn" onclick="window.setJivaDbgLang('en')" style="border:none; background:#ffffff; color:#0f172a; font-size:0.74rem; font-weight:700; padding:3px 9px; border-radius:6px; cursor:pointer;">English</button>
+                                        <button type="button" id="jivaDbgHiBtn" onclick="window.setJivaDbgLang('hi')" style="border:none; background:transparent; color:#475569; font-size:0.74rem; font-weight:700; padding:3px 9px; border-radius:6px; cursor:pointer;">Hindi</button>
+                                    </div>
+                                </div>
+                                <div id="jivaDebuggerResultBody" style="font-size:0.88rem; color:#334155;">
+                                    Click <strong>Run Debugger Agent</strong> to detect the failing line, view simple Hindi/English fixes, and get an adaptive follow-up practice problem.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </section>
         </div>
     </main>
@@ -2126,7 +2374,296 @@
                     if (u.linkedin) document.getElementById('portfolioUrl').value = u.linkedin;
                 }
             } catch (e) {}
+
+            // Initialize Jiva Autonomous Career Agents Suite
+            if (typeof window.loadJivaAgentJobs === 'function') window.loadJivaAgentJobs();
+            if (typeof window.initJivaRoadmap === 'function') window.initJivaRoadmap();
         });
+
+        // Jiva Autonomous Agents Controllers
+        (function() {
+            let jivaAgentCsrf = '';
+            let jivaLatestDiagnosis = null;
+            let jivaDbgLang = 'en';
+            window.jivaRoadmapState = null;
+            let jivaRmTrack = 'dual';
+            let jivaRmDay = 1;
+
+            function escH(str) {
+                return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            async function ensureJivaCsrf() {
+                const m = document.cookie.match(/(^|;\s*)techIndroCsrf=([^;]+)/);
+                if (m) return decodeURIComponent(m[2]);
+                if (jivaAgentCsrf) return jivaAgentCsrf;
+                try {
+                    const r = await fetch('/api/csrf-token', { credentials: 'include' });
+                    const d = await r.json();
+                    jivaAgentCsrf = d.csrfToken || '';
+                } catch (e) {}
+                return jivaAgentCsrf;
+            }
+
+            window.switchJivaAgentTab = function(tabKey, btnEl) {
+                document.querySelectorAll('.jiva-agent-tab').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.jiva-agent-panel').forEach(p => p.classList.remove('active'));
+                if (btnEl) btnEl.classList.add('active');
+                const panel = document.getElementById('jivaAgentPanel-' + tabKey);
+                if (panel) panel.classList.add('active');
+                if (tabKey === 'roadmap' && !window.jivaRoadmapState) window.generateJivaRoadmap();
+            };
+
+            window.loadJivaAgentJobs = async function() {
+                const listEl = document.getElementById('jivaLiveJobsList');
+                const filterType = document.getElementById('jivaJobsFilterType')?.value || '';
+                if (!listEl) return;
+                listEl.innerHTML = '<div style="font-size:0.86rem; color:#64748b;">Matching active roles against your JIVA profile...</div>';
+                try {
+                    const params = new URLSearchParams({ page: '1', limit: '4' });
+                    if (filterType) params.set('type', filterType);
+                    const res = await fetch('/api/jobs?' + params.toString());
+                    const data = await res.json();
+                    const jobs = data.jobs || [];
+                    const skills = document.getElementById('jivaMatchSkills')?.value || '';
+                    const projects = document.getElementById('jivaMatchProjects')?.value || '';
+                    const csrf = await ensureJivaCsrf();
+
+                    const results = await Promise.all(jobs.map(async (job) => {
+                        const mr = await fetch('/api/agents/job-match', {
+                            method: 'POST',
+                            credentials: 'include',
+                            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+                            body: JSON.stringify({
+                                job,
+                                candidateProfile: {
+                                    name: document.getElementById('candidateName')?.value || 'Tech Indro Scholar',
+                                    skills,
+                                    projects
+                                }
+                            })
+                        });
+                        const md = await mr.json();
+                        return { job, match: md.match || { matchScore: 84, matchedSkills: [] } };
+                    }));
+
+                    listEl.innerHTML = results.map(({ job, match }, idx) => `
+                        <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px;">
+                            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+                                <div style="flex:1; min-width:180px;">
+                                    <div style="font-weight:800; color:#0f172a; font-size:0.92rem;">${escH(job.title)}</div>
+                                    <div style="font-size:0.8rem; color:#475569;">${escH(job.company)} | ${escH(job.salary || job.location || 'India')}</div>
+                                </div>
+                                <span style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; border-radius:999px; padding:3px 10px; font-size:0.76rem; font-weight:800;">${match.matchScore}% Match</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                                <button type="button" onclick="window.showJivaPitch('${encodeURIComponent(JSON.stringify({ job, match }))}')" style="background:#fff7ed; color:#ea580c; border:1px solid #fed7aa; border-radius:8px; padding:6px 11px; font-size:0.78rem; font-weight:700; cursor:pointer; font-family:inherit;">Auto-Generate Cover Letter &amp; Pitch</button>
+                                <a href="${escH(job.url || '#')}" target="_blank" rel="noopener noreferrer" style="background:#ff6b35; color:#ffffff; text-decoration:none; border-radius:8px; padding:6px 12px; font-size:0.78rem; font-weight:700;">Apply</a>
+                            </div>
+                        </div>
+                    `).join('');
+                } catch (e) {
+                    listEl.innerHTML = '<div style="font-size:0.86rem; color:#dc2626;">Could not load live matches right now.</div>';
+                }
+            };
+
+            window.showJivaPitch = function(encoded) {
+                const box = document.getElementById('jivaSelectedPitchBox');
+                if (!box) return;
+                let item;
+                try { item = JSON.parse(decodeURIComponent(encoded)); } catch (e) { return; }
+                const { job, match } = item;
+                box.innerHTML = `
+                    <div style="background:#ffffff; border:1.5px solid #ff6b35; border-radius:14px; padding:12px;">
+                        <div style="font-weight:800; color:#0f172a; font-size:0.88rem; margin-bottom:4px;">Tailored Packet for ${escH(job.company)} (${match.matchScore}% Match)</div>
+                        <div style="font-size:0.78rem; color:#475569; margin-bottom:8px;">${escH(match.reasoning)}</div>
+                        <label style="font-size:0.72rem; font-weight:800; color:#475569;">COVER LETTER</label>
+                        <textarea readonly style="width:100%; min-height:95px; border:1px solid #cbd5e1; border-radius:8px; padding:8px; font-size:0.8rem; font-family:inherit; margin-bottom:8px;">${escH(match.coverLetter)}</textarea>
+                        <label style="font-size:0.72rem; font-weight:800; color:#475569;">STARTUP REFERRAL PITCH</label>
+                        <textarea readonly style="width:100%; min-height:62px; border:1px solid #cbd5e1; border-radius:8px; padding:8px; font-size:0.8rem; font-family:inherit;">${escH(match.referralPitch)}</textarea>
+                    </div>
+                `;
+            };
+
+            function renderJivaRoadmapUI() {
+                const st = window.jivaRoadmapState;
+                if (!st) return;
+                const logEl = document.getElementById('jivaRmLogList');
+                const tabsEl = document.getElementById('jivaRmDayTabs');
+                const tasksEl = document.getElementById('jivaRmTasksList');
+                const progEl = document.getElementById('jivaRmProgress');
+                if (!logEl || !tabsEl || !tasksEl) return;
+
+                logEl.innerHTML = (st.agentLog || []).map(l => `<li>${escH(l)}</li>`).join('');
+                const total = st.tasks.length || 1;
+                const done = st.tasks.filter(t => t.done).length;
+                if (progEl) progEl.textContent = `${Math.round((done / total) * 100)}% Complete (${done}/${total})`;
+
+                tabsEl.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(d => {
+                    const cnt = st.tasks.filter(t => Number(t.day) === d).length;
+                    return `<button type="button" class="jiva-rm-day ${jivaRmDay === d ? 'active' : ''}" onclick="window.selectJivaRmDay(${d})">Day ${d} (${cnt})</button>`;
+                }).join('');
+
+                const dayTasks = st.tasks.filter(t => Number(t.day) === jivaRmDay);
+                tasksEl.innerHTML = dayTasks.length ? dayTasks.map(t => `
+                    <label class="jiva-rm-task ${t.done ? 'done' : ''}">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="window.toggleJivaRmTask('${escH(t.id)}')" style="margin-top:3px; width:16px; height:16px; accent-color:#ff6b35;">
+                        <div style="flex:1; min-width:0;">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                <span style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">${escH(t.category)}</span>
+                                <span style="font-size:0.72rem; color:#64748b; font-weight:700;">${t.minutes} min</span>
+                                ${t.rebalancedFrom ? `<span style="font-size:0.7rem; background:#dbeafe; color:#1d4ed8; padding:1px 7px; border-radius:999px; font-weight:700;">Rebalanced from ${escH(t.rebalancedFrom)}</span>` : ''}
+                            </div>
+                            <div style="font-size:0.88rem; font-weight:700; color:#0f172a; ${t.done ? 'text-decoration:line-through;color:#64748b;' : ''}">${escH(t.title)}</div>
+                        </div>
+                    </label>
+                `).join('') : '<div style="font-size:0.85rem; color:#64748b;">Tasks from this day were shifted forward cleanly.</div>';
+            }
+
+            window.selectJivaRmDay = function(d) { jivaRmDay = d; renderJivaRoadmapUI(); };
+            window.toggleJivaRmTask = function(id) {
+                if (!window.jivaRoadmapState) return;
+                const t = window.jivaRoadmapState.tasks.find(x => x.id === id);
+                if (t) t.done = !t.done;
+                try { localStorage.setItem('tiAutonomousRoadmap', JSON.stringify(window.jivaRoadmapState)); } catch (e) {}
+                renderJivaRoadmapUI();
+            };
+
+            window.selectJivaRoadmapTrack = function(track, btn) {
+                jivaRmTrack = track;
+                document.querySelectorAll('.jiva-rm-track').forEach(b => b.classList.remove('active'));
+                if (btn) btn.classList.add('active');
+                window.generateJivaRoadmap();
+            };
+
+            window.generateJivaRoadmap = async function() {
+                const dailyHours = Number(document.getElementById('jivaRmHours')?.value || 4);
+                try {
+                    const csrf = await ensureJivaCsrf();
+                    const res = await fetch('/api/agents/roadmap', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+                        body: JSON.stringify({ track: jivaRmTrack, dailyHours })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.roadmap) {
+                        window.jivaRoadmapState = data.roadmap;
+                        jivaRmDay = 1;
+                        try { localStorage.setItem('tiAutonomousRoadmap', JSON.stringify(window.jivaRoadmapState)); } catch (e) {}
+                        renderJivaRoadmapUI();
+                    }
+                } catch (e) {}
+            };
+
+            window.rebalanceJivaMissedDay = async function() {
+                const dailyHours = Number(document.getElementById('jivaRmHours')?.value || 4);
+                const missedDay = Math.min(6, jivaRmDay);
+                try {
+                    const csrf = await ensureJivaCsrf();
+                    const res = await fetch('/api/agents/roadmap/rebalance', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+                        body: JSON.stringify({
+                            track: jivaRmTrack,
+                            dailyHours,
+                            missedDay,
+                            tasks: window.jivaRoadmapState ? window.jivaRoadmapState.tasks : []
+                        })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.roadmap) {
+                        window.jivaRoadmapState = data.roadmap;
+                        jivaRmDay = Math.min(7, missedDay + 1);
+                        try { localStorage.setItem('tiAutonomousRoadmap', JSON.stringify(window.jivaRoadmapState)); } catch (e) {}
+                        renderJivaRoadmapUI();
+                    }
+                } catch (e) {}
+            };
+
+            window.initJivaRoadmap = function() {
+                try {
+                    const raw = localStorage.getItem('tiAutonomousRoadmap');
+                    if (raw) {
+                        window.jivaRoadmapState = JSON.parse(raw);
+                        jivaRmTrack = window.jivaRoadmapState.track || 'dual';
+                        document.querySelectorAll('.jiva-rm-track').forEach(b => {
+                            b.classList.toggle('active', b.dataset.jivaTrack === jivaRmTrack);
+                        });
+                        renderJivaRoadmapUI();
+                        return;
+                    }
+                } catch (e) {}
+                window.generateJivaRoadmap();
+            };
+
+            window.setJivaDbgLang = function(lang) {
+                jivaDbgLang = lang === 'hi' ? 'hi' : 'en';
+                const en = document.getElementById('jivaDbgEnBtn');
+                const hi = document.getElementById('jivaDbgHiBtn');
+                if (en && hi) {
+                    en.style.background = jivaDbgLang === 'en' ? '#ffffff' : 'transparent';
+                    hi.style.background = jivaDbgLang === 'hi' ? '#ffffff' : 'transparent';
+                }
+                if (jivaLatestDiagnosis) renderJivaDbgResult(jivaLatestDiagnosis);
+            };
+
+            function renderJivaDbgResult(d) {
+                const box = document.getElementById('jivaDebuggerResultBody');
+                if (!box || !d) return;
+                const isClean = d.status === 'clean_optimized';
+                const msg = jivaDbgLang === 'hi' ? d.explanationHi : d.explanationEn;
+                const nextP = d.nextAdaptiveProblem || {};
+                box.innerHTML = `
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;">
+                        <span style="padding:3px 10px; border-radius:999px; font-size:0.74rem; font-weight:800; background:${isClean ? '#dcfce7' : '#fee2e2'}; color:${isClean ? '#166534' : '#991b1b'};">${escH(d.bugType)}</span>
+                        ${d.failingLine > 0 ? `<span style="padding:3px 10px; border-radius:999px; font-size:0.74rem; font-weight:800; background:#ffedd5; color:#9a3412;">Failing Line ${d.failingLine}</span>` : ''}
+                    </div>
+                    ${d.failingCode ? `<pre style="background:#0f172a; color:#fca5a5; border-left:3px solid #ef4444; padding:8px 10px; border-radius:8px; font-size:0.8rem; margin:0 0 8px; overflow-x:auto;">${d.failingLine}: ${escH(d.failingCode)}</pre>` : ''}
+                    <p style="margin:0 0 10px; color:#1e293b;">${escH(msg)}</p>
+                    ${!isClean && d.fixedCode ? `<button type="button" onclick="window.applyJivaDbgFix()" style="background:#059669; color:#ffffff; border:none; border-radius:8px; padding:7px 12px; font-size:0.8rem; font-weight:700; cursor:pointer; margin-bottom:10px;">Apply Auto-Fix</button>` : ''}
+                    ${nextP.title ? `
+                        <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px;">
+                            <div style="font-size:0.72rem; font-weight:800; color:#ea580c; text-transform:uppercase;">Next Adaptive Problem (${escH(nextP.difficulty)})</div>
+                            <div style="font-weight:800; color:#0f172a; margin:2px 0;">${escH(nextP.title)}</div>
+                            <div style="font-size:0.82rem; color:#475569;">${escH(nextP.prompt)}</div>
+                        </div>
+                    ` : ''}
+                `;
+            }
+
+            window.applyJivaDbgFix = function() {
+                const area = document.getElementById('jivaDebugCodeInput');
+                if (area && jivaLatestDiagnosis?.fixedCode) {
+                    area.value = jivaLatestDiagnosis.fixedCode;
+                    window.runJivaDebuggerAgent();
+                }
+            };
+
+            window.runJivaDebuggerAgent = async function() {
+                const code = document.getElementById('jivaDebugCodeInput')?.value || '';
+                const box = document.getElementById('jivaDebuggerResultBody');
+                if (!box) return;
+                box.innerHTML = '<div style="color:#64748b; font-weight:600;">Debugger Agent scanning code...</div>';
+                try {
+                    const csrf = await ensureJivaCsrf();
+                    const res = await fetch('/api/agents/debug-code', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+                        body: JSON.stringify({ language: 'python', code, terminalOutput: '' })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.diagnosis) {
+                        jivaLatestDiagnosis = data.diagnosis;
+                        renderJivaDbgResult(jivaLatestDiagnosis);
+                    }
+                } catch (e) {
+                    box.innerHTML = '<div style="color:#dc2626;">Could not analyze code right now.</div>';
+                }
+            };
+        })();
     </script>
 </body>
 </html>

@@ -397,7 +397,7 @@
                 </select>
 
                 <!-- AI Fix & Diagnose Button -->
-                <button class="btn-ai" onclick="askAiShikshak()"><i data-lucide="sparkles"></i> AI Fix & Explain</button>
+                <button class="btn-ai" onclick="runAgentDebugger(true)"><i data-lucide="sparkles"></i> AI Debugger Agent</button>
 
                 <!-- Run Code Button -->
                 <button class="btn-run" onclick="executeCode()"><i data-lucide="play"></i> Run Code</button>
@@ -439,7 +439,19 @@
                 <pre id="terminalOutput"></pre>
                 <div id="loadingIndicator" class="output-loading" style="display:none;">
                     <i data-lucide="loader-2" class="animate-spin" style="width:18px;height:18px; animation: spin 1s linear infinite;"></i>
-                    Compiling & executing sandboxed code...
+                    Compiling &amp; executing sandboxed code...
+                </div>
+                <div id="agentDebuggerDock" style="background:#0b1220; border-top:1px solid #1e293b; padding:12px 14px; font-size:0.84rem; color:#cbd5e1; max-height:260px; overflow-y:auto;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                        <span style="font-weight:800; color:#f8fafc; font-size:0.8rem; letter-spacing:0.04em;">ACTIVE AI DEBUGGER AGENT</span>
+                        <div style="display:inline-flex; background:#1e293b; border-radius:7px; padding:2px;">
+                            <button type="button" id="ideDbgEnBtn" onclick="setIdeDebugLang('en')" style="border:none; background:#ff6b35; color:#fff; font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:5px; cursor:pointer;">English</button>
+                            <button type="button" id="ideDbgHiBtn" onclick="setIdeDebugLang('hi')" style="border:none; background:transparent; color:#94a3b8; font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:5px; cursor:pointer;">Hindi</button>
+                        </div>
+                    </div>
+                    <div id="agentDebuggerBody" style="color:#94a3b8; line-height:1.5;">
+                        Run code or click <strong>AI Debugger Agent</strong> to auto-detect syntax/logic bugs, highlight the failing line, read Hindi/English explanations, and get adaptive follow-up practice problems.
+                    </div>
                 </div>
             </div>
         </div>
@@ -757,9 +769,11 @@ int main() {
 
             // 1. Try local backend first
             try {
+                const csrf = await getIdeCsrfToken();
                 const response = await fetch("/api/compiler/run", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
                     body: JSON.stringify({ language: lang, code: code })
                 });
 
@@ -767,6 +781,7 @@ int main() {
                     const result = await response.json();
                     if (result && typeof result.output === "string") {
                         displayOutput(result.output, result.elapsed, result.exitCode, result.language);
+                        runAgentDebugger(Number(result.exitCode || 0) !== 0 || /error|exception|traceback/i.test(result.output), result.output);
                         return;
                     }
                 }
@@ -897,6 +912,107 @@ Please provide:
 
         function closeAiModal() {
             document.getElementById("aiModal").style.display = "none";
+        }
+
+        let currentIdeDiagnosis = null;
+        let currentIdeExplainLang = "en";
+        let currentIdeCsrf = "";
+
+        async function getIdeCsrfToken() {
+            const match = document.cookie.match(/(^|;\s*)techIndroCsrf=([^;]+)/);
+            if (match) return decodeURIComponent(match[2]);
+            if (currentIdeCsrf) return currentIdeCsrf;
+            try {
+                const res = await fetch("/api/csrf-token", { credentials: "include" });
+                const data = await res.json();
+                currentIdeCsrf = data.csrfToken || "";
+            } catch (e) {}
+            return currentIdeCsrf;
+        }
+
+        function escIdeHtml(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function setIdeDebugLang(lang) {
+            currentIdeExplainLang = lang === "hi" ? "hi" : "en";
+            const enBtn = document.getElementById("ideDbgEnBtn");
+            const hiBtn = document.getElementById("ideDbgHiBtn");
+            if (enBtn && hiBtn) {
+                enBtn.style.background = currentIdeExplainLang === "en" ? "#ff6b35" : "transparent";
+                enBtn.style.color = currentIdeExplainLang === "en" ? "#fff" : "#94a3b8";
+                hiBtn.style.background = currentIdeExplainLang === "hi" ? "#ff6b35" : "transparent";
+                hiBtn.style.color = currentIdeExplainLang === "hi" ? "#fff" : "#94a3b8";
+            }
+            if (currentIdeDiagnosis) renderIdeAgentDock(currentIdeDiagnosis);
+        }
+
+        function renderIdeAgentDock(d) {
+            const box = document.getElementById("agentDebuggerBody");
+            if (!box || !d) return;
+            const isClean = d.status === "clean_optimized";
+            const explanation = currentIdeExplainLang === "hi" ? d.explanationHi : d.explanationEn;
+            const nextP = d.nextAdaptiveProblem || {};
+            if (d.failingLine > 0 && typeof editor !== "undefined" && editor && typeof editor.gotoLine === "function") {
+                editor.gotoLine(d.failingLine, 0, true);
+            }
+            box.innerHTML = `
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px;">
+                    <span style="padding:2px 9px; border-radius:999px; font-size:0.72rem; font-weight:800; background:${isClean ? "rgba(16,185,129,0.2)" : "rgba(239,68,68,0.2)"}; color:${isClean ? "#34d399" : "#fca5a5"};">${escIdeHtml(d.bugType)}</span>
+                    ${d.failingLine > 0 ? `<span style="padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800; background:rgba(255,107,53,0.22); color:#fdba74;">Line ${d.failingLine} Highlighted</span>` : ""}
+                    <span style="font-size:0.73rem; color:#94a3b8;">Weak Area: ${escIdeHtml(d.weakArea)}</span>
+                </div>
+                ${d.failingCode ? `<pre style="background:#020617; border-left:3px solid #ef4444; padding:6px 10px; border-radius:6px; color:#fca5a5; margin:0 0 6px; overflow-x:auto;">${d.failingLine}: ${escIdeHtml(d.failingCode)}</pre>` : ""}
+                <div style="color:#e2e8f0; margin-bottom:8px;">${escIdeHtml(explanation)}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                    ${!isClean && d.fixedCode ? `<button type="button" onclick="applyIdeAgentFix()" style="background:#10b981; color:#fff; border:none; border-radius:7px; padding:5px 11px; font-size:0.76rem; font-weight:700; cursor:pointer;">Apply Auto-Fix to Editor</button>` : ""}
+                    ${nextP.title ? `<button type="button" onclick="loadIdeAdaptiveProblem()" style="background:#ff6b35; color:#fff; border:none; border-radius:7px; padding:5px 11px; font-size:0.76rem; font-weight:700; cursor:pointer;">Load Next Adaptive Problem: ${escIdeHtml(nextP.title)}</button>` : ""}
+                </div>
+                ${nextP.prompt ? `<div style="font-size:0.78rem; color:#94a3b8;">Adaptive Focus (${escIdeHtml(nextP.difficulty || "Medium")}): ${escIdeHtml(nextP.prompt)}</div>` : ""}
+            `;
+        }
+
+        function applyIdeAgentFix() {
+            if (currentIdeDiagnosis && currentIdeDiagnosis.fixedCode && typeof editor !== "undefined" && editor) {
+                editor.setValue(currentIdeDiagnosis.fixedCode, -1);
+                runAgentDebugger(false, "");
+            }
+        }
+
+        function loadIdeAdaptiveProblem() {
+            const nextP = currentIdeDiagnosis && currentIdeDiagnosis.nextAdaptiveProblem;
+            if (!nextP || typeof editor === "undefined" || !editor) return;
+            const lang = langSelect.value || "python";
+            const starter = (nextP.starterCode && (nextP.starterCode[lang] || nextP.starterCode.python)) || "";
+            if (starter) editor.setValue(starter, -1);
+            terminalOutput.innerText = `Loaded Adaptive Practice Problem: ${nextP.title}\n${nextP.prompt}`;
+        }
+
+        async function runAgentDebugger(showBusy, forcedOutput) {
+            const box = document.getElementById("agentDebuggerBody");
+            if (showBusy && box) {
+                box.innerHTML = `<span style="color:#38bdf8;">Debugger Agent scanning syntax, tracebacks, and loop bounds...</span>`;
+            }
+            try {
+                const lang = langSelect.value || "python";
+                const code = editor.getValue();
+                const out = forcedOutput !== undefined ? forcedOutput : (terminalOutput.innerText || "");
+                const csrf = await getIdeCsrfToken();
+                const res = await fetch("/api/agents/debug-code", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+                    body: JSON.stringify({ language: lang, code: code, terminalOutput: out })
+                });
+                const data = await res.json();
+                if (data.success && data.diagnosis) {
+                    currentIdeDiagnosis = data.diagnosis;
+                    currentExtractedFix = data.diagnosis.fixedCode || null;
+                    renderIdeAgentDock(currentIdeDiagnosis);
+                }
+            } catch (err) {
+                if (box) box.innerHTML = `<span style="color:#fca5a5;">Debugger error: ${escIdeHtml(err.message)}</span>`;
+            }
         }
 
         // Initial setup
