@@ -5,8 +5,8 @@
     const FLAG_SVG = '<svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="4.67" y="0" fill="#FF9933"/><rect width="20" height="4.67" y="4.67" fill="#FFFFFF"/><rect width="20" height="4.67" y="9.33" fill="#138808"/><circle cx="10" cy="7" r="1.7" fill="none" stroke="#000080" stroke-width="0.6"/><circle cx="10" cy="7" r="0.45" fill="#000080"/></svg>';
 
     const TI_INDIA_LANGUAGES = [
-        { code: 'en', short: 'EN', native: 'English', english: 'English (India)', lines: ["India's First", "AI-Powered", "Learning", "Platform"] },
-        { code: 'hi', short: 'हि', native: 'हिन्दी', english: 'Hindi', lines: ["भारत का पहला", "AI-सञ्चालित", "लर्निंग", "प्लेटफ़ॉर्म"] },
+        { code: 'en', short: 'EN', native: 'English', english: 'English (India)', lines: ["AI-Powered", "Learning", "Platform", "for Bharat."] },
+        { code: 'hi', short: 'हि', native: 'हिन्दी', english: 'Hindi', lines: ["भारत के लिए", "AI-सञ्चालित", "लर्निंग", "प्लेटफ़ॉर्म।"] },
         { code: 'bn', short: 'বা', native: 'বাংলা', english: 'Bengali', lines: ["ভারতের প্রথম", "AI-চালিত", "লার্নিং", "প্ল্যাটফর্ম"] },
         { code: 'te', short: 'తె', native: 'తెలుగు', english: 'Telugu', lines: ["భారతదేశపు తొలి", "AI-ఆధారిత", "లెర్నింగ్", "ప్లాట్‌ఫాం"] },
         { code: 'mr', short: 'म', native: 'मराठी', english: 'Marathi', lines: ["भारताचा पहिला", "AI-आधारित", "लर्निंग", "प्लॅटफॉर्म"] },

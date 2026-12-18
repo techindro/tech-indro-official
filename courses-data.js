@@ -190,8 +190,8 @@ const coursesData = [
     },
     {
         "id": "amazon-hackon",
-        "title": "Amazon - HackOne (HackOn Campus)",
-        "description": "Conquer Amazon HackOn—the premier nationwide collegiate innovation hackathon by Amazon. Master scalable e-commerce microservices, GenAI customer experience, high-concurrency systems, and AWS Serverless architectures to earn direct SDE internship/FTE interview opportunities.",
+        "title": "Amazon Hack on",
+        "description": "Conquer Amazon Hack on—the premier nationwide collegiate innovation hackathon by Amazon. Master scalable e-commerce microservices, GenAI customer experience, high-concurrency systems, and AWS Serverless architectures to earn direct SDE internship/FTE interview opportunities.",
         "instructor": "Multilingual AI Hackathon Mentor",
         "duration": "3 Months",
         "perks": [
@@ -221,7 +221,7 @@ const coursesData = [
         ],
         "resources": [
             {
-                "title": "Amazon HackOn Portal (Unstop)",
+                "title": "Amazon Hack on Portal (Unstop)",
                 "url": "https://unstop.com/hackathons/amazon-hackon",
                 "type": "website"
             },

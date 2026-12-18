@@ -1861,39 +1861,107 @@ print(find_max_pair([4, 9, 2, 11]))</textarea>
             }
         }
 
+        let activeJivaAudio = null;
+
+        function stopActiveJivaVoice() {
+            if (activeJivaAudio) {
+                try {
+                    activeJivaAudio.pause();
+                    activeJivaAudio.currentTime = 0;
+                } catch (e) {}
+                activeJivaAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
         function toggleVoiceOutput() {
             voiceEnabled = !voiceEnabled;
             const btn = document.getElementById('voiceToggleBtn');
             const lbl = document.getElementById('voiceStatusLabel');
             if (voiceEnabled) {
                 btn.classList.add('active');
-                lbl.textContent = 'Voice: ON';
-                speakText("Voice output activated. JIVA is ready to evaluate your resume.");
+                lbl.textContent = 'Indian Female Voice: ON';
+                speakText("Namaste! Main JIVA hoon, Tech Indro AI HR. Your female Indian voice assistant is now active.");
             } else {
                 btn.classList.remove('active');
                 lbl.textContent = 'Voice: OFF';
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                stopActiveJivaVoice();
             }
         }
 
-        function speakText(text) {
-            if (!voiceEnabled || !('speechSynthesis' in window)) return;
+        function speakWithIndianFemaleBrowserVoice(cleanText) {
+            if (!('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.rate = 1.02;
-            utterance.pitch = 1.06;
-            const voices = window.speechSynthesis.getVoices();
-            const femaleOrder = ['neerja', 'heera', 'swara', 'veena', 'priya', 'raveena', 'aria', 'zira', 'samantha', 'victoria', 'female'];
-            let preferred = null;
-            for (const hint of femaleOrder) {
-                preferred = voices.find(v => v.lang.toLowerCase().includes('en') && v.name.toLowerCase().includes(hint));
-                if (preferred) break;
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = /[\u0900-\u097F]/.test(cleanText) ? 'hi-IN' : 'en-IN';
+            utterance.rate = 0.98;
+            utterance.pitch = 1.08;
+
+            const pickVoice = () => {
+                const voices = window.speechSynthesis.getVoices() || [];
+                const indianFemaleHints = ['neerja', 'heera', 'swara', 'veena', 'priya', 'raveena', 'kavya', 'lekha', 'kalpana', 'aditi', 'kajal'];
+                let chosen = voices.find(v => {
+                    const lang = (v.lang || '').toLowerCase();
+                    const name = (v.name || '').toLowerCase();
+                    return (lang.includes('en-in') || lang.includes('hi-in')) && indianFemaleHints.some(h => name.includes(h));
+                });
+                if (!chosen) {
+                    chosen = voices.find(v => (v.lang || '').toLowerCase().includes('en-in') && !/rishi|prabhat|madhur|male/i.test(v.name || ''));
+                }
+                if (!chosen) {
+                    chosen = voices.find(v => (v.lang || '').toLowerCase().includes('hi-in') && !/madhur|prabhat|male/i.test(v.name || ''));
+                }
+                if (!chosen) {
+                    const genericFemaleHints = ['aria', 'zira', 'samantha', 'victoria', 'female'];
+                    chosen = voices.find(v => (v.lang || '').toLowerCase().startsWith('en') && genericFemaleHints.some(h => (v.name || '').toLowerCase().includes(h)));
+                }
+                if (chosen) utterance.voice = chosen;
+                window.speechSynthesis.speak(utterance);
+            };
+
+            if ((window.speechSynthesis.getVoices() || []).length === 0) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.onvoiceschanged = null;
+                    pickVoice();
+                };
             }
-            if (!preferred) {
-                preferred = voices.find(v => v.lang.toLowerCase().includes('en-in')) || voices.find(v => v.lang.toLowerCase().includes('en'));
+            pickVoice();
+        }
+
+        async function speakText(text) {
+            const cleanText = String(text || '').replace(/[*_`#]/g, '').trim();
+            if (!voiceEnabled || !cleanText) return;
+            stopActiveJivaVoice();
+
+            try {
+                const langCode = /[\u0900-\u097F]/.test(cleanText) ? 'hi' : 'en';
+                const res = await fetch('/api/tts/sarvam', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: cleanText.slice(0, 1200),
+                        language: langCode,
+                        speaker: 'priya',
+                        pace: 1.0
+                    }),
+                    signal: AbortSignal.timeout(10000)
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.audio && voiceEnabled) {
+                        const audio = new Audio('data:audio/wav;base64,' + data.audio);
+                        activeJivaAudio = audio;
+                        await audio.play();
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            if (voiceEnabled) {
+                speakWithIndianFemaleBrowserVoice(cleanText);
             }
-            if (preferred) utterance.voice = preferred;
-            window.speechSynthesis.speak(utterance);
         }
 
         // Modern Toast Notification Utility
