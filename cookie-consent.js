@@ -629,8 +629,7 @@
     }
 
     function showFloatingTrigger() {
-        if (!triggerBtnEl) buildFloatingTrigger();
-        if (triggerBtnEl) triggerBtnEl.style.display = 'flex';
+        // Persistent floating cookie icon intentionally disabled; use footer "Cookie Preferences" link instead.
     }
 
     function hideFloatingTrigger() {
@@ -843,7 +842,7 @@
         if (bannerEl) {
             bannerEl.classList.remove('ti-cookie-show');
         }
-        showFloatingTrigger();
+        hideFloatingTrigger();
     }
 
     // Public API
@@ -960,19 +959,15 @@
     function init() {
         injectStyles();
         buildModal();
-        buildFloatingTrigger();
 
         // Check if user has previously answered
         const existingConsent = loadSavedConsent();
         if (!existingConsent) {
-            hideFloatingTrigger();
             buildBanner();
             // Give 1 second delay so page loads cleanly before presenting banner
             setTimeout(() => {
                 showBanner();
             }, 1000);
-        } else {
-            showFloatingTrigger();
         }
 
         // Attach click listener for any links like <a href="#cookie-preferences"> or class .btn-cookie-preferences

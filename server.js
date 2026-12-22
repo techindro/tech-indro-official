@@ -2608,7 +2608,7 @@ const CURATED_HIGH_PACKAGE_SEED = [
         salary: 'Funded Research Fellowship',
         url: 'https://www.isro.gov.in/Careers.html',
         source: 'curated',
-        snippet: 'Research track in computer vision for remote sensing, real-time RTOS telemetry, and orbital control algorithms (GATE/ISRO aligned).',
+        snippet: 'Research track in computer vision for remote sensing, real-time RTOS telemetry, and orbital control algorithms (Core CS & Systems aligned).',
         type: 'Research Internship (MS/PhD)',
         opportunityType: 'research-internship',
         companyTier: 'research-institutes',
@@ -8232,21 +8232,21 @@ function buildTrackRoadmap(track, dailyHours = 4) {
             { day: 7, focus: 'Timed Assessment & Startup Applications', dsa: '90-Minute Mixed Product Company Contest', build: 'Polish Portfolio Case Studies & Auto-Match Top 5 Roles', core: 'Weak-Topic Spaced Repetition Flashcard Review' }
         ],
         'gate-isro': [
-            { day: 1, focus: 'Algorithms & Asymptotic Analysis', dsa: 'Master Theorem, Recurrence Trees & Sorting Lower Bounds', build: 'Visualize Time Complexity Curves in ISRO Space Lab', core: 'GATE/ISRO 15 PYQs: Recurrences & Graph Traversals' },
-            { day: 2, focus: 'Operating Systems: Process & Scheduling', dsa: 'Priority Queue & CPU Scheduling Simulation in Python', build: 'Simulate Semaphores & Deadlock Detection Matrix', core: 'GATE/ISRO 20 PYQs: Page Replacement & Bankers Algo' },
-            { day: 3, focus: 'DBMS: Normalization & Concurrency Control', dsa: 'B+ Tree Key Split Trace & Indexing Practice', build: 'Model 3NF/BCNF Schema & Conflict Serializability Graph', core: 'GATE/ISRO 18 PYQs: SQL Joins, B-Trees & 2PL' },
-            { day: 4, focus: 'Computer Networks & Protocol Math', dsa: 'CRC Checksum & Sliding Window Throughput Calculator', build: 'Subnetting & Routing Table Simulator', core: 'GATE/ISRO 18 PYQs: TCP Congestion, IPv4 & ARP' },
-            { day: 5, focus: 'COA, Pipelining & Digital Logic', dsa: 'Cache Mapping (Direct/Set-Associative) Hit-Ratio Script', build: 'Pipeline Hazard Detector & Stall Cycle Counter', core: 'GATE/ISRO 15 PYQs: K-Maps, FSM & Cache Memory' },
-            { day: 6, focus: 'TOC & Compiler Design Fundamentals', dsa: 'NFA to DFA Subset Construction Script', build: 'Compute FIRST/FOLLOW & LL(1) Parsing Table', core: 'GATE/ISRO 15 PYQs: Regular Expressions & Undecidability' },
-            { day: 7, focus: 'Full-Length Subject Mock & Mistake Audit', dsa: 'Discrete Math Combinatorics & Graph Theory Drill', build: 'Export Tricky Questions to 3D Flashcards', core: 'ISRO Scientist-SC & GATE 65-Question Timed Test' }
+            { day: 1, focus: 'Algorithms & Asymptotic Analysis', dsa: 'Master Theorem, Recurrence Trees & Sorting Lower Bounds', build: 'Visualize Time Complexity Curves in Space & Systems Lab', core: 'Core CS 15 Drills: Recurrences & Graph Traversals' },
+            { day: 2, focus: 'Operating Systems: Process & Scheduling', dsa: 'Priority Queue & CPU Scheduling Simulation in Python', build: 'Simulate Semaphores & Deadlock Detection Matrix', core: 'Core CS 20 Drills: Page Replacement & Bankers Algo' },
+            { day: 3, focus: 'DBMS: Normalization & Concurrency Control', dsa: 'B+ Tree Key Split Trace & Indexing Practice', build: 'Model 3NF/BCNF Schema & Conflict Serializability Graph', core: 'Core CS 18 Drills: SQL Joins, B-Trees & 2PL' },
+            { day: 4, focus: 'Computer Networks & Protocol Math', dsa: 'CRC Checksum & Sliding Window Throughput Calculator', build: 'Subnetting & Routing Table Simulator', core: 'Core CS 18 Drills: TCP Congestion, IPv4 & ARP' },
+            { day: 5, focus: 'COA, Pipelining & Digital Logic', dsa: 'Cache Mapping (Direct/Set-Associative) Hit-Ratio Script', build: 'Pipeline Hazard Detector & Stall Cycle Counter', core: 'Core CS 15 Drills: K-Maps, FSM & Cache Memory' },
+            { day: 6, focus: 'TOC & Compiler Design Fundamentals', dsa: 'NFA to DFA Subset Construction Script', build: 'Compute FIRST/FOLLOW & LL(1) Parsing Table', core: 'Core CS 15 Drills: Regular Expressions & Undecidability' },
+            { day: 7, focus: 'Full-Length Subject Mock & Mistake Audit', dsa: 'Discrete Math Combinatorics & Graph Theory Drill', build: 'Export Tricky Questions to 3D Flashcards', core: 'Core CS & Engineering 65-Question Timed Test' }
         ],
         dual: [
-            { day: 1, focus: 'DSA Hashing + GATE Algorithms PYQs', dsa: 'Two Sum + Group Anagrams (Placement)', build: 'Build Typed API Validator Service', core: 'GATE/ISRO 10 PYQs: Asymptotics & Greedy Proofs' },
-            { day: 2, focus: 'OS Concurrency + High-Throughput Backend', dsa: 'Producer-Consumer & LRU Cache Implementation', build: 'Add Redis Worker Queue to Backend Project', core: 'GATE/ISRO 12 PYQs: Threads, Mutex & Virtual Memory' },
-            { day: 3, focus: 'DBMS Internals + SQL Product Engineering', dsa: 'Window Functions & Subquery Optimization', build: 'Add Indexed PostgreSQL Analytics Schema', core: 'GATE/ISRO 12 PYQs: B+ Trees & ACID Isolation' },
-            { day: 4, focus: 'Computer Networks + Distributed System Design', dsa: 'Graph Shortest Path (Dijkstra) & Topological Sort', build: 'Design Real-Time Notification Architecture', core: 'GATE/ISRO 12 PYQs: TCP Windowing & Subnetting' },
-            { day: 5, focus: 'Dynamic Programming + AI Feature Build', dsa: '0/1 Knapsack & Edit Distance', build: 'Integrate LLM Code Debugger Helper in Project', core: 'ISRO Scientist Technical Core Revision + Flashcards' },
-            { day: 6, focus: 'COA/TOC Rapid Sprint + Jiva HR Mock', dsa: 'Stack & Tree Serialization', build: 'Run Jiva AI HR Resume Screening & System Design Check', core: 'GATE/ISRO 15 PYQs: Cache Hit Rate & Automata' },
+            { day: 1, focus: 'DSA Hashing + Core Algorithms Practice', dsa: 'Two Sum + Group Anagrams (Placement)', build: 'Build Typed API Validator Service', core: 'Core CS 10 Drills: Asymptotics & Greedy Proofs' },
+            { day: 2, focus: 'OS Concurrency + High-Throughput Backend', dsa: 'Producer-Consumer & LRU Cache Implementation', build: 'Add Redis Worker Queue to Backend Project', core: 'Core CS 12 Drills: Threads, Mutex & Virtual Memory' },
+            { day: 3, focus: 'DBMS Internals + SQL Product Engineering', dsa: 'Window Functions & Subquery Optimization', build: 'Add Indexed PostgreSQL Analytics Schema', core: 'Core CS 12 Drills: B+ Trees & ACID Isolation' },
+            { day: 4, focus: 'Computer Networks + Distributed System Design', dsa: 'Graph Shortest Path (Dijkstra) & Topological Sort', build: 'Design Real-Time Notification Architecture', core: 'Core CS 12 Drills: TCP Windowing & Subnetting' },
+            { day: 5, focus: 'Dynamic Programming + AI Feature Build', dsa: '0/1 Knapsack & Edit Distance', build: 'Integrate LLM Code Debugger Helper in Project', core: 'Systems & Technical Core Revision + Flashcards' },
+            { day: 6, focus: 'COA/TOC Rapid Sprint + Jiva HR Mock', dsa: 'Stack & Tree Serialization', build: 'Run Jiva AI HR Resume Screening & System Design Check', core: 'Core CS 15 Drills: Cache Hit Rate & Automata' },
             { day: 7, focus: 'Combined Assessment & Job Auto-Match Sprint', dsa: 'Timed 2-Problem Product Interview Drill', build: 'Run Auto-Match Agent on 3 Target 12-40 LPA Roles', core: 'Weekly Error Log Review & 3D Spaced Repetition' }
         ]
     };
@@ -8279,7 +8279,7 @@ function buildTrackRoadmap(track, dailyHours = 4) {
         tasks.push({
             id: `rm_${normTrack}_d${item.day}_core`,
             day: item.day,
-            category: normTrack === 'placement' ? 'System Design & CS Core' : 'Core CS & GATE/ISRO PYQs',
+            category: normTrack === 'placement' ? 'System Design & CS Core' : 'Core CS & Architecture Drills',
             title: item.core,
             minutes: coreMin,
             done: false,
@@ -8293,7 +8293,7 @@ function buildTrackRoadmap(track, dailyHours = 4) {
         tasks,
         agentLog: [
             `Initialized 7-day execution sprint for ${normTrack.toUpperCase()} (${hrs}h/day budget)`,
-            'Balanced DSA drills, Full-Stack/AI builds, and Core CS / GATE-ISRO PYQs'
+            'Balanced DSA drills, Full-Stack/AI builds, and Core CS & System Design practice'
         ]
     };
 }
@@ -8371,7 +8371,7 @@ app.post('/api/agents/roadmap/rebalance', (req, res) => {
         const agentLog = [
             `Detected missed Day ${targetMissedDay} (${displaced.length} pending tasks)`,
             `Compressed task blocks by 25% and redistributed ${shiftedCount} critical tasks across Days ${targetMissedDay + 1}-7 within ${hrs}h/day cap`,
-            'Preserved all high-yield GATE/ISRO PYQs and product DSA interview tasks'
+            'Preserved all high-yield Core CS drills and product DSA interview tasks'
         ];
 
         const authUser = optionalAuth(req);

@@ -14,8 +14,8 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
-            background: #ffffff;
-            color: #111827;
+            background: #F6F6EF;
+            color: #4A4A45;
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
         }
@@ -26,27 +26,27 @@
             max-width: 1240px;
             margin: 0 auto;
             padding: 14px 24px;
-            border-bottom: 1px solid #e2e8f0;
-            background: #ffffff;
+            border-bottom: 1px solid #E5E5DC;
+            background: #F6F6EF;
         }
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
             text-decoration: none;
-            color: #000000;
+            color: #111111;
             font-weight: 400;
             font-size: 1.6rem;
             letter-spacing: 1px;
         }
         .brand img { width: 32px; height: 32px; border-radius: 8px; }
         .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; flex-wrap: wrap; }
-        .nav-links a { text-decoration: none; color: #4B5563; font-weight: 600; padding: 6px 10px; border-radius: 0; position: relative; transition: color 0.2s; }
-        .nav-links a:not(.nav-login)::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2.5px; background: #EA5823; transform: scaleX(0); transition: transform 0.2s ease; border-radius: 2px; }
+        .nav-links a { text-decoration: none; color: #111111; font-weight: 600; padding: 6px 10px; border-radius: 0; position: relative; transition: color 0.2s; }
+        .nav-links a:not(.nav-login)::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2.5px; background: #FF6600; transform: scaleX(0); transition: transform 0.2s ease; border-radius: 2px; }
         .nav-links a:not(.nav-login):hover::after, .nav-links a:not(.nav-login).active::after { transform: scaleX(1); }
-        .nav-links a:not(.nav-login):hover, .nav-links a:not(.nav-login).active { color: #EA5823; }
-        .nav-links a.active-pill { background: #EA5823; color: #ffffff; padding: 7px 14px; }
-        .nav-login { background: #EA5823; color: #ffffff !important; padding: 8px 18px !important; border-radius: 10px !important; font-weight: 700 !important; }
+        .nav-links a:not(.nav-login):hover, .nav-links a:not(.nav-login).active { color: #FF6600; }
+        .nav-links a.active-pill { background: #FF6600; color: #ffffff; padding: 7px 14px; }
+        .nav-login { background: #FF6600; color: #ffffff !important; padding: 8px 18px !important; border-radius: 10px !important; font-weight: 700 !important; }
         .about-hero {
             max-width: 820px;
             margin: 40px auto 28px;
@@ -55,7 +55,7 @@
         }
         .about-badge {
             display: inline-block;
-            background: #EA5823;
+            background: #FF6600;
             color: #ffffff;
             padding: 6px 16px;
             border-radius: 999px;
@@ -64,25 +64,25 @@
             letter-spacing: 0.06em;
             margin-bottom: 18px;
         }
-        .about-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 24px; font-weight: 800; line-height: 1.18; color: #111827; }
-        .vision-title { font-size: 1.35rem; font-weight: 800; margin: 20px 0 10px; color: #111827; }
-        .vision-text { color: #4B5563; font-size: 1.02rem; line-height: 1.7; max-width: 680px; margin: 0 auto 22px; }
+        .about-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 24px; font-weight: 800; line-height: 1.18; color: #111111; }
+        .vision-title { font-size: 1.35rem; font-weight: 800; margin: 20px 0 10px; color: #111111; }
+        .vision-text { color: #4A4A45; font-size: 1.02rem; line-height: 1.7; max-width: 680px; margin: 0 auto 22px; }
         .stats-pill {
             display: inline-flex;
             align-items: center;
             gap: 14px;
             flex-wrap: wrap;
             justify-content: center;
-            background: #fff7ed;
-            border: 1px solid #fed7aa;
+            background: #FFFFFF;
+            border: 1px solid #E5E5DC;
             padding: 10px 22px;
             border-radius: 999px;
             font-size: 13px;
             font-weight: 700;
-            color: #EA5823;
+            color: #FF6600;
         }
         .domains-wrap { max-width: 960px; margin: 36px auto; padding: 0 24px; }
-        .domains-label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #EA5823; margin-bottom: 16px; text-transform: uppercase; }
+        .domains-label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #FF6600; margin-bottom: 16px; text-transform: uppercase; }
         .domains-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -93,56 +93,56 @@
             .nav-links { display: none; }
         }
         .domain-card {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #FFFFFF;
+            border: 1px solid #E5E5DC;
             border-radius: 16px;
             padding: 22px;
-            box-shadow: 0 4px 16px rgba(17, 24, 39, 0.03);
+            box-shadow: 0 4px 16px rgba(17, 17, 17, 0.03);
         }
         .domain-icon {
             width: 36px; height: 36px;
             border-radius: 10px;
-            background: #FFF0E6;
-            color: #EA5823;
+            background: rgba(255, 102, 0, 0.12);
+            color: #FF6600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
         }
-        .domain-card h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #111827; }
-        .domain-card p { margin: 0; font-size: 0.92rem; color: #4B5563; line-height: 1.55; }
+        .domain-card h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #111111; }
+        .domain-card p { margin: 0; font-size: 0.92rem; color: #4A4A45; line-height: 1.55; }
         .founder-wrap { max-width: 960px; margin: 28px auto 52px; padding: 0 24px; }
         .founder-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-left: 4px solid #EA5823;
+            background: #FFFFFF;
+            border: 1px solid #E5E5DC;
+            border-left: 4px solid #FF6600;
             border-radius: 16px;
             padding: 26px 28px;
-            box-shadow: 0 6px 20px rgba(17, 24, 39, 0.03);
+            box-shadow: 0 6px 20px rgba(17, 17, 17, 0.03);
         }
         .founder-box blockquote {
             margin: 0 0 16px;
             font-size: 1.08rem;
             font-weight: 600;
             font-style: italic;
-            color: #1F2937;
+            color: #111111;
             line-height: 1.6;
         }
         .founder-meta { display: flex; align-items: center; gap: 12px; }
-        .founder-meta img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid #EA5823; }
-        .founder-name { font-weight: 800; font-size: 14px; color: #111827; }
-        .founder-role { font-size: 12px; color: #EA5823; font-weight: 600; }
+        .founder-meta img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1.5px solid #FF6600; }
+        .founder-name { font-weight: 800; font-size: 14px; color: #111111; }
+        .founder-role { font-size: 12px; color: #FF6600; font-weight: 600; }
         .about-footer {
             max-width: 1120px;
             margin: 0 auto;
             padding: 20px 24px 36px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #E5E5DC;
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
             font-size: 13px;
-            color: #6B7280;
+            color: #4A4A45;
         }
     </style>
 </head>
@@ -165,7 +165,7 @@
 
     <section class="about-hero">
         <div class="about-badge">ABOUT TECH INDRO</div>
-        <h1>Tech Indro – Ek Sapna, Ek Soch, Ek Future</h1>
+        <h1>Tech Indro – Ek Sapna, Ek Soch, <span style="color: #FF6600;">Ek Future</span></h1>
         <img src="assets/about-cycle-riders.jpg" alt="Tech Indro Students Cycling Together" style="width:100%;max-width:340px;height:auto;display:block;margin:8px auto 18px;mix-blend-mode:multiply;filter:brightness(1.12) contrast(1.08);">
         <h2 class="vision-title">Vision</h2>
         <p class="vision-text">Tech Indro is a mission-driven initiative to educate and empower students in emerging technologies, promoting early-age Student-preneurship and bridging the gap between learning and real-world innovation.</p>

@@ -13,8 +13,8 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
-            background: #ffffff;
-            color: #0f172a;
+            background: #F6F6EF;
+            color: #4A4A45;
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
         }
@@ -26,8 +26,8 @@
             min-height: 82px;
             margin: 0 auto;
             padding: 14px 24px;
-            border-bottom: 1px solid #e2e8f0;
-            background: #ffffff;
+            border-bottom: 1px solid #E5E5DC;
+            background: #F6F6EF;
         }
         .brand {
             display: flex;
@@ -35,21 +35,21 @@
             gap: 15px;
             height: 55px;
             text-decoration: none;
-            color: #000000;
+            color: #111111;
             font-weight: 400;
             font-size: 1.6rem;
             letter-spacing: 1px;
         }
         .brand img { height: 100%; width: auto; border-radius: 14px; object-fit: contain; }
         .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
-        .nav-links a { text-decoration: none; color: #475569; font-weight: 600; padding: 6px 4px; position: relative; transition: color 0.2s; }
-        .nav-links a:not(.nav-login)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #EA5823; transform: scaleX(0); transition: transform 0.2s ease; border-radius: 2px; }
+        .nav-links a { text-decoration: none; color: #111111; font-weight: 600; padding: 6px 4px; position: relative; transition: color 0.2s; }
+        .nav-links a:not(.nav-login)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #FF6600; transform: scaleX(0); transition: transform 0.2s ease; border-radius: 2px; }
         .nav-links a:not(.nav-login):hover::after, .nav-links a.active::after { transform: scaleX(1); }
-        .nav-links a.active, .nav-links a:not(.nav-login):hover { color: #EA5823; font-weight: 700; }
-        .nav-login { background: #EA5823; color: #ffffff !important; padding: 8px 18px; border-radius: 999px; font-weight: 700 !important; }
+        .nav-links a.active, .nav-links a:not(.nav-login):hover { color: #FF6600; font-weight: 700; }
+        .nav-login { background: #FF6600; color: #ffffff !important; padding: 8px 18px; border-radius: 999px; font-weight: 700 !important; }
         .lib-hero {
             position: relative;
-            background: linear-gradient(120deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.62)),
+            background: linear-gradient(120deg, rgba(17, 17, 17, 0.78), rgba(17, 17, 17, 0.62)),
                         url('assets/library-bg.jpg') center/cover no-repeat;
             padding: 64px 24px 110px;
             text-align: center;
@@ -57,7 +57,7 @@
         }
         .lib-badge {
             display: inline-block;
-            background: #EA5823;
+            background: #FF6600;
             color: #ffffff;
             padding: 6px 16px;
             border-radius: 999px;
@@ -66,14 +66,15 @@
             letter-spacing: 0.06em;
             margin-bottom: 14px;
         }
-        .lib-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 10px; font-weight: 800; }
-        .lib-hero p { color: #e2e8f0; max-width: 600px; margin: 0 auto 24px; line-height: 1.6; }
+        .lib-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 10px; font-weight: 800; color: #ffffff; }
+        .lib-hero p { color: #E5E5DC; max-width: 600px; margin: 0 auto 24px; line-height: 1.6; }
         .search-wrap {
             display: flex;
             gap: 8px;
             max-width: 620px;
             margin: 0 auto 16px;
-            background: #ffffff;
+            background: #FFFFFF;
+            border: 1px solid #E5E5DC;
             padding: 6px;
             border-radius: 999px;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
@@ -86,11 +87,11 @@
             background: transparent;
             font-size: 0.98rem;
             font-family: inherit;
-            color: #0f172a;
+            color: #111111;
         }
         .search-wrap input:focus { outline: none; }
         .search-wrap button {
-            background: #EA5823;
+            background: #FF6600;
             color: #ffffff;
             border: none;
             border-radius: 999px;
@@ -98,11 +99,11 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .hero-stats { font-size: 13px; color: #e2e8f0; font-weight: 600; margin-bottom: 18px; }
+        .hero-stats { font-size: 13px; color: #E5E5DC; font-weight: 600; margin-bottom: 18px; }
         .tabs {
             display: inline-flex;
             gap: 6px;
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(17, 17, 17, 0.65);
             padding: 5px;
             border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -115,9 +116,9 @@
             font-size: 13px;
             cursor: pointer;
             background: transparent;
-            color: #cbd5e1;
+            color: #E5E5DC;
         }
-        .tab-btn.active { background: #EA5823; color: #ffffff; }
+        .tab-btn.active { background: #FF6600; color: #ffffff; }
         .curated-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -133,11 +134,11 @@
             .nav-links { display: none; }
         }
         .curated-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: #FFFFFF;
+            border: 1px solid #E5E5DC;
             border-radius: 18px;
             padding: 22px;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 14px 32px rgba(17, 17, 17, 0.06);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -145,25 +146,26 @@
         .curated-icon {
             width: 38px; height: 38px;
             border-radius: 10px;
-            background: #fff7ed;
-            color: #EA5823;
+            background: rgba(255, 102, 0, 0.12);
+            color: #FF6600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
-        .curated-card h3 { margin: 0; font-size: 1.08rem; font-weight: 800; }
-        .curated-card p { margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.5; flex: 1; }
+        .curated-card h3 { margin: 0; font-size: 1.08rem; font-weight: 800; color: #111111; }
+        .curated-card p { margin: 0; font-size: 0.88rem; color: #4A4A45; line-height: 1.5; flex: 1; }
         .curated-pill {
             align-self: flex-start;
             font-size: 11px;
             font-weight: 700;
-            background: #f1f5f9;
-            color: #475569;
+            background: #F6F6EF;
+            border: 1px solid #E5E5DC;
+            color: #FF6600;
             padding: 4px 10px;
             border-radius: 999px;
         }
         .curated-btn {
-            background: #EA5823;
+            background: #FF6600;
             color: #ffffff;
             border: none;
             border-radius: 999px;
@@ -172,7 +174,7 @@
             font-size: 13px;
             cursor: pointer;
         }
-        .curated-btn:hover { background: #c2410c; }
+        .curated-btn:hover { background: #e55c00; }
         .results-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -182,26 +184,26 @@
             padding: 0 24px;
         }
         .item-card {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            background: #FFFFFF;
+            border: 1.5px solid #E5E5DC;
             border-radius: 16px;
             padding: 18px;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            box-shadow: 0 4px 16px rgba(17, 17, 17, 0.04);
             transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         }
-        .item-card:hover { transform: translateY(-3px); border-color: #EA5823; box-shadow: 0 12px 28px rgba(234, 88, 35, 0.12); }
-        .book-cover { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #f1f5f9; }
-        .item-title { font-weight: 700; font-size: 0.98rem; line-height: 1.4; }
-        .item-meta { font-size: 0.84rem; color: #64748b; flex: 1; }
+        .item-card:hover { transform: translateY(-3px); border-color: #FF6600; box-shadow: 0 12px 28px rgba(255, 102, 0, 0.12); }
+        .book-cover { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; background: #F6F6EF; }
+        .item-title { font-weight: 700; font-size: 0.98rem; line-height: 1.4; color: #111111; }
+        .item-meta { font-size: 0.84rem; color: #4A4A45; flex: 1; }
         .read-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            background: #EA5823;
+            background: #FF6600;
             color: #ffffff;
             border: none;
             padding: 10px 16px;
@@ -211,7 +213,7 @@
             text-decoration: none;
             transition: background 0.15s ease;
         }
-        .read-btn:hover { background: #c2410c; color: #ffffff; }
+        .read-btn:hover { background: #e55c00; color: #ffffff; }
     </style>
 </head>
 <body>
@@ -291,7 +293,7 @@
         async function searchLibrary() {
             const q = (document.getElementById('libQuery').value || 'Python').trim();
             const grid = document.getElementById('libResults');
-            grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Searching open-access catalog...</p>';
+            grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#4A4A45;">Searching open-access catalog...</p>';
 
             try {
                 if (currentTab === 'books') {
@@ -299,7 +301,7 @@
                     const data = await res.json();
                     const docs = data.docs || [];
                     if (!docs.length) {
-                        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">No free books found. Try another keyword.</p>';
+                        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#4A4A45;">No free books found. Try another keyword.</p>';
                         return;
                     }
                     grid.innerHTML = docs.map(b => {
@@ -320,14 +322,14 @@
                     const data = await res.json();
                     const works = data.results || [];
                     if (!works.length) {
-                        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">No open-access papers found.</p>';
+                        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#4A4A45;">No open-access papers found.</p>';
                         return;
                     }
                     grid.innerHTML = works.map(w => {
                         const pdfUrl = (w.open_access && w.open_access.oa_url) || w.doi || w.id;
                         return `
                             <div class="item-card">
-                                <div style="font-size:11px;font-weight:700;color:#EA5823;background:#fff7ed;padding:4px 10px;border-radius:999px;align-self:flex-start;">OPEN-ACCESS PAPER</div>
+                                <div style="font-size:11px;font-weight:700;color:#FF6600;background:#F6F6EF;border:1px solid #E5E5DC;padding:4px 10px;border-radius:999px;align-self:flex-start;">OPEN-ACCESS PAPER</div>
                                 <div class="item-title">${w.title || 'Untitled Paper'}</div>
                                 <div class="item-meta">Published: ${w.publication_year || 'N/A'} &middot; Citations: ${w.cited_by_count || 0}</div>
                                 <a class="read-btn" href="${pdfUrl}" target="_blank" rel="noopener">Read Research Paper</a>
