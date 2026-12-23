@@ -9,6 +9,7 @@
     "test:mcp": "node scripts/test-mcp.mjs",
     "rag": "python rag_service.py",
     "db:migrate": "node scripts/migrate-to-postgres.js",
+    "db:backup": "node scripts/backup-db.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

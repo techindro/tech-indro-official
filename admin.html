@@ -236,6 +236,16 @@
                 <div class="field"><label>Short Description</label><textarea id="cDesc" rows="2" placeholder="What students will build..."></textarea></div>
                 <button class="btn-primary" onclick="addCourse()">Publish Course</button>
                 <div id="adminMsg" style="margin-top:10px;font-size:13px;font-weight:600;color:#059669;"></div>
+
+                <hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;">
+                <h2 style="margin-bottom:8px;">Database Backup &amp; Recovery</h2>
+                <p style="font-size:13px;color:#475569;margin:0 0 12px;line-height:1.5;">Download full snapshots of users, certificates, courses &amp; jobs, or save rotated local backups.</p>
+                <div id="backupStatusText" style="font-size:12.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:12px;">Checking backup status...</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <a href="/api/admin/backup/export?format=json" class="btn-primary" style="width:auto;padding:9px 14px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;">Download JSON</a>
+                    <a href="/api/admin/backup/export?format=sql" class="btn-primary" style="width:auto;padding:9px 14px;font-size:13px;background:#ffffff;color:#EA5823;border:1.5px solid #EA5823;text-decoration:none;display:inline-flex;align-items:center;">Download SQL</a>
+                    <button type="button" onclick="triggerLocalBackup()" style="padding:9px 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:13px;font-weight:700;cursor:pointer;">Save Snapshot</button>
+                </div>
             </div>
 
             <div class="card">
@@ -253,6 +263,7 @@
         </div>
     </main>
 
+    <script src="api-client.js"></script>
     <script>
         if (window.lucide) lucide.createIcons();
         let allCourses = [];
@@ -345,7 +356,49 @@
             loadCourses();
         }
 
+        async function loadBackupStatus() {
+            const box = document.getElementById('backupStatusText');
+            try {
+                const res = await fetch('/api/admin/backup/status', { credentials: 'include' });
+                if (res.status === 401 || res.status === 403) {
+                    box.innerHTML = 'Admin sign-in required for database backup downloads. <a href="login.html" style="color:#EA5823;font-weight:700;">Sign in as Admin</a>';
+                    return;
+                }
+                const data = await res.json();
+                if (!data.success) { box.textContent = 'Could not read backup status.'; return; }
+                const st = data.storageStatus || {};
+                const dbType = st.postgresConnected ? 'PostgreSQL Connected' : st.mongoConnected ? 'MongoDB Connected' : 'Local JSON Fallback';
+                const warn = st.ephemeralServerlessFilesystem && !st.persistentCloudDbConfigured
+                    ? ' (Warning: ephemeral /tmp storage — set DATABASE_URL or MONGODB_URI)'
+                    : '';
+                box.textContent = `${dbType}${warn} • Users: ${data.counts?.users || 0} • Certs: ${data.counts?.certificates || 0} • Snapshots: ${(data.recentBackups || []).length}`;
+            } catch {
+                box.textContent = 'Backup status check failed.';
+            }
+        }
+
+        async function triggerLocalBackup() {
+            const box = document.getElementById('backupStatusText');
+            try {
+                const csrf = window.TechIndroAuth ? await window.TechIndroAuth.ensureCsrfToken() : '';
+                const res = await fetch('/api/admin/backup/create', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) }
+                });
+                const d = await res.json();
+                if (d.success) {
+                    box.textContent = `Saved: ${(d.files || []).join(', ')} (${d.counts?.users || 0} users)`;
+                } else {
+                    box.textContent = d.error || 'Admin sign-in required to save snapshot.';
+                }
+            } catch {
+                box.textContent = 'Failed to create snapshot.';
+            }
+        }
+
         loadCourses();
+        loadBackupStatus();
     </script>
 </body>
 </html>

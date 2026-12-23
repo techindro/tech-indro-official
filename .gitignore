@@ -38,7 +38,8 @@ build/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
-.vercel/
+.vercel
+backups//
 .env*
 
 # Python
@@ -48,3 +49,4 @@ __pycache__/
 venv/
 .env/
 .vercel
+backups/

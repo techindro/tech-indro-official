@@ -20,6 +20,7 @@ const redisClient = require('./src/services/redisClient');
 const kafkaClient = require('./src/services/kafkaClient');
 const emailService = require('./src/services/email');
 const mcpOutreach = require('./src/services/mcp-outreach');
+const backupService = require('./src/services/backup');
 kafkaClient.startConsumer().catch(err => console.warn('[Kafka] Background consumer start error:', err.message));
 
 // Tech Indro FastAPI + LangChain RAG Microservice Configuration
@@ -1807,6 +1808,67 @@ app.post('/api/admin/courses', requireAuth, requireRole('admin'), (req, res) => 
         res.status(500).json({ error: "Failed to publish course" });
     }
 });
+
+// 4. Admin Database Backup & Disaster Recovery (RBAC Enforced)
+app.get('/api/admin/backup/status', requireAuth, requireRole('admin'), async (req, res) => {
+    try {
+        const snapshot = await backupService.collectDatabaseSnapshot({ includeSecrets: false });
+        const backups = backupService.listLocalBackups();
+        return res.json({
+            success: true,
+            storageStatus: snapshot.storageStatus,
+            counts: snapshot.counts,
+            recentBackups: backups.slice(0, 10)
+        });
+    } catch (err) {
+        return res.status(500).json({ success: false, error: 'Failed to inspect backup status.' });
+    }
+});
+
+app.get('/api/admin/backup/export', requireAuth, requireRole('admin'), async (req, res) => {
+    try {
+        const format = String(req.query.format || 'json').toLowerCase() === 'sql' ? 'sql' : 'json';
+        const snapshot = await backupService.collectDatabaseSnapshot({ includeSecrets: false });
+        const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+        if (format === 'sql') {
+            const sql = backupService.generateSqlDump(snapshot);
+            res.setHeader('Content-Type', 'application/sql; charset=utf-8');
+            res.setHeader('Content-Disposition', `attachment; filename="techindro-backup-${stamp}.sql"`);
+            return res.send(sql);
+        }
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Content-Disposition', `attachment; filename="techindro-backup-${stamp}.json"`);
+        return res.send(JSON.stringify(snapshot, null, 2));
+    } catch (err) {
+        return res.status(500).json({ success: false, error: 'Failed to generate database export.' });
+    }
+});
+
+app.post('/api/admin/backup/create', requireAuth, requireRole('admin'), async (req, res) => {
+    try {
+        const result = await backupService.writeLocalBackupSnapshot({
+            reason: 'admin',
+            includeSecrets: true,
+            maxKeep: 15
+        });
+        return res.json(result);
+    } catch (err) {
+        return res.status(500).json({ success: false, error: 'Failed to write backup snapshot.' });
+    }
+});
+
+// Automated periodic local DB backup every 6 hours (active when not on read-only serverless)
+if (!process.env.VERCEL && (!cluster.isPrimary || os.cpus().length === 1)) {
+    const runScheduledBackup = () => {
+        backupService.writeLocalBackupSnapshot({ reason: 'auto', includeSecrets: true, maxKeep: 15 })
+            .then(r => console.log(`[Backup] Auto-snapshot saved (${r.counts.users} users): ${r.files[0]}`))
+            .catch(err => console.warn('[Backup] Auto-snapshot skipped:', err.message));
+    };
+    setTimeout(() => {
+        if (backupService.listLocalBackups().length === 0) runScheduledBackup();
+    }, 8000).unref();
+    setInterval(runScheduledBackup, 6 * 60 * 60 * 1000).unref();
+}
 
 // ============================================================================
 // AUTOMATED TECH JOB FETCHING SERVICE (Adzuna)
