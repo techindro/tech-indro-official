@@ -8,6 +8,15 @@ import { z } from 'zod';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+const {
+    buildColdEmail,
+    buildLinkedInReferral,
+    buildPresentationDeck,
+    buildOutreachPlaybook
+} = require('../src/services/mcp-outreach.js');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -185,6 +194,65 @@ server.tool(
             }]
         };
     }
+);
+
+// Tool 5: draft_cold_email
+server.tool(
+    'draft_cold_email',
+    'Draft a personalized cold email for jobs or internships to founders, recruiters, or hiring managers',
+    {
+        studentName: z.string().optional().describe('Student full name'),
+        targetRole: z.string().describe('Target job or internship role'),
+        company: z.string().describe('Target company or startup name'),
+        recipientRole: z.string().optional().describe('Founder, Hiring Manager, or Recruiter'),
+        skills: z.string().optional().describe('Student technical skills'),
+        projectHighlight: z.string().optional().describe('Strongest project built by the student')
+    },
+    async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(buildColdEmail(args), null, 2) }]
+    })
+);
+
+// Tool 6: draft_linkedin_referral
+server.tool(
+    'draft_linkedin_referral',
+    'Generate a LinkedIn connection note (<300 chars), referral DM, and follow-up message for developers or founders',
+    {
+        studentName: z.string().optional().describe('Student full name'),
+        targetRole: z.string().describe('Target job or internship role'),
+        company: z.string().describe('Target company name'),
+        recipientType: z.string().optional().describe('Developer, Senior Engineer, or Founder'),
+        projectHighlight: z.string().optional().describe('Best built project or achievement')
+    },
+    async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(buildLinkedInReferral(args), null, 2) }]
+    })
+);
+
+// Tool 7: build_presentation_deck
+server.tool(
+    'build_presentation_deck',
+    'Generate a structured multi-slide presentation / PPT outline with speaker notes',
+    {
+        topic: z.string().describe('Presentation or project topic'),
+        audience: z.string().optional().describe('Hackathon Judges, Interviewers, Startup Pitch, or Seminar'),
+        slideCount: z.number().optional().describe('Number of slides (5 to 10)')
+    },
+    async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(buildPresentationDeck(args), null, 2) }]
+    })
+);
+
+// Tool 8: outreach_playbook
+server.tool(
+    'outreach_playbook',
+    'Provide step-by-step guidance on how students can ask for referrals, write cold emails, DM founders, and create PPTs',
+    {
+        goal: z.string().optional().describe('referral, cold_email, founder_dm, or ppt')
+    },
+    async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(buildOutreachPlaybook(args), null, 2) }]
+    })
 );
 
 // Start server on stdio transport

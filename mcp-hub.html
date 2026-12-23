@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCP Agent Hub | Tech Indro</title>
+    <title>Outreach &amp; Presentation Studio | Tech Indro</title>
+    <meta name="description" content="Draft short cold emails for founders and recruiters, write LinkedIn referral messages, and download PowerPoint (.pptx) project presentations.">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,43 +13,121 @@
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         body {
-            background: #ffffff;
-            color: #0f172a;
+            background: #FFFFFF;
+            color: #1E293B;
             font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
+            overflow-x: hidden;
+        }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+            outline: 2px solid #FF6600;
+            outline-offset: 2px;
+        }
+        .top-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         .top-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
             max-width: 1240px;
-            min-height: 82px;
+            min-height: 74px;
             margin: 0 auto;
-            padding: 14px 24px;
-            border-bottom: 1px solid #e2e8f0;
-            background: #ffffff;
+            padding: 12px 24px;
+            gap: 16px;
         }
         .brand {
             display: flex;
             align-items: center;
-            gap: 15px;
-            height: 55px;
+            gap: 12px;
+            height: 46px;
             text-decoration: none;
-            color: #000000;
-            font-weight: 400;
-            font-size: 1.6rem;
-            letter-spacing: 1px;
+            color: #0F172A;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
-        .brand img { height: 100%; width: auto; border-radius: 14px; object-fit: contain; }
-        .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
-        .nav-links a { text-decoration: none; color: #475569; font-weight: 600; padding: 6px 4px; position: relative; transition: color 0.2s; }
-        .nav-links a:not(.nav-login)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #EA5823; transform: scaleX(0); transition: transform 0.2s ease; border-radius: 2px; }
-        .nav-links a:not(.nav-login):hover::after { transform: scaleX(1); }
-        .nav-links a:not(.nav-login):hover { color: #EA5823; }
-        .nav-login { background: #EA5823; color: #ffffff !important; padding: 8px 18px !important; border-radius: 999px; font-weight: 700 !important; }
+        .brand img { height: 100%; width: auto; border-radius: 12px; object-fit: contain; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            padding: 6px;
+            white-space: nowrap;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .nav-links a:not(.nav-login)::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            right: 6px;
+            bottom: 0;
+            height: 2.5px;
+            background: #FF6600;
+            transform: scaleX(0);
+            transition: transform 0.2s ease;
+            border-radius: 2px;
+        }
+        .nav-links a:not(.nav-login):hover::after,
+        .nav-links a.active::after { transform: scaleX(1); }
+        .nav-links a:not(.nav-login):hover,
+        .nav-links a.active { color: #FF6600; }
+        .nav-login {
+            background: #FF6600;
+            color: #FFFFFF !important;
+            padding: 8px 18px !important;
+            border-radius: 999px;
+            font-weight: 700 !important;
+        }
+        .mobile-menu-btn {
+            display: none;
+            border: 1.5px solid #E2E8F0;
+            background: #FFFFFF;
+            color: #1E293B;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            align-items: center;
+            gap: 6px;
+        }
+        .mobile-nav-panel {
+            display: none;
+            padding: 12px 24px 18px;
+            border-top: 1px solid #E2E8F0;
+            background: #FFFFFF;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .mobile-nav-panel.open { display: flex; }
+        .mobile-nav-panel a {
+            text-decoration: none;
+            color: #1E293B;
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
         .hub-hero {
-            max-width: 1180px;
-            margin: 32px auto 24px;
+            max-width: 1200px;
+            margin: 28px auto 22px;
             padding: 0 24px;
             display: flex;
             align-items: flex-end;
@@ -60,9 +139,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: #fff7ed;
-            color: #EA5823;
-            border: 1px solid #fed7aa;
+            background: #FFF7ED;
+            color: #EA580C;
+            border: 1px solid #FED7AA;
             padding: 5px 12px;
             border-radius: 999px;
             font-size: 11px;
@@ -70,159 +149,394 @@
             letter-spacing: 0.05em;
             margin-bottom: 10px;
         }
-        .hub-hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.35rem); margin: 0 0 6px; font-weight: 800; letter-spacing: -0.02em; }
-        .hub-hero p { color: #475569; margin: 0; font-size: 0.98rem; }
-        .telemetry-strip {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
+        .hub-hero h1 {
+            font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+            margin: 0 0 8px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #0F172A;
         }
+        .hub-hero p { color: #475569; margin: 0; font-size: 0.98rem; max-width: 680px; line-height: 1.58; }
+        .telemetry-strip { display: flex; gap: 10px; flex-wrap: wrap; }
         .tele-pill {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
             border-radius: 12px;
             padding: 8px 14px;
             font-size: 12px;
             font-weight: 700;
             color: #334155;
         }
-        .tele-pill span { color: #EA5823; }
+        .tele-pill span { color: #FF6600; }
+
         .mcp-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-            max-width: 1180px;
-            margin: 0 auto 28px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            max-width: 1200px;
+            margin: 0 auto 24px;
             padding: 0 24px;
         }
         .mcp-card {
-            background: #ffffff;
-            border: 1.5px solid #e2e8f0;
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
             border-radius: 16px;
-            padding: 20px;
+            padding: 18px;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            gap: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
         }
-        .mcp-card:hover { border-color: #EA5823; box-shadow: 0 10px 24px rgba(234, 88, 35, 0.08); }
-        .mcp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .mcp-card:hover {
+            border-color: #FF6600;
+            box-shadow: 0 8px 24px rgba(255, 102, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        .mcp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .mcp-icon-title { display: flex; align-items: center; gap: 10px; }
         .mcp-icon {
             width: 36px; height: 36px;
             border-radius: 10px;
-            background: #fff7ed;
-            color: #EA5823;
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
+            color: #FF6600;
             display: grid;
             place-items: center;
+            flex-shrink: 0;
         }
-        .mcp-title { font-weight: 700; font-size: 1rem; margin: 0; }
+        .mcp-title { font-weight: 700; font-size: 0.96rem; margin: 0; color: #0F172A; }
         .status-pill {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
-            background: #ecfdf5;
+            background: #ECFDF5;
             color: #059669;
-            border: 1px solid #a7f3d0;
+            border: 1px solid #A7F3D0;
+            white-space: nowrap;
         }
-        .status-pill.off { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
-        .mcp-desc { font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0; flex: 1; }
-        .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tool-tag { font-size: 11px; font-weight: 600; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 3px 8px; border-radius: 6px; }
+        .status-pill.off { background: #F8FAFC; color: #64748B; border-color: #CBD5E1; }
+        .mcp-desc { font-size: 0.85rem; color: #475569; line-height: 1.5; margin: 0; flex: 1; }
+        .tool-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+        .tool-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #475569;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .mcp-actions-row { display: flex; gap: 8px; }
         .mcp-toggle {
-            border: 1.5px solid #EA5823;
-            background: #fff7ed;
-            color: #EA5823;
+            flex: 1;
+            border: 1.5px solid #FED7AA;
+            background: #FFF7ED;
+            color: #EA580C;
             font-weight: 700;
-            font-size: 13px;
-            padding: 9px 14px;
+            font-size: 12.5px;
+            padding: 8px 10px;
             border-radius: 10px;
             cursor: pointer;
             transition: 0.15s;
         }
-        .mcp-toggle:hover { background: #EA5823; color: #ffffff; }
-        .agent-console { max-width: 1180px; margin: 0 auto 64px; padding: 0 24px; }
-        .console-box {
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
+        .mcp-toggle:hover { background: #FF6600; border-color: #FF6600; color: #FFFFFF; }
+        .mcp-use-btn {
+            border: 1.5px solid #FF6600;
+            background: #FF6600;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 8px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .mcp-use-btn:hover { background: #E55A00; border-color: #E55A00; }
+
+        .studio-wrap { max-width: 1200px; margin: 0 auto 68px; padding: 0 24px; }
+        .studio-box {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
             border-radius: 20px;
             padding: 24px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
         }
-        .quick-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+        .studio-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 1.5px solid #E2E8F0;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid #E2E8F0;
+            background: #F8FAFC;
+            color: #334155;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .tab-btn:hover { border-color: #FF6600; color: #FF6600; background: #FFF7ED; }
+        .tab-btn.active {
+            background: #FF6600;
+            border-color: #FF6600;
+            color: #FFFFFF;
+        }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        .quick-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
         .chip-btn {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
             border-radius: 999px;
-            padding: 6px 12px;
-            font-size: 12px;
+            padding: 7px 13px;
+            font-size: 12.5px;
             font-weight: 600;
             color: #334155;
             cursor: pointer;
+            transition: 0.15s;
         }
-        .chip-btn:hover { border-color: #EA5823; color: #EA5823; }
+        .chip-btn:hover { border-color: #FF6600; color: #EA580C; background: #FFF7ED; }
+
         .console-row { display: flex; gap: 10px; flex-wrap: wrap; }
         .console-row input {
             flex: 1;
-            min-width: 220px;
+            min-width: 240px;
             padding: 13px 16px;
             border-radius: 12px;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid #CBD5E1;
             font-size: 0.96rem;
             font-family: inherit;
-            background: #ffffff;
+            background: #FFFFFF;
+            color: #0F172A;
         }
-        .console-row input:focus { outline: none; border-color: #EA5823; }
-        .console-row button {
-            background: #EA5823;
-            color: #ffffff;
+        .console-row input:focus,
+        .form-grid input:focus,
+        .form-grid select:focus,
+        .form-grid textarea:focus {
+            outline: none;
+            border-color: #FF6600;
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
+        }
+        .btn-primary {
+            background: #FF6600;
+            color: #FFFFFF;
             border: none;
             border-radius: 12px;
-            padding: 13px 24px;
+            padding: 12px 22px;
             font-weight: 700;
+            font-size: 14px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+            transition: background 0.15s;
         }
-        .console-output {
+        .btn-primary:hover { background: #E55A00; }
+        .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+        .btn-soft {
+            background: #FFF7ED;
+            color: #EA580C;
+            border: 1.5px solid #FED7AA;
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .btn-soft:hover { background: #FFEDD5; border-color: #FF6600; }
+        .btn-outline {
+            background: #FFFFFF;
+            color: #334155;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            font-family: inherit;
+        }
+        .btn-outline:hover { border-color: #FF6600; color: #EA580C; background: #FFF7ED; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .form-field { display: flex; flex-direction: column; gap: 6px; }
+        .form-field.full { grid-column: 1 / -1; }
+        .form-field label { font-size: 12.5px; font-weight: 700; color: #334155; }
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1.5px solid #CBD5E1;
+            font-family: inherit;
+            font-size: 14px;
+            color: #0F172A;
+            background: #FFFFFF;
+        }
+        .form-field textarea { min-height: 82px; resize: vertical; }
+
+        .trace-bar {
+            margin-top: 14px;
+            padding: 9px 14px;
+            background: #FFF7ED;
+            color: #9A3412;
+            border: 1px solid #FED7AA;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .trace-bar.show { display: flex; }
+
+        .result-card {
             margin-top: 16px;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .result-header h4 { margin: 0; font-size: 1rem; color: #0F172A; }
+        .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .copy-block {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
             border-radius: 12px;
-            padding: 16px;
-            min-height: 100px;
-            font-size: 0.94rem;
-            line-height: 1.65;
-            color: #1e293b;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.62;
+            color: #1E293B;
             white-space: pre-wrap;
         }
-        @media (max-width: 768px) { .nav-links { display: none; } }
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .slide-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-top: 4px solid #FF6600;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .slide-num { font-size: 11px; font-weight: 800; color: #FF6600; text-transform: uppercase; letter-spacing: 0.05em; }
+        .slide-title { font-size: 1rem; font-weight: 800; color: #0F172A; margin: 0; }
+        .slide-sub { font-size: 12.5px; color: #475569; margin: 0; }
+        .slide-bullets { margin: 4px 0 0 18px; padding: 0; font-size: 13px; color: #1E293B; line-height: 1.55; }
+        .slide-notes {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px dashed #E2E8F0;
+            font-size: 12px;
+            color: #475569;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #FF6600;
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 8px 24px rgba(255, 102, 0, 0.25);
+        }
+        .toast-msg.show { display: block; }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
+        }
+        @media (max-width: 600px) {
+            .top-nav, .hub-hero, .mcp-grid, .studio-wrap { padding-left: 14px; padding-right: 14px; }
+            .studio-box { padding: 16px; }
+        }
     </style>
 </head>
 <body>
-    <nav class="top-nav">
-        <a href="index.html" class="brand">
-            <img src="favicon.png" alt="Tech Indro">
-            <span>TECH INDRO</span>
-        </a>
-        <div class="nav-links">
+    <header class="top-header">
+        <nav class="top-nav">
+            <a href="index.html" class="brand">
+                <img src="favicon.png" alt="Tech Indro">
+                <span>TECH INDRO</span>
+            </a>
+            <div class="nav-links">
+                <a href="about.html">About</a>
+                <a href="programs.html">Programs</a>
+                <a href="tsoc.html">TSOC</a>
+                <a href="cyber-playground.html">IndroLabs</a>
+                <a href="library.html">Library</a>
+                <a href="mcp-hub.html" class="active">Outreach Studio</a>
+                <a href="login.html" class="nav-login">Login</a>
+            </div>
+            <button type="button" class="mobile-menu-btn" onclick="document.getElementById('mobileNavPanel').classList.toggle('open')">
+                <i data-lucide="menu" style="width:16px;height:16px;"></i> Menu
+            </button>
+        </nav>
+        <div class="mobile-nav-panel" id="mobileNavPanel">
+            <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="programs.html">Programs</a>
+            <a href="tsoc.html">TSOC</a>
+            <a href="cyber-playground.html">IndroLabs</a>
             <a href="library.html">Library</a>
-            <a href="pricing.html">Pricing</a>
-            <a href="admin.html">Admin</a>
-            <a href="login.html" class="nav-login">Login</a>
+            <a href="quiz.html">Test Series</a>
+            <a href="mcp-hub.html">Outreach Studio</a>
+            <a href="login.html">Login</a>
         </div>
-    </nav>
+    </header>
 
     <section class="hub-hero">
         <div>
-            <div class="hub-badge"><i data-lucide="cpu" style="width:13px;height:13px;"></i> MODEL CONTEXT PROTOCOL (MCP v1.0)</div>
-            <h1>Multi-Server AI Agent Hub</h1>
-            <p>Orchestrate Gmail, WhatsApp, Live Web Search, and Tech Indro Core from one unified agent console.</p>
+            <div class="hub-badge"><i data-lucide="cpu" style="width:13px;height:13px;"></i> CAREER OUTREACH &amp; SLIDE STUDIO (MCP)</div>
+            <h1>Write Cold Emails, Ask for Referrals &amp; Build Project Decks</h1>
+            <p>Draft short, genuine emails to founders and recruiters, write LinkedIn messages that get replies from engineers, and export clean PowerPoint (.pptx) slides for your projects or interviews.</p>
         </div>
         <div class="telemetry-strip">
-            <div class="tele-pill">Active Servers: <span id="activeCount">3 / 4</span></div>
-            <div class="tele-pill">Routing: <span>Multi-Tool</span></div>
+            <div class="tele-pill">Active Tools: <span id="activeCount">5 / 5</span></div>
+            <div class="tele-pill">Protocol: <span>MCP Ready</span></div>
         </div>
     </section>
 
@@ -230,83 +544,256 @@
         <div class="mcp-card">
             <div class="mcp-head">
                 <div class="mcp-icon-title">
-                    <div class="mcp-icon"><i data-lucide="database" style="width:18px;height:18px;"></i></div>
-                    <h2 class="mcp-title">Tech Indro Core</h2>
-                </div>
-                <span class="status-pill" id="pill-core">Connected</span>
-            </div>
-            <p class="mcp-desc">Exposes Courses, Student Enrollments, Razorpay Orders, and Certificate Verification.</p>
-            <div class="tool-tags"><span class="tool-tag">courses</span><span class="tool-tag">razorpay</span><span class="tool-tag">verify_id</span></div>
-            <button class="mcp-toggle" onclick="toggleServer('core', this)">Active</button>
-        </div>
-
-        <div class="mcp-card">
-            <div class="mcp-head">
-                <div class="mcp-icon-title">
-                    <div class="mcp-icon"><i data-lucide="mail" style="width:18px;height:18px;"></i></div>
-                    <h2 class="mcp-title">Gmail MCP</h2>
+                    <div class="mcp-icon" style="background:#FFFFFF;border:1px solid #E2E8F0;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M2 6.5v11A1.5 1.5 0 0 0 3.5 19H6V9.7L2 6.5z"/>
+                            <path fill="#34A853" d="M22 6.5v11a1.5 1.5 0 0 1-1.5 1.5H18V9.7l4-3.2z"/>
+                            <path fill="#EA4335" d="M18 9.7l4-3.2A1.5 1.5 0 0 0 19.6 5L12 10.7 4.4 5A1.5 1.5 0 0 0 2 6.5l4 3.2L12 14.3l6-4.6z"/>
+                            <path fill="#C5221F" d="M2 6.5l4 3.2V5.3L4.4 4.1A1.5 1.5 0 0 0 2 5.3v1.2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="mcp-title">Gmail Cold Email</h2>
                 </div>
                 <span class="status-pill" id="pill-gmail">Connected</span>
             </div>
-            <p class="mcp-desc">Read, draft, and send student support or cohort onboarding emails via Gmail.</p>
-            <div class="tool-tags"><span class="tool-tag">draft_email</span><span class="tool-tag">send_mail</span></div>
-            <button class="mcp-toggle" onclick="toggleServer('gmail', this)">Active</button>
+            <p class="mcp-desc">Write short emails for internships and jobs, then open them directly in your Gmail compose window.</p>
+            <div class="tool-tags"><span class="tool-tag">draft_cold_email</span><span class="tool-tag">gmail</span></div>
+            <div class="mcp-actions-row">
+                <button type="button" class="mcp-toggle" onclick="toggleServer('gmail', this)">Active</button>
+                <button type="button" class="mcp-use-btn" onclick="switchTab('emailTab')">Open</button>
+            </div>
         </div>
 
         <div class="mcp-card">
             <div class="mcp-head">
                 <div class="mcp-icon-title">
-                    <div class="mcp-icon"><i data-lucide="message-circle" style="width:18px;height:18px;"></i></div>
-                    <h2 class="mcp-title">WhatsApp MCP</h2>
+                    <div class="mcp-icon" style="background:#EFF6FF;border:1px solid #BFDBFE;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect width="20" height="20" x="2" y="2" rx="4" fill="#0A66C2"/>
+                            <path fill="#FFFFFF" d="M8.1 10.1H5.7v7.7h2.4v-7.7zM6.9 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm11.4 6.6c0-2.1-1.1-3.1-2.7-3.1-1.2 0-1.9.7-2.2 1.2v-1h-2.3c0 .7 0 7.7 0 7.7h2.4v-4.3c0-.2 0-.5.1-.6.2-.5.7-1 1.4-1 1 0 1.4.8 1.4 1.9v4h2.4l-.1-4.8z"/>
+                        </svg>
+                    </div>
+                    <h2 class="mcp-title">LinkedIn Referrals</h2>
                 </div>
-                <span class="status-pill off" id="pill-wa">Standby</span>
+                <span class="status-pill" id="pill-linkedin">Connected</span>
             </div>
-            <p class="mcp-desc">Send course reminders, OTP alerts, and cohort updates via WhatsApp Cloud API.</p>
-            <div class="tool-tags"><span class="tool-tag">send_alert</span><span class="tool-tag">otp_notify</span></div>
-            <button class="mcp-toggle" onclick="toggleServer('wa', this)">Enable</button>
+            <p class="mcp-desc">Get a 300-character invite note, a clear referral message for developers or founders, and a polite follow-up.</p>
+            <div class="tool-tags"><span class="tool-tag">draft_linkedin_referral</span><span class="tool-tag">referrals</span></div>
+            <div class="mcp-actions-row">
+                <button type="button" class="mcp-toggle" onclick="toggleServer('linkedin', this)">Active</button>
+                <button type="button" class="mcp-use-btn" onclick="switchTab('linkedinTab')">Open</button>
+            </div>
         </div>
 
         <div class="mcp-card">
             <div class="mcp-head">
                 <div class="mcp-icon-title">
-                    <div class="mcp-icon"><i data-lucide="globe" style="width:18px;height:18px;"></i></div>
-                    <h2 class="mcp-title">Web Search MCP</h2>
+                    <div class="mcp-icon"><i data-lucide="presentation" style="width:18px;height:18px;"></i></div>
+                    <h2 class="mcp-title">Presentation Decks</h2>
                 </div>
-                <span class="status-pill" id="pill-web">Connected</span>
+                <span class="status-pill" id="pill-slides">Connected</span>
             </div>
-            <p class="mcp-desc">Live internet search for real-time AI news, documentation, and research synthesis.</p>
-            <div class="tool-tags"><span class="tool-tag">web_search</span><span class="tool-tag">summarize</span></div>
-            <button class="mcp-toggle" onclick="toggleServer('web', this)">Active</button>
+            <p class="mcp-desc">Turn your project idea or hackathon pitch into structured slides with speaker notes and download .pptx.</p>
+            <div class="tool-tags"><span class="tool-tag">build_presentation_deck</span><span class="tool-tag">.pptx</span></div>
+            <div class="mcp-actions-row">
+                <button type="button" class="mcp-toggle" onclick="toggleServer('slides', this)">Active</button>
+                <button type="button" class="mcp-use-btn" onclick="switchTab('pptTab')">Open</button>
+            </div>
+        </div>
+
+        <div class="mcp-card">
+            <div class="mcp-head">
+                <div class="mcp-icon-title">
+                    <div class="mcp-icon"><i data-lucide="compass" style="width:18px;height:18px;"></i></div>
+                    <h2 class="mcp-title">Outreach Guide &amp; Jobs</h2>
+                </div>
+                <span class="status-pill" id="pill-core">Connected</span>
+            </div>
+            <p class="mcp-desc">Practical tips on asking developers for referrals, timing cold emails, and checking open tech roles.</p>
+            <div class="tool-tags"><span class="tool-tag">outreach_playbook</span><span class="tool-tag">live_jobs</span></div>
+            <div class="mcp-actions-row">
+                <button type="button" class="mcp-toggle" onclick="toggleServer('core', this)">Active</button>
+                <button type="button" class="mcp-use-btn" onclick="switchTab('botTab')">Ask</button>
+            </div>
         </div>
     </section>
 
-    <section class="agent-console">
-        <div class="console-box">
-            <h3 style="margin:0 0 4px;">Agent Execution Console</h3>
-            <p style="margin:0;color:#64748b;font-size:0.9rem;">Run a multi-server task across your active MCP connections.</p>
-            <div class="quick-chips">
-                <button class="chip-btn" onclick="setPrompt('Draft a welcome Gmail for new AI cohort students')">Draft Welcome Gmail</button>
-                <button class="chip-btn" onclick="setPrompt('Summarize top AI & tech breakthroughs today')">Today's AI Brief</button>
-                <button class="chip-btn" onclick="setPrompt('Create a 7-day Python study plan for beginners')">7-Day Study Plan</button>
+    <section class="studio-wrap">
+        <div class="studio-box">
+            <div class="studio-tabs" role="tablist">
+                <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="botTab" onclick="switchTab('botTab')"><i data-lucide="message-square" style="width:16px;height:16px;"></i> Quick Assistant</button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="emailTab" onclick="switchTab('emailTab')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6.5v11A1.5 1.5 0 0 0 3.5 19H6V9.7L2 6.5z"/><path fill="#34A853" d="M22 6.5v11a1.5 1.5 0 0 1-1.5 1.5H18V9.7l4-3.2z"/><path fill="#EA4335" d="M18 9.7l4-3.2A1.5 1.5 0 0 0 19.6 5L12 10.7 4.4 5A1.5 1.5 0 0 0 2 6.5l4 3.2L12 14.3l6-4.6z"/></svg>
+                    Cold Email
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="linkedinTab" onclick="switchTab('linkedinTab')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="4" fill="#0A66C2"/><path fill="#FFFFFF" d="M8.1 10.1H5.7v7.7h2.4v-7.7zM6.9 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm11.4 6.6c0-2.1-1.1-3.1-2.7-3.1-1.2 0-1.9.7-2.2 1.2v-1h-2.3c0 .7 0 7.7 0 7.7h2.4v-4.3c0-.2 0-.5.1-.6.2-.5.7-1 1.4-1 1 0 1.4.8 1.4 1.9v4h2.4l-.1-4.8z"/></svg>
+                    LinkedIn Referral
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="pptTab" onclick="switchTab('pptTab')"><i data-lucide="file-sliders" style="width:16px;height:16px;"></i> Presentation (.pptx)</button>
             </div>
-            <div class="console-row">
-                <input type="text" id="mcpPrompt" placeholder="Enter a task for your connected MCP servers...">
-                <button type="button" onclick="runMcpAgent()">Execute Agent</button>
+
+            <!-- TAB 1: QUICK ASSISTANT -->
+            <div id="botTab" class="tab-pane active">
+                <h3 style="margin:0 0 4px;">Ask Anything About Referrals, Emails or Presentations</h3>
+                <p style="margin:0;color:#475569;font-size:0.92rem;">Apna sawaal Hinglish ya English me likhein — jaise founder ko mail kaise likhna hai, developer se referral kaise maangna hai, ya kisi project ki PPT banwani hai.</p>
+                <div class="quick-chips">
+                    <button type="button" class="chip-btn" onclick="askBotChip('Founder ko internship ke liye ek short aur honest cold email likho')">Founder ko Cold Email likho</button>
+                    <button type="button" class="chip-btn" onclick="askBotChip('Software developer se LinkedIn par referral kaise maangu? Step by step batao')">Developer se Referral kaise maangu?</button>
+                    <button type="button" class="chip-btn" onclick="askBotChip('AI Resume Screener hackathon project ke liye 7 slide ki PPT banao')">7-Slide Hackathon PPT banao</button>
+                    <button type="button" class="chip-btn" onclick="askBotChip('Cold email bhejne ka sahi time aur format kya hota hai?')">Email Timing &amp; Format Guide</button>
+                    <button type="button" class="chip-btn" onclick="askBotChip('Tech Indro par latest live tech jobs dikhao')">Live Jobs Check karo</button>
+                </div>
+                <div class="console-row">
+                    <input type="text" id="mcpPrompt" placeholder="Example: Startup founder ko Backend Intern ke liye email likh do..." onkeydown="if(event.key==='Enter') runMcpAgent()">
+                    <button type="button" id="botSubmitBtn" class="btn-primary" onclick="runMcpAgent()"><i data-lucide="send" style="width:16px;height:16px;"></i> Get Help</button>
+                </div>
+                <div class="trace-bar" id="botTrace"></div>
+                <div id="botResult">
+                    <div class="result-card">
+                        <div class="copy-block">Shuru karne ke liye upar kisi option par click karein ya apna sawaal likhein — jaise "Mujhe startup founder ko internship ke liye message aur email bhejna hai."</div>
+                    </div>
+                </div>
             </div>
-            <div class="console-output" id="mcpOutput">Ready. Select active MCP servers above and enter a task.</div>
+
+            <!-- TAB 2: COLD EMAIL STUDIO -->
+            <div id="emailTab" class="tab-pane">
+                <h3 style="margin:0 0 4px;">Cold Email Writer</h3>
+                <p style="margin:0 0 16px;color:#475569;font-size:0.92rem;">Short, natural email likhein aur seedhe Gmail Compose me open karke bhej dein.</p>
+                <div class="form-grid">
+                    <div class="form-field"><label>Your Name</label><input id="emName" placeholder="e.g. Rohan Sharma"></div>
+                    <div class="form-field"><label>Role Applying For</label><input id="emRole" placeholder="e.g. Backend Engineering Intern"></div>
+                    <div class="form-field"><label>Company or Startup Name</label><input id="emCompany" placeholder="e.g. Razorpay"></div>
+                    <div class="form-field"><label>Writing To</label>
+                        <select id="emRecipientRole">
+                            <option value="Startup Founder / CEO">Startup Founder / CEO</option>
+                            <option value="Engineering Manager / Tech Lead">Engineering Manager / Tech Lead</option>
+                            <option value="Technical Recruiter / HR">Technical Recruiter / HR</option>
+                        </select>
+                    </div>
+                    <div class="form-field"><label>Person's Name (Optional)</label><input id="emRecipientName" placeholder="e.g. Harshil"></div>
+                    <div class="form-field"><label>Recipient Email (Optional)</label><input id="emToEmail" type="email" placeholder="founder@company.com"></div>
+                    <div class="form-field"><label>Core Skills</label><input id="emSkills" placeholder="Python, FastAPI, React, PostgreSQL"></div>
+                    <div class="form-field"><label>One Project You Built + Link</label><input id="emProject" placeholder="Built real-time code sandbox (github.com/you/repo)"></div>
+                </div>
+                <button type="button" id="emailSubmitBtn" class="btn-primary" onclick="generateColdEmail()"><i data-lucide="pen-line" style="width:16px;height:16px;"></i> Write Email Draft</button>
+                <div class="trace-bar" id="emailTrace"></div>
+                <div id="emailResult"></div>
+            </div>
+
+            <!-- TAB 3: LINKEDIN REFERRAL -->
+            <div id="linkedinTab" class="tab-pane">
+                <h3 style="margin:0 0 4px;">LinkedIn Referral Message Writer</h3>
+                <p style="margin:0 0 16px;color:#475569;font-size:0.92rem;">Developers aur founders ke liye crisp Connection Note (&lt;300 chars), main Referral DM aur 3-day Follow-up banayein.</p>
+                <div class="form-grid">
+                    <div class="form-field"><label>Your Name</label><input id="liName" placeholder="e.g. Ananya Verma"></div>
+                    <div class="form-field"><label>Target Company</label><input id="liCompany" placeholder="e.g. Swiggy"></div>
+                    <div class="form-field"><label>Target Role</label><input id="liRole" placeholder="e.g. SDE Intern / Frontend Developer"></div>
+                    <div class="form-field"><label>Whom Are You Messaging?</label>
+                        <select id="liRecipientType">
+                            <option value="Software Engineer / Developer">Software Engineer / Developer</option>
+                            <option value="Startup Founder / CTO">Startup Founder / CTO</option>
+                            <option value="College Alumni at Company">College Alumni</option>
+                            <option value="Hiring Manager / Tech Lead">Hiring Manager / Tech Lead</option>
+                        </select>
+                    </div>
+                    <div class="form-field"><label>Recipient First Name (Optional)</label><input id="liRecipientName" placeholder="e.g. Vikram"></div>
+                    <div class="form-field"><label>Job ID or Career Page Link</label><input id="liJobLink" placeholder="e.g. JOB-4021 or careers link"></div>
+                    <div class="form-field full"><label>Best Project or Proof of Work</label><input id="liProject" placeholder="e.g. Built a Redis rate-limiter and React dashboard"></div>
+                </div>
+                <button type="button" id="liSubmitBtn" class="btn-primary" onclick="generateLinkedIn()"><i data-lucide="send" style="width:16px;height:16px;"></i> Write Referral Messages</button>
+                <div class="trace-bar" id="liTrace"></div>
+                <div id="liResult"></div>
+            </div>
+
+            <!-- TAB 4: PPT DECK BUILDER -->
+            <div id="pptTab" class="tab-pane">
+                <h3 style="margin:0 0 4px;">Presentation &amp; Slide Builder</h3>
+                <p style="margin:0 0 16px;color:#475569;font-size:0.92rem;">Hackathon pitch, college seminar, ya project review ke liye clean slide deck banayein aur seedhe <b>.pptx</b> download karein.</p>
+                <div class="form-grid">
+                    <div class="form-field"><label>Project or Presentation Topic</label><input id="pptTopic" placeholder="e.g. Regional Voice Learning Platform"></div>
+                    <div class="form-field"><label>Who Is Presenting To?</label>
+                        <select id="pptAudience">
+                            <option value="Hackathon Judges">Hackathon Judges</option>
+                            <option value="Technical Interview Panel">Technical Interview Panel</option>
+                            <option value="College Project Review">College Project Review</option>
+                            <option value="Startup Pitch">Startup Pitch</option>
+                        </select>
+                    </div>
+                    <div class="form-field"><label>Slide Count</label>
+                        <select id="pptCount">
+                            <option value="5">5 Slides (Quick Pitch)</option>
+                            <option value="7" selected>7 Slides (Standard Project Deck)</option>
+                            <option value="10">10 Slides (Detailed Review)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" id="pptSubmitBtn" class="btn-primary" onclick="generatePptDeck()"><i data-lucide="file-sliders" style="width:16px;height:16px;"></i> Build Slides</button>
+                <div class="trace-bar" id="pptTrace"></div>
+                <div id="pptResult"></div>
+            </div>
         </div>
     </section>
 
+    <div class="toast-msg" id="toastMsg">Copied to clipboard</div>
+
+    <script src="api-client.js"></script>
     <script>
         if (window.lucide) lucide.createIcons();
-        const activeServers = { core: true, gmail: true, wa: false, web: true };
 
-        function setPrompt(text) {
-            document.getElementById('mcpPrompt').value = text;
+        const activeServers = { gmail: true, linkedin: true, slides: true, core: true, coach: true };
+        let lastGeneratedDeck = null;
+
+        (function prefillStudentName() {
+            try {
+                const u = window.TechIndroAuth && window.TechIndroAuth.getUser();
+                if (u && u.name) {
+                    const emN = document.getElementById('emName');
+                    const liN = document.getElementById('liName');
+                    if (emN && !emN.value) emN.value = u.name;
+                    if (liN && !liN.value) liN.value = u.name;
+                }
+            } catch {}
+        })();
+
+        function showToast(msg) {
+            const el = document.getElementById('toastMsg');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 2600);
+        }
+
+        function escHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function copyText(text, label) {
+            navigator.clipboard.writeText(String(text || '')).then(() => {
+                showToast((label || 'Text') + ' copied');
+            }).catch(() => {
+                showToast('Please select text manually to copy');
+            });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const on = b.getAttribute('data-tab') === tabId;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
         }
 
         function toggleServer(key, btn) {
             activeServers[key] = !activeServers[key];
+            if (key === 'core') activeServers.coach = activeServers[key];
             const pill = document.getElementById('pill-' + key);
             if (activeServers[key]) {
                 pill.textContent = 'Connected';
@@ -317,31 +804,567 @@
                 pill.className = 'status-pill off';
                 btn.textContent = 'Enable';
             }
-            const count = Object.values(activeServers).filter(Boolean).length;
-            document.getElementById('activeCount').textContent = count + ' / 4';
+            const activeNum = ['gmail', 'linkedin', 'slides', 'core'].filter(k => activeServers[k]).length + (activeServers.coach ? 1 : 0);
+            document.getElementById('activeCount').textContent = activeNum + ' / 5';
         }
 
-        async function runMcpAgent() {
-            const input = document.getElementById('mcpPrompt');
-            const out = document.getElementById('mcpOutput');
-            const query = (input.value || '').trim();
-            if (!query) return;
-            const enabled = Object.keys(activeServers).filter(k => activeServers[k]).join(', ');
-            out.textContent = 'Routing across active MCP servers [' + enabled + ']...';
-            try {
-                const res = await fetch('/api/chat', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: query,
-                        systemInstruction: 'You are the Tech Indro Multi-Server MCP Agent. Active connected servers: ' + enabled + '. Respond in clean plain text without markdown symbols.'
-                    })
-                });
-                const data = await res.json();
-                out.textContent = data.response || data.reply || 'Agent completed task.';
-            } catch (err) {
-                out.textContent = 'Error: ' + (err.message || 'Network error');
+        function renderTrace(elId, traceList) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            if (!Array.isArray(traceList) || !traceList.length) { el.classList.remove('show'); return; }
+            el.innerHTML = traceList.map(t => `<span>${escHtml(t)}</span>`).join('<span>&bull;</span>');
+            el.classList.add('show');
+        }
+
+        async function callMcp(tool, prompt, args) {
+            const csrf = window.TechIndroAuth ? await window.TechIndroAuth.ensureCsrfToken() : '';
+            const res = await fetch('/api/mcp/execute', {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) },
+                body: JSON.stringify({ tool, prompt, args, activeServers })
+            });
+            return res.json();
+        }
+
+        function askBotChip(text) {
+            document.getElementById('mcpPrompt').value = text;
+            runMcpAgent();
+        }
+
+        // Event delegation for dynamically rendered job prefill buttons (safe against quotes/apostrophes)
+        document.getElementById('botResult').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-job-action]');
+            if (!btn) return;
+            const role = btn.getAttribute('data-role') || '';
+            const company = btn.getAttribute('data-company') || '';
+            if (btn.getAttribute('data-job-action') === 'email') {
+                document.getElementById('emRole').value = role;
+                document.getElementById('emCompany').value = company;
+                switchTab('emailTab');
+            } else {
+                document.getElementById('liRole').value = role;
+                document.getElementById('liCompany').value = company;
+                switchTab('linkedinTab');
             }
+        });
+
+        async function runMcpAgent() {
+            const query = (document.getElementById('mcpPrompt').value || '').trim();
+            if (!query) return;
+            const btn = document.getElementById('botSubmitBtn');
+            const out = document.getElementById('botResult');
+            btn.disabled = true;
+            renderTrace('botTrace', ['Preparing your draft...']);
+            out.innerHTML = '<div class="result-card"><div class="copy-block">Putting this together for you...</div></div>';
+
+            try {
+                const data = await callMcp('auto', query, {});
+                renderTrace('botTrace', data.trace || []);
+                if (!data.success) {
+                    out.innerHTML = `<div class="result-card"><div class="copy-block">${escHtml(data.error || 'Could not process request')}</div></div>`;
+                    return;
+                }
+                if (data.tool === 'draft_cold_email') {
+                    renderEmailCard(out, data.result, '');
+                } else if (data.tool === 'draft_linkedin_referral') {
+                    renderLinkedInCard(out, data.result);
+                } else if (data.tool === 'build_presentation_deck') {
+                    renderDeckCard(out, data.result);
+                } else if (data.tool === 'outreach_playbook') {
+                    const r = data.result;
+                    const text = r.aiAnswer || ((r.title ? r.title + '\n\n' : '') + (r.steps || []).join('\n'));
+                    out.innerHTML = `
+                        <div class="result-card">
+                            <div class="result-header">
+                                <h4>${escHtml(r.title || 'Outreach Guide')}</h4>
+                                <button type="button" class="btn-outline" onclick="copyText(document.getElementById('botCoachCopy').innerText, 'Guide')">Copy Guide</button>
+                            </div>
+                            <div class="copy-block" id="botCoachCopy">${escHtml(text)}</div>
+                        </div>`;
+                } else if (data.tool === 'list_live_jobs') {
+                    const jobs = (data.result && data.result.jobs) || [];
+                    out.innerHTML = `
+                        <div class="result-card">
+                            <div class="result-header"><h4>Open Roles (${data.result.total || jobs.length})</h4></div>
+                            ${jobs.length ? jobs.map(j => `
+                                <div class="copy-block" style="margin-bottom:10px;">
+                                    <b>${escHtml(j.title)}</b> at ${escHtml(j.company)} (${escHtml(j.location || 'India')}) ${j.salary ? '| ' + escHtml(j.salary) : ''}
+                                    <div class="action-row">
+                                        <button type="button" class="btn-soft" data-job-action="email" data-role="${escHtml(j.title)}" data-company="${escHtml(j.company)}">Draft Cold Email</button>
+                                        <button type="button" class="btn-outline" data-job-action="linkedin" data-role="${escHtml(j.title)}" data-company="${escHtml(j.company)}">Draft Referral DM</button>
+                                    </div>
+                                </div>`).join('') : '<div class="copy-block">No open roles found right now.</div>'}
+                        </div>`;
+                } else if (data.tool === 'get_course_catalog') {
+                    const courses = (data.result && data.result.courses) || [];
+                    out.innerHTML = `
+                        <div class="result-card">
+                            <div class="result-header"><h4>Courses (${courses.length})</h4></div>
+                            ${courses.map(c => `<div class="copy-block" style="margin-bottom:8px;"><b>${escHtml(c.title)}</b> — ${escHtml(c.duration || '')}</div>`).join('')}
+                        </div>`;
+                } else {
+                    const ans = (data.result && data.result.answer) || JSON.stringify(data.result, null, 2);
+                    out.innerHTML = `
+                        <div class="result-card">
+                            <div class="result-header">
+                                <h4>Suggested Answer</h4>
+                                <button type="button" class="btn-outline" onclick="copyText(document.getElementById('botAnsCopy').innerText, 'Answer')">Copy</button>
+                            </div>
+                            <div class="copy-block" id="botAnsCopy">${escHtml(ans)}</div>
+                        </div>`;
+                }
+            } catch (err) {
+                out.innerHTML = `<div class="result-card"><div class="copy-block">Network error: ${escHtml(err.message)}</div></div>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderEmailCard(container, r, toEmail) {
+            const uid = 'em_' + Date.now();
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail || '')}&su=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+            const mailtoUrl = `mailto:${encodeURIComponent(toEmail || '')}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`;
+            container.innerHTML = `
+                <div class="result-card">
+                    <div class="result-header">
+                        <h4>Email Draft (${escHtml(r.recipientRole || 'Outreach')})</h4>
+                        <span class="status-pill">Ready to Review</span>
+                    </div>
+                    <div class="form-field" style="margin-bottom:10px;">
+                        <label>Subject Line</label>
+                        <input id="${uid}_sub" value="${escHtml(r.subject)}">
+                    </div>
+                    <div class="form-field" style="margin-bottom:10px;">
+                        <label>Email Body (Edit before sending)</label>
+                        <textarea id="${uid}_body" style="min-height:190px;">${escHtml(r.body)}</textarea>
+                    </div>
+                    <div class="action-row">
+                        <button type="button" class="btn-soft" onclick="copyText(document.getElementById('${uid}_sub').value + '\\n\\n' + document.getElementById('${uid}_body').value, 'Cold Email')">Copy Email</button>
+                        <a class="btn-primary" style="text-decoration:none;padding:9px 15px;font-size:13px;" target="_blank" rel="noopener" href="${gmailUrl}">
+                            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect width="22" height="16" x="1" y="4" rx="2" fill="#FFFFFF"/><path fill="#4285F4" d="M2 6.5v11A1.5 1.5 0 0 0 3.5 19H6V9.7L2 6.5z"/><path fill="#34A853" d="M22 6.5v11a1.5 1.5 0 0 1-1.5 1.5H18V9.7l4-3.2z"/><path fill="#EA4335" d="M18 9.7l4-3.2A1.5 1.5 0 0 0 19.6 5L12 10.7 4.4 5A1.5 1.5 0 0 0 2 6.5l4 3.2L12 14.3l6-4.6z"/></svg>
+                            Open in Gmail
+                        </a>
+                        <a class="btn-outline" href="${mailtoUrl}">Open Mail App</a>
+                        ${toEmail ? `<button type="button" class="btn-outline" onclick="dispatchViaRelay('${escHtml(toEmail)}', '${uid}')">Send via Relay</button>` : ''}
+                    </div>
+                    ${Array.isArray(r.bestPractices) ? `<div style="margin-top:12px;font-size:12.5px;color:#475569;"><b>Quick Tips:</b> ${r.bestPractices.map(escHtml).join(' &bull; ')}</div>` : ''}
+                </div>`;
+        }
+
+        async function dispatchViaRelay(toEmail, uid) {
+            const subject = document.getElementById(uid + '_sub').value;
+            const body = document.getElementById(uid + '_body').value;
+            try {
+                const csrf = window.TechIndroAuth ? await window.TechIndroAuth.ensureCsrfToken() : '';
+                const res = await fetch('/api/mcp/send-email', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) },
+                    body: JSON.stringify({ to: toEmail, subject, body })
+                });
+                const d = await res.json();
+                if (d.success) {
+                    showToast('Email sent via Tech Indro Relay');
+                } else if (d.gmailUrl) {
+                    showToast(d.message || 'Opening Gmail Compose to send from your inbox');
+                    window.open(d.gmailUrl, '_blank', 'noopener');
+                } else {
+                    showToast(d.error || 'Could not send via relay');
+                }
+            } catch (e) {
+                showToast('Network error');
+            }
+        }
+
+        async function generateColdEmail() {
+            const btn = document.getElementById('emailSubmitBtn');
+            const out = document.getElementById('emailResult');
+            const toEmail = document.getElementById('emToEmail').value.trim();
+            btn.disabled = true;
+            renderTrace('emailTrace', ['Drafting your email...']);
+            out.innerHTML = '<div class="result-card"><div class="copy-block">Writing a short, clean email draft...</div></div>';
+            try {
+                const data = await callMcp('draft_cold_email', '', {
+                    studentName: document.getElementById('emName').value,
+                    targetRole: document.getElementById('emRole').value,
+                    company: document.getElementById('emCompany').value,
+                    recipientRole: document.getElementById('emRecipientRole').value,
+                    recipientName: document.getElementById('emRecipientName').value,
+                    skills: document.getElementById('emSkills').value,
+                    projectHighlight: document.getElementById('emProject').value
+                });
+                renderTrace('emailTrace', data.trace || []);
+                renderEmailCard(out, data.result, toEmail);
+            } catch (e) {
+                out.innerHTML = `<div class="result-card"><div class="copy-block">Error: ${escHtml(e.message)}</div></div>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderLinkedInCard(container, r) {
+            const uid = 'li_' + Date.now();
+            const searchQuery = encodeURIComponent((r.company || '') + ' ' + (r.recipientType || 'Software Engineer'));
+            const linkedInSearchUrl = `https://www.linkedin.com/search/results/people/?keywords=${searchQuery}`;
+            container.innerHTML = `
+                <div class="result-card">
+                    <div class="result-header">
+                        <h4>LinkedIn Messages for ${escHtml(r.company || 'Company')}</h4>
+                        <span class="status-pill">${r.connectionNoteLength || (r.connectionNote || '').length} / 300 chars</span>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                            <b style="font-size:13px;color:#0F172A;">1. Connection Invite Note (Under 300 chars)</b>
+                            <button type="button" class="btn-outline" onclick="copyText(document.getElementById('${uid}_note').innerText, 'Connection Note')">Copy Note</button>
+                        </div>
+                        <div class="copy-block" id="${uid}_note">${escHtml(r.connectionNote)}</div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                            <b style="font-size:13px;color:#0F172A;">2. Main Referral Message</b>
+                            <button type="button" class="btn-outline" onclick="copyText(document.getElementById('${uid}_dm').innerText, 'Referral Message')">Copy Message</button>
+                        </div>
+                        <div class="copy-block" id="${uid}_dm">${escHtml(r.referralDm)}</div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                            <b style="font-size:13px;color:#0F172A;">3. Follow-Up After 3 Days</b>
+                            <button type="button" class="btn-outline" onclick="copyText(document.getElementById('${uid}_fu').innerText, 'Follow-up')">Copy Follow-up</button>
+                        </div>
+                        <div class="copy-block" id="${uid}_fu">${escHtml(r.followUpDm)}</div>
+                    </div>
+                    <div class="action-row">
+                        <a class="btn-primary" style="background:#0A66C2;text-decoration:none;padding:9px 16px;font-size:13px;" target="_blank" rel="noopener" href="${linkedInSearchUrl}">
+                            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="4" fill="#FFFFFF"/><path fill="#0A66C2" d="M8.1 10.1H5.7v7.7h2.4v-7.7zM6.9 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm11.4 6.6c0-2.1-1.1-3.1-2.7-3.1-1.2 0-1.9.7-2.2 1.2v-1h-2.3c0 .7 0 7.7 0 7.7h2.4v-4.3c0-.2 0-.5.1-.6.2-.5.7-1 1.4-1 1 0 1.4.8 1.4 1.9v4h2.4l-.1-4.8z"/></svg>
+                            Find ${escHtml(r.company || 'Company')} People on LinkedIn
+                        </a>
+                    </div>
+                </div>`;
+        }
+
+        async function generateLinkedIn() {
+            const btn = document.getElementById('liSubmitBtn');
+            const out = document.getElementById('liResult');
+            btn.disabled = true;
+            renderTrace('liTrace', ['Drafting LinkedIn referral messages...']);
+            out.innerHTML = '<div class="result-card"><div class="copy-block">Preparing connection note and referral message...</div></div>';
+            try {
+                const data = await callMcp('draft_linkedin_referral', '', {
+                    studentName: document.getElementById('liName').value,
+                    company: document.getElementById('liCompany').value,
+                    targetRole: document.getElementById('liRole').value,
+                    recipientType: document.getElementById('liRecipientType').value,
+                    recipientName: document.getElementById('liRecipientName').value,
+                    jobLink: document.getElementById('liJobLink').value,
+                    projectHighlight: document.getElementById('liProject').value
+                });
+                renderTrace('liTrace', data.trace || []);
+                renderLinkedInCard(out, data.result);
+            } catch (e) {
+                out.innerHTML = `<div class="result-card"><div class="copy-block">Error: ${escHtml(e.message)}</div></div>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderDeckCard(container, deck) {
+            lastGeneratedDeck = deck;
+            const slides = deck.slides || [];
+            container.innerHTML = `
+                <div class="result-card">
+                    <div class="result-header">
+                        <div>
+                            <h4>${escHtml(deck.topic)} (${slides.length} Slides)</h4>
+                            <span style="font-size:12.5px;color:#475569;">Audience: ${escHtml(deck.audience)}</span>
+                        </div>
+                        <div class="action-row" style="margin-top:0;">
+                            <button type="button" class="btn-primary" onclick="downloadPptxDeck()"><i data-lucide="download" style="width:15px;height:15px;"></i> Download .pptx</button>
+                            <button type="button" class="btn-outline" onclick="downloadHtmlSlides()">Download HTML Slides</button>
+                        </div>
+                    </div>
+                    <div class="slides-grid">
+                        ${slides.map(s => `
+                            <div class="slide-card">
+                                <div class="slide-num">Slide ${s.slideNumber}</div>
+                                <h5 class="slide-title">${escHtml(s.title)}</h5>
+                                ${s.subtitle ? `<p class="slide-sub">${escHtml(s.subtitle)}</p>` : ''}
+                                <ul class="slide-bullets">${(s.bullets || []).map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>
+                                ${s.speakerNotes ? `<div class="slide-notes"><b>Speaker Note:</b> ${escHtml(s.speakerNotes)}</div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function generatePptDeck() {
+            const btn = document.getElementById('pptSubmitBtn');
+            const out = document.getElementById('pptResult');
+            btn.disabled = true;
+            renderTrace('pptTrace', ['Structuring your slides...']);
+            out.innerHTML = '<div class="result-card"><div class="copy-block">Organizing slide headings, bullets, and speaker notes...</div></div>';
+            try {
+                const data = await callMcp('build_presentation_deck', '', {
+                    topic: document.getElementById('pptTopic').value || 'Student Tech Project Pitch',
+                    audience: document.getElementById('pptAudience').value,
+                    slideCount: Number(document.getElementById('pptCount').value || 7)
+                });
+                renderTrace('pptTrace', data.trace || []);
+                renderDeckCard(out, data.result);
+            } catch (e) {
+                out.innerHTML = `<div class="result-card"><div class="copy-block">Error: ${escHtml(e.message)}</div></div>`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // Pure-JS Zero-Dependency Store-ZIP & OOXML (.pptx) Exporter (White & Orange Theme)
+        function xmlEsc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+        }
+
+        function crc32(bytes) {
+            let c = 0xFFFFFFFF;
+            for (let i = 0; i < bytes.length; i++) {
+                c ^= bytes[i];
+                for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1));
+            }
+            return (c ^ 0xFFFFFFFF) >>> 0;
+        }
+
+        function buildStoreZip(files) {
+            const enc = new TextEncoder();
+            const chunks = [];
+            const centralDir = [];
+            let offset = 0;
+
+            files.forEach(file => {
+                const nameBytes = enc.encode(file.name);
+                const dataBytes = typeof file.content === 'string' ? enc.encode(file.content) : file.content;
+                const crc = crc32(dataBytes);
+
+                const localHdr = new Uint8Array(30 + nameBytes.length);
+                const lv = new DataView(localHdr.buffer);
+                lv.setUint32(0, 0x04034B50, true);
+                lv.setUint16(4, 20, true);
+                lv.setUint16(8, 0, true);
+                lv.setUint32(14, crc, true);
+                lv.setUint32(18, dataBytes.length, true);
+                lv.setUint32(22, dataBytes.length, true);
+                lv.setUint16(26, nameBytes.length, true);
+                localHdr.set(nameBytes, 30);
+                chunks.push(localHdr, dataBytes);
+
+                const cdHdr = new Uint8Array(46 + nameBytes.length);
+                const cv = new DataView(cdHdr.buffer);
+                cv.setUint32(0, 0x02014B50, true);
+                cv.setUint16(4, 20, true);
+                cv.setUint16(6, 20, true);
+                cv.setUint32(16, crc, true);
+                cv.setUint32(20, dataBytes.length, true);
+                cv.setUint32(24, dataBytes.length, true);
+                cv.setUint16(28, nameBytes.length, true);
+                cv.setUint32(42, offset, true);
+                cdHdr.set(nameBytes, 46);
+                centralDir.push(cdHdr);
+
+                offset += localHdr.length + dataBytes.length;
+            });
+
+            const cdSize = centralDir.reduce((s, a) => s + a.length, 0);
+            const eocd = new Uint8Array(22);
+            const ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054B50, true);
+            ev.setUint16(8, files.length, true);
+            ev.setUint16(10, files.length, true);
+            ev.setUint32(12, cdSize, true);
+            ev.setUint32(16, offset, true);
+
+            return new Blob([...chunks, ...centralDir, eocd], {
+                type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+            });
+        }
+
+        function downloadPptxDeck() {
+            if (!lastGeneratedDeck || !Array.isArray(lastGeneratedDeck.slides)) return;
+            const slides = lastGeneratedDeck.slides;
+            const files = [];
+
+            const slideOverrides = slides.map((_, idx) =>
+                `<Override PartName="/ppt/slides/slide${idx + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`
+            ).join('');
+
+            files.push({
+                name: '[Content_Types].xml',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+${slideOverrides}
+</Types>`
+            });
+
+            files.push({
+                name: '_rels/.rels',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`
+            });
+
+            const sldIds = slides.map((_, idx) => `<p:sldId id="${256 + idx}" r:id="rId${idx + 2}"/>`).join('');
+            const presRels = slides.map((_, idx) =>
+                `<Relationship Id="rId${idx + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${idx + 1}.xml"/>`
+            ).join('');
+
+            files.push({
+                name: 'ppt/presentation.xml',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>
+<p:sldIdLst>${sldIds}</p:sldIdLst>
+<p:sldSz cx="12192000" cy="6858000"/>
+<p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`
+            });
+
+            files.push({
+                name: 'ppt/_rels/presentation.xml.rels',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+${presRels}
+<Relationship Id="rId${slides.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+</Relationships>`
+            });
+
+            files.push({
+                name: 'ppt/slideMasters/slideMaster1.xml',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+</p:sldMaster>`
+            });
+
+            files.push({
+                name: 'ppt/slideMasters/_rels/slideMaster1.xml.rels',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`
+            });
+
+            files.push({
+                name: 'ppt/slideLayouts/slideLayout1.xml',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank">
+<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+</p:sldLayout>`
+            });
+
+            files.push({
+                name: 'ppt/slideLayouts/_rels/slideLayout1.xml.rels',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`
+            });
+
+            files.push({
+                name: 'ppt/theme/theme1.xml',
+                content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="TechIndroTheme">
+<a:themeElements>
+<a:clrScheme name="TechIndro"><a:dk1><a:srgbClr val="0F172A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="475569"/></a:dk2><a:lt2><a:srgbClr val="F8FAFC"/></a:lt2><a:accent1><a:srgbClr val="FF6600"/></a:accent1><a:accent2><a:srgbClr val="1E293B"/></a:accent2><a:accent3><a:srgbClr val="059669"/></a:accent3><a:accent4><a:srgbClr val="2563EB"/></a:accent4><a:accent5><a:srgbClr val="D97706"/></a:accent5><a:accent6><a:srgbClr val="64748B"/></a:accent6><a:hlink><a:srgbClr val="FF6600"/></a:hlink><a:folHlink><a:srgbClr val="475569"/></a:folHlink></a:clrScheme>
+<a:fontScheme name="TechIndro"><a:majorFont><a:latin typeface="Plus Jakarta Sans"/></a:majorFont><a:minorFont><a:latin typeface="Plus Jakarta Sans"/></a:minorFont></a:fontScheme>
+<a:fmtScheme name="TechIndro"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme>
+</a:themeElements>
+</a:theme>`
+            });
+
+            slides.forEach((s, idx) => {
+                const bulletParas = (s.bullets || []).map(b =>
+                    `<a:p><a:pPr marL="342900" indent="-228600"><a:buFont typeface="Arial"/><a:buChar char="•"/><a:spcAft><a:spcPts pts="1000"/></a:spcAft></a:pPr><a:r><a:rPr lang="en-US" sz="2000"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill></a:rPr><a:t>${xmlEsc(b)}</a:t></a:r></a:p>`
+                ).join('');
+
+                files.push({
+                    name: `ppt/slides/slide${idx + 1}.xml`,
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>
+<p:spTree>
+<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>
+<p:sp><p:nvSpPr><p:cNvPr id="2" name="AccentBar"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="152400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="FF6600"/></a:solidFill></p:spPr></p:sp>
+<p:sp><p:nvSpPr><p:cNvPr id="3" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="762000" y="457200"/><a:ext cx="10668000" cy="1100000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="3200" b="1"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill></a:rPr><a:t>${xmlEsc((idx + 1) + '. ' + (s.title || ''))}</a:t></a:r></a:p>${s.subtitle ? `<a:p><a:r><a:rPr lang="en-US" sz="1600"><a:solidFill><a:srgbClr val="FF6600"/></a:solidFill></a:rPr><a:t>${xmlEsc(s.subtitle)}</a:t></a:r></a:p>` : ''}</p:txBody></p:sp>
+<p:sp><p:nvSpPr><p:cNvPr id="4" name="Bullets"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="762000" y="1828800"/><a:ext cx="10668000" cy="4000000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>${bulletParas}</p:txBody></p:sp>
+<p:sp><p:nvSpPr><p:cNvPr id="5" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="762000" y="6150000"/><a:ext cx="10668000" cy="450000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="1100"><a:solidFill><a:srgbClr val="64748B"/></a:solidFill></a:rPr><a:t>Tech Indro | Slide ${idx + 1} of ${slides.length}</a:t></a:r></a:p></p:txBody></p:sp>
+</p:spTree></p:cSld></p:sld>`
+                });
+
+                files.push({
+                    name: `ppt/slides/_rels/slide${idx + 1}.xml.rels`,
+                    content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+</Relationships>`
+                });
+            });
+
+            const blob = buildStoreZip(files);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const slug = (lastGeneratedDeck.topic || 'presentation').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'deck';
+            a.href = url;
+            a.download = slug + '.pptx';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Downloaded ' + slug + '.pptx');
+        }
+
+        function downloadHtmlSlides() {
+            if (!lastGeneratedDeck || !Array.isArray(lastGeneratedDeck.slides)) return;
+            const slidesHtml = lastGeneratedDeck.slides.map(s => `
+                <section class="deck-slide" style="min-height:86vh;background:#FFFFFF;border:1px solid #E2E8F0;border-top:6px solid #FF6600;padding:48px;margin-bottom:24px;border-radius:16px;font-family:sans-serif;box-sizing:border-box;page-break-after:always;">
+                    <div style="color:#FF6600;font-weight:800;font-size:13px;letter-spacing:1px;">SLIDE ${s.slideNumber}</div>
+                    <h1 style="font-size:34px;color:#0F172A;margin:8px 0;">${escHtml(s.title)}</h1>
+                    <p style="font-size:18px;color:#475569;margin:0 0 24px;">${escHtml(s.subtitle)}</p>
+                    <ul style="font-size:20px;line-height:1.8;color:#1E293B;">${(s.bullets || []).map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>
+                    ${s.speakerNotes ? `<p style="margin-top:28px;padding-top:14px;border-top:1px dashed #CBD5E1;font-size:14px;color:#475569;"><b>Speaker Note:</b> ${escHtml(s.speakerNotes)}</p>` : ''}
+                </section>`).join('');
+            const doc = [
+                '<!doctype html><html><head><meta charset="utf-8">',
+                '<title>' + escHtml(lastGeneratedDeck.topic) + '</title>',
+                '<style>@media print{.no-print{display:none;}}</style>',
+                '</head><body style="max-width:960px;margin:24px auto;background:#F8FAFC;padding:16px;">',
+                '<div class="no-print" style="display:flex;justify-content:space-between;align-items:center;color:#0F172A;font-family:sans-serif;margin-bottom:16px;">',
+                '<strong>' + escHtml(lastGeneratedDeck.topic) + '</strong>',
+                '<button onclick="window.print()" style="background:#FF6600;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Save / Print PDF</button>',
+                '</div>',
+                slidesHtml,
+                '<' + '/body><' + '/html>'
+            ].join('');
+            const blob = new Blob([doc], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'presentation-slides.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Downloaded presentation-slides.html');
         }
     </script>
 </body>

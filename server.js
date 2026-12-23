@@ -19,6 +19,7 @@ const mongoService = require('./src/services/mongo');
 const redisClient = require('./src/services/redisClient');
 const kafkaClient = require('./src/services/kafkaClient');
 const emailService = require('./src/services/email');
+const mcpOutreach = require('./src/services/mcp-outreach');
 kafkaClient.startConsumer().catch(err => console.warn('[Kafka] Background consumer start error:', err.message));
 
 // Tech Indro FastAPI + LangChain RAG Microservice Configuration
@@ -346,6 +347,7 @@ function csrfMiddleware(req, res, next) {
         fullPath.includes('/payments/razorpay/verify') ||
         fullPath.startsWith('/api/kroki') || req.path === '/kroki' ||
         fullPath.startsWith('/api/chat') || req.path === '/chat' ||
+        fullPath.startsWith('/api/mcp/execute') ||
         fullPath.startsWith('/api/ai/') || req.path.startsWith('/ai/') ||
         fullPath.startsWith('/api/tts/') ||
         fullPath.startsWith('/api/inspiro') ||
@@ -405,8 +407,9 @@ function sendHtmlWithI18n(res, filePath) {
         let html = fs.readFileSync(filePath, 'utf8');
         if (!html.includes('ti-i18n.js')) {
             const tag = '<script src="/ti-i18n.js" defer></script>';
-            if (html.includes('</body>')) {
-                html = html.replace('</body>', `    ${tag}\n</body>`);
+            const bodyIdx = html.lastIndexOf('</body>');
+            if (bodyIdx !== -1) {
+                html = html.slice(0, bodyIdx) + `    ${tag}\n` + html.slice(bodyIdx);
             } else {
                 html += `\n${tag}`;
             }
@@ -8386,6 +8389,267 @@ app.post('/api/agents/roadmap/rebalance', (req, res) => {
         return res.json({ success: true, roadmap });
     } catch (e) {
         return res.status(500).json({ success: false, error: 'Failed to rebalance roadmap.' });
+    }
+});
+
+// ============================================================================
+// TECH INDRO MCP AGENT HTTP BRIDGE (Outreach, Cold Email, LinkedIn, PPT Deck)
+// ============================================================================
+const MCP_HTTP_TOOLS = [
+    { name: 'draft_cold_email', server: 'gmail', category: 'Outreach', description: 'Draft personalized cold emails for jobs & internships to founders or recruiters.' },
+    { name: 'draft_linkedin_referral', server: 'linkedin', category: 'Outreach', description: 'Generate <=300 char connection note, referral DM, and follow-up for developers/founders.' },
+    { name: 'build_presentation_deck', server: 'slides', category: 'Productivity', description: 'Create a 5-10 slide PPT presentation deck with speaker notes & downloadable .pptx.' },
+    { name: 'outreach_playbook', server: 'coach', category: 'Guidance', description: 'Step-by-step guide on how to request referrals, send cold emails, and follow up.' },
+    { name: 'list_live_jobs', server: 'core', category: 'Jobs', description: 'Query real live tech jobs and internships from the Tech Indro database.' },
+    { name: 'get_course_catalog', server: 'core', category: 'Courses', description: 'Search structured Tech Indro courses and roadmaps.' },
+    { name: 'verify_certificate', server: 'core', category: 'Verification', description: 'Verify a Tech Indro certificate ID.' }
+];
+
+function detectMcpIntent(promptText = '') {
+    const q = String(promptText).toLowerCase();
+    if (/(ppt|powerpoint|slide|presentation|deck|pitch deck)/.test(q)) return 'build_presentation_deck';
+    if (/(linkedin|referral|refer|developer ko|engineer ko|connection note|dm )/.test(q)) return 'draft_linkedin_referral';
+    if (/(cold mail|cold email|email likh|mail likh|mail bhej|gmail|founder ko email|internship email|job email)/.test(q)) return 'draft_cold_email';
+    if (/(job|internship|vacancy|opening|hiring|package|lpa)/.test(q)) return 'list_live_jobs';
+    if (/(course|syllabus|learn|python|roadmap|curriculum)/.test(q)) return 'get_course_catalog';
+    if (/(kaise|how to|guide|tip|tarika|strategy|format|mistake|follow up|followup)/.test(q)) return 'outreach_playbook';
+    return 'bot_chat';
+}
+
+app.get('/api/mcp/tools', (req, res) => {
+    res.json({
+        success: true,
+        protocol: 'MCP v1.0',
+        emailDispatchReady: Boolean(process.env.BREVO_API_KEY),
+        tools: MCP_HTTP_TOOLS
+    });
+});
+
+app.post('/api/mcp/execute', chatLimiter, async (req, res) => {
+    try {
+        const { tool = 'auto', prompt = '', args = {}, activeServers = {} } = req.body || {};
+        const selectedTool = tool === 'auto' ? detectMcpIntent(prompt) : String(tool);
+        const trace = [];
+
+        if (selectedTool === 'draft_cold_email') {
+            const inputArgs = {
+                ...args,
+                studentName: args.studentName || args.name,
+                targetRole: args.targetRole || (prompt ? 'Software Engineering / Tech Intern' : undefined),
+                company: args.company || (prompt ? 'Target Startup' : undefined)
+            };
+            const base = mcpOutreach.buildColdEmail(inputArgs);
+            if (prompt || args.company || args.targetRole) {
+                const sys = 'You write plain, honest, human-sounding cold emails for Indian engineering students. Keep sentences short, natural, and direct. Use ONLY the facts, skills, and project details given by the user—never invent fake metrics (like 10k req/sec) or bracket placeholders like [College]. Strictly avoid AI buzzwords (no delve, thrive, leverage, impressed by your work, admire, cutting-edge, synergy, or em-dashes). Return ONLY valid JSON with keys: subject (string), body (string), followUpBody (string), bestPractices (array of 3 short practical tips). No emojis.';
+                const usr = `Student request: ${prompt || 'Draft cold email'}\nStudent Name: ${inputArgs.studentName || 'Student'}\nRole: ${inputArgs.targetRole || ''}\nCompany: ${inputArgs.company || ''}\nRecipient: ${inputArgs.recipientRole || 'Founder / Hiring Manager'}\nRecipient Name: ${inputArgs.recipientName || ''}\nSkills/Project: ${inputArgs.skills || ''} ${inputArgs.projectHighlight || ''}\nPortfolio: ${inputArgs.portfolioUrl || ''}`;
+                const ai = await callAgentJsonLLM(sys, usr);
+                if (ai && ai.subject && ai.body) {
+                    base.subject = String(ai.subject);
+                    base.body = String(ai.body);
+                    if (ai.followUpBody) base.followUpBody = String(ai.followUpBody);
+                    if (Array.isArray(ai.bestPractices) && ai.bestPractices.length) {
+                        base.bestPractices = ai.bestPractices.slice(0, 4).map(String);
+                    }
+                }
+            }
+            trace.push('Cold email draft ready for Gmail');
+            return res.json({ success: true, tool: selectedTool, trace, result: base });
+        }
+
+        if (selectedTool === 'draft_linkedin_referral') {
+            const inputArgs = { ...args };
+            const base = mcpOutreach.buildLinkedInReferral(inputArgs);
+            const sys = 'You write natural, concise LinkedIn messages for Indian engineering students asking developers or founders for referrals. Sound like a real person, not a template. Use ONLY details provided—never invent metrics or [College] placeholders, and avoid cliché phrases like "impressed by your work", "would love to pick your brain", buzzwords, or em-dashes. Return ONLY valid JSON with keys: connectionNote (MUST be under 290 characters), referralDm (short 4-5 line DM), followUpDm (2-line polite follow-up), checklist (array of 3 short tips). No emojis.';
+            const usr = `Student request: ${prompt || 'Draft LinkedIn referral message'}\nStudent Name: ${inputArgs.studentName || 'Student'}\nTarget Role: ${inputArgs.targetRole || 'SDE / Intern'}\nCompany: ${inputArgs.company || 'Company'}\nRecipient Type: ${inputArgs.recipientType || 'Software Engineer / Founder'}\nRecipient Name: ${inputArgs.recipientName || ''}\nProject Highlight: ${inputArgs.projectHighlight || ''}\nJob Link/ID: ${inputArgs.jobLink || ''}`;
+            const ai = await callAgentJsonLLM(sys, usr);
+            if (ai && ai.connectionNote && ai.referralDm) {
+                let note = String(ai.connectionNote).trim();
+                if (note.length > 295) note = note.slice(0, 292) + '...';
+                base.connectionNote = note;
+                base.connectionNoteLength = note.length;
+                base.referralDm = String(ai.referralDm);
+                if (ai.followUpDm) base.followUpDm = String(ai.followUpDm);
+                if (Array.isArray(ai.checklist) && ai.checklist.length) {
+                    base.checklist = ai.checklist.slice(0, 4).map(String);
+                }
+            }
+            trace.push(`Checked 300-char LinkedIn limit (${base.connectionNoteLength}/300)`);
+            return res.json({ success: true, tool: selectedTool, trace, result: base });
+        }
+
+        if (selectedTool === 'build_presentation_deck') {
+            const inputArgs = {
+                topic: args.topic || prompt || 'Student Technical Project',
+                audience: args.audience || 'Review Panel',
+                slideCount: args.slideCount || 7
+            };
+            const base = mcpOutreach.buildPresentationDeck(inputArgs);
+            const sys = 'You structure clear, practical student presentations. Write plain, concrete bullet points without AI buzzwords or fluff. Return ONLY valid JSON with key "slides", an array of objects each having: slideNumber (int), title (string), subtitle (string), bullets (array of 3 short concrete strings), speakerNotes (1-2 natural sentences). No emojis.';
+            const usr = `Create exactly ${base.slideCount} slides on topic: "${base.topic}" for audience: "${base.audience}". Extra context: ${prompt || ''}`;
+            const ai = await callAgentJsonLLM(sys, usr);
+            if (ai && Array.isArray(ai.slides) && ai.slides.length >= 3) {
+                base.slides = ai.slides.slice(0, 10).map((s, idx) => ({
+                    slideNumber: idx + 1,
+                    title: String(s.title || `Slide ${idx + 1}`),
+                    subtitle: String(s.subtitle || ''),
+                    bullets: Array.isArray(s.bullets) ? s.bullets.slice(0, 5).map(String) : [],
+                    speakerNotes: String(s.speakerNotes || '')
+                }));
+                base.slideCount = base.slides.length;
+            }
+            trace.push(`Built ${base.slideCount} slides ready for .pptx download`);
+            return res.json({ success: true, tool: selectedTool, trace, result: base });
+        }
+
+        if (selectedTool === 'outreach_playbook') {
+            const goal = args.goal || (/ppt|slide/.test(prompt.toLowerCase()) ? 'ppt' : /founder/.test(prompt.toLowerCase()) ? 'founder_dm' : /email|mail/.test(prompt.toLowerCase()) ? 'cold_email' : 'referral');
+            const base = mcpOutreach.buildOutreachPlaybook({ goal });
+            if (prompt) {
+                const advice = await callGeminiForFeature(
+                    prompt,
+                    'You are a senior Indian software engineer mentoring a college student. Answer in natural, everyday Hinglish or English depending on the question. Give clear numbered steps on asking for referrals, sending cold emails, reaching out to founders, or making project presentations. Sound genuinely human—avoid corporate or AI buzzwords, hype, and emojis.',
+                    0.4
+                );
+                if (advice) base.aiAnswer = advice;
+            }
+            trace.push('Prepared step-by-step outreach notes');
+            return res.json({ success: true, tool: selectedTool, trace, result: base });
+        }
+
+        if (selectedTool === 'list_live_jobs') {
+            const db = readDB();
+            const jobs = Array.isArray(db.jobs) ? db.jobs : [];
+            const kw = String(args.keyword || '').toLowerCase().trim();
+            const filtered = kw
+                ? jobs.filter(j => (`${j.title || ''} ${j.company || ''} ${j.location || ''}`).toLowerCase().includes(kw))
+                : jobs;
+            trace.push(`Found ${filtered.length} matching roles`);
+            return res.json({
+                success: true,
+                tool: selectedTool,
+                trace,
+                result: {
+                    total: filtered.length,
+                    jobs: filtered.slice(0, 8).map(j => ({
+                        id: j.id,
+                        title: j.title,
+                        company: j.company,
+                        location: j.location,
+                        salary: j.salary || j.ctc || 'Competitive',
+                        url: j.url || 'index.html#live-jobs'
+                    }))
+                }
+            });
+        }
+
+        if (selectedTool === 'get_course_catalog') {
+            let courses = [];
+            try {
+                courses = JSON.parse(fs.readFileSync(path.join(__dirname, 'courses.json'), 'utf8'));
+            } catch {}
+            const q = String(args.query || '').toLowerCase().trim();
+            const filtered = q
+                ? courses.filter(c => (`${c.title || ''} ${c.description || ''}`).toLowerCase().includes(q))
+                : courses;
+            trace.push(`Found ${filtered.length} courses`);
+            return res.json({
+                success: true,
+                tool: selectedTool,
+                trace,
+                result: {
+                    total: filtered.length,
+                    courses: filtered.slice(0, 8).map(c => ({ id: c.id, title: c.title, duration: c.duration, price: c.price }))
+                }
+            });
+        }
+
+        if (selectedTool === 'verify_certificate') {
+            const db = readDB();
+            const certs = Array.isArray(db.certificates) ? db.certificates : [];
+            const cid = String(args.certId || '').trim().toLowerCase();
+            const found = cid ? certs.find(c => String(c.certId || '').toLowerCase() === cid) : null;
+            trace.push(`Checked certificate ${args.certId || ''}`);
+            return res.json({
+                success: true,
+                tool: selectedTool,
+                trace,
+                result: found ? { verified: true, certificate: found } : { verified: false, certId: args.certId || '' }
+            });
+        }
+
+        // General Student Career & Outreach Helper fallback
+        const enabledNames = Object.keys(activeServers || {}).filter(k => activeServers[k]).join(', ') || 'core, gmail, linkedin, slides, coach';
+        const reply = await callGeminiForFeature(
+            prompt || 'How can I reach out for tech referrals and internships?',
+            `You are a senior software engineer helping a student in everyday Hinglish or English (connected tools: ${enabledNames}). Help them write natural cold emails, ask developers or founders for LinkedIn referrals, structure PPTs, and prepare for tech jobs. Sound warm, practical, and completely human without buzzwords or emojis.`,
+            0.45
+        );
+        trace.push('Response ready');
+        return res.json({
+            success: true,
+            tool: 'bot_chat',
+            trace,
+            result: {
+                answer: reply || mcpOutreach.buildOutreachPlaybook({ goal: 'referral' }).steps.join('\n')
+            }
+        });
+    } catch (err) {
+        console.error('[MCP Execute Error]:', err);
+        return res.status(500).json({ success: false, error: 'Could not complete that request. Please try again.' });
+    }
+});
+
+app.post('/api/mcp/send-email', chatLimiter, async (req, res) => {
+    try {
+        const { to, subject, body, senderEmail } = req.body || {};
+        const cleanTo = String(to || '').trim();
+        const cleanSub = String(subject || '').trim();
+        const cleanBody = String(body || '').trim();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanTo)) {
+            return res.status(400).json({ success: false, error: 'Please enter a valid recipient email address.' });
+        }
+        if (!cleanSub || !cleanBody) {
+            return res.status(400).json({ success: false, error: 'Subject and email body are required.' });
+        }
+
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(cleanTo)}&su=${encodeURIComponent(cleanSub)}&body=${encodeURIComponent(cleanBody)}`;
+        const mailtoUrl = `mailto:${encodeURIComponent(cleanTo)}?subject=${encodeURIComponent(cleanSub)}&body=${encodeURIComponent(cleanBody)}`;
+
+        if (!process.env.BREVO_API_KEY) {
+            return res.json({
+                success: false,
+                code: 'RELAY_NOT_CONFIGURED',
+                message: 'Server email relay is not configured; open Gmail Compose to send directly from your inbox.',
+                gmailUrl,
+                mailtoUrl
+            });
+        }
+
+        const footerNote = senderEmail ? `\n\n---\nStudent Contact: ${String(senderEmail).trim()}` : '';
+        const textOut = cleanBody + footerNote;
+        const htmlOut = `<div style="font-family:sans-serif;line-height:1.6;color:#111827;white-space:pre-wrap;">${sanitizeHtml(textOut)}</div>`;
+
+        const sent = await emailService.sendEmail({
+            to: cleanTo,
+            subject: cleanSub,
+            html: htmlOut,
+            text: textOut
+        });
+
+        if (!sent.success) {
+            return res.status(502).json({
+                success: false,
+                error: sent.error || 'Email relay failed',
+                gmailUrl,
+                mailtoUrl
+            });
+        }
+
+        return res.json({ success: true, messageId: sent.id, gmailUrl, mailtoUrl });
+    } catch (err) {
+        console.error('[MCP Send Email Error]:', err);
+        return res.status(500).json({ success: false, error: 'Failed to dispatch email.' });
     }
 });
 // ============================================================================
