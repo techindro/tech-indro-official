@@ -20,6 +20,7 @@ const redisClient = require('./src/services/redisClient');
 const kafkaClient = require('./src/services/kafkaClient');
 const emailService = require('./src/services/email');
 const mcpOutreach = require('./src/services/mcp-outreach');
+const piAgent = require('./src/services/pi-agent');
 const backupService = require('./src/services/backup');
 kafkaClient.startConsumer().catch(err => console.warn('[Kafka] Background consumer start error:', err.message));
 
@@ -2774,7 +2775,7 @@ app.get('/api/jobs', (req, res) => {
             if (filtered.length === 0) {
                 filtered = curated;
             }
-            fallbackMessage = 'Showing active 12-40 LPA product roles and internships aligned with Tech Indro tracks.';
+            fallbackMessage = 'No exact match found for that filter — showing active open roles instead.';
         }
 
         const totalJobs = filtered.length;
@@ -5007,19 +5008,45 @@ const handleJivaEvaluate = async (req, res) => {
             return res.status(400).json({ success: false, error: 'Please provide real resume text or project details (at least 30 characters).' });
         }
 
-        const lower = text.toLowerCase();
+        // Reject raw binary PDF/DOCX bytes accidentally submitted as text
+        const looksLikeBinaryPdfOrDocx =
+            /%PDF-\d/i.test(text) ||
+            /\/FlateDecode|\/Type\s*\/(?:Page|Catalog|Font|XRef)|endobj\b|startxref\b/i.test(text) ||
+            /^PK\x03\x04/.test(text);
+        const nonPrintableRatio = text.length > 0
+            ? ((text.match(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g) || []).length / text.length)
+            : 0;
+        if (looksLikeBinaryPdfOrDocx || nonPrintableRatio > 0.02) {
+            return res.status(400).json({
+                success: false,
+                error: 'Binary PDF/DOCX bytes detected instead of readable resume text. Please paste your resume text directly or upload a .txt/.md file.'
+            });
+        }
+
         const skillCatalog = [
             'python', 'javascript', 'typescript', 'react', 'next.js', 'node.js', 'express',
-            'docker', 'aws', 'kubernetes', 'mongodb', 'postgresql', 'sql', 'pytorch',
-            'tensorflow', 'opencv', 'ros', 'c++', 'java', 'git', 'github', 'fastapi',
-            'linux', 'html', 'css', 'tailwind', 'graphql', 'redis', 'kafka', 'langchain',
-            'rag', 'llm', 'system design', 'rest api', 'ci/cd', 'machine learning', 'deep learning'
+            'docker', 'aws', 'azure', 'gcp', 'kubernetes', 'mongodb', 'postgresql', 'mysql', 'sql',
+            'pytorch', 'tensorflow', 'scikit-learn', 'opencv', 'ros', 'c++', 'c#', '.net', 'go', 'golang',
+            'java', 'kotlin', 'swift', 'flutter', 'react native', 'git', 'github', 'fastapi', 'django', 'flask', 'spring',
+            'linux', 'terraform', 'jenkins', 'html', 'css', 'tailwind', 'angular', 'vue', 'graphql', 'redis', 'kafka',
+            'langchain', 'rag', 'llm', 'pandas', 'spark', 'airflow', 'snowflake', 'tableau', 'power bi',
+            'playwright', 'selenium', 'cypress', 'pytest', 'figma', 'ui/ux', 'cybersecurity', 'owasp',
+            'system design', 'rest api', 'ci/cd', 'machine learning', 'deep learning', 'nlp', 'dsa'
         ];
-        const detectedSkills = skillCatalog.filter(s => lower.includes(s));
+        const hasSkillBoundary = (haystack, kw) => {
+            const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(haystack);
+        };
+        const detectedSkills = skillCatalog.filter(s => hasSkillBoundary(text, s));
         const resumeHighlights = extractResumeHighlights(text, detectedSkills);
 
-        const evalPrompt = `You are "JIVA", Tech Indro's Autonomous Agentic AI HR & Talent Acquisition Lead.
-Read and evaluate ONLY this candidate's actual submitted resume below. Be honest and calibrated.
+        const isUsableKey = (k) => {
+            const v = String(k || '').trim();
+            return v.length > 16 && !v.startsWith('[') && !/^YOUR_/i.test(v);
+        };
+
+        const evalPrompt = `You are "JIVA", an AI-assisted hiring reviewer at Tech Indro.
+Read and evaluate ONLY this candidate's actual submitted resume below. Be honest, concise, and calibrated. Do NOT invent skills, projects, salary promises, or fake credentials.
 
 Candidate: ${candidate}
 Target Role: ${role}
@@ -5042,40 +5069,38 @@ Return a valid JSON object matching EXACTLY this structure (no markdown fences, 
 {
   "candidateName": "${candidate}",
   "decision": "ACCEPTED" | "CONTINGENT_ACCEPTED" | "UPSKILL_RECOMMENDED",
-  "decisionHeadline": "1 accurate headline summarizing decision based strictly on submitted resume",
-  "atsScore": number (35 to 98),
-  "cultureFitScore": number (45 to 98),
-  "technicalDepthScore": number (35 to 98),
-  "allocatedRole": "Role title best suited for them",
-  "recommendedBracket": "Calibrated compensation/fellowship tier based on verified experience",
-  "department": "Engineering / Applied AI Labs / Robotics / Full-Stack",
+  "decisionHeadline": "1 short factual headline based strictly on the submitted resume",
+  "atsScore": number (0 to 95),
+  "cultureFitScore": number (0 to 95),
+  "technicalDepthScore": number (0 to 95),
+  "allocatedRole": "${role}",
+  "recommendedBracket": "Ready for Technical Screening | Needs Further Review | Build Core Skills First",
+  "department": "Engineering / Data / AI / Cloud / QA / Security / Design",
   "reasoningSteps": [
     "Step 1 observation referencing actual skills/content from resume",
     "Step 2 observation referencing specific project or metric in resume",
-    "Step 3 ATS alignment observation",
-    "Step 4 final hiring rationale"
+    "Step 3 ATS alignment observation"
   ],
   "extractedSkills": ["Only skills actually found in the resume text"],
   "topStrengths": ["Strength directly observed in resume 1", "Strength 2"],
   "skillGaps": ["Real gap compared to target role 1", "Gap 2"],
-  "jivaHrVerdict": "A 2-3 sentence honest executive summary directly from Jiva referencing their actual resume.",
+  "jivaHrVerdict": "2 concise sentences referencing only what is actually in the resume.",
   "screeningQuestions": [
     "Resume-specific technical question citing exact project/skill/metric 1",
     "Resume-specific architecture or debugging question citing exact claim 2",
-    "Resume-specific stack trade-off question 3",
-    "Resume-specific impact/measurement question 4"
+    "Resume-specific stack trade-off question 3"
   ]
 }`;
 
         const llmProviders = [];
-        if (process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY') {
+        if (isUsableKey(process.env.GEMINI_API_KEY)) {
             llmProviders.push(async () => {
                 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
                 const response = await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: evalPrompt, config: { temperature: 0.35 } });
                 return response?.text || '';
             });
         }
-        if (process.env.GROQ_API_KEY && process.env.GROQ_API_KEY.trim() && process.env.GROQ_API_KEY !== 'YOUR_GROQ_API_KEY') {
+        if (isUsableKey(process.env.GROQ_API_KEY)) {
             llmProviders.push(async () => {
                 const gr = await fetch('https://api.groq.com/openai/v1/chat/completions', {
                     method: 'POST',
@@ -5111,38 +5136,55 @@ Return a valid JSON object matching EXACTLY this structure (no markdown fences, 
                         interviewResponses: [],
                         createdAt: new Date().toISOString()
                     });
-                    return res.json({ success: true, agent: 'JIVA-AI-HR-v2.6', data: parsed });
+                    return res.json({ success: true, agent: 'JIVA', data: parsed });
                 }
             } catch (llmErr) {
                 console.warn('[JIVA HR] LLM attempt failed:', llmErr.message);
             }
         }
 
-        // 2. Deterministic Resume-Signal Rubric Fallback (no random numbers, no generic questions)
-        const hasMetrics = /\b\d+(%|\+|ms|k|users|requests|learners|lpa)\b/i.test(text);
+        // 2. Deterministic Fallback Rubric (calibrated honestly; never inflates empty/weak resumes)
+        const hasMetrics = /\b\d+(?:\.\d+)?\s*(%|ms|sec|seconds|users|requests|req\/s|rps|qps|rows|gb|mb|x\b)/i.test(text);
         const hasLinks = Boolean(github || portfolio || /github\.com|linkedin\.com/i.test(text));
-        const lengthScore = Math.min(Math.floor(text.length / 60), 22);
-        const skillScore = Math.min(detectedSkills.length * 6, 48);
-        const atsScore = Math.min(25 + skillScore + lengthScore + (hasMetrics ? 8 : 0) + (hasLinks ? 5 : 0), 96);
-        const techScore = Math.min(20 + Math.min(detectedSkills.length * 7, 56) + (hasMetrics ? 10 : 0) + (hasLinks ? 6 : 0), 96);
-        const cultureScore = Math.min(45 + lengthScore + (hasMetrics ? 12 : 0) + (hasLinks ? 10 : 0), 94);
+        const wordCount = text.split(/\s+/).filter(Boolean).length;
+        const lengthScore = wordCount >= 120 ? 12 : (wordCount >= 60 ? 8 : (wordCount >= 25 ? 4 : 0));
+        const skillScore = Math.min(detectedSkills.length * 9, 63);
+        const atsScore = detectedSkills.length === 0
+            ? Math.min(18, lengthScore + (hasLinks ? 5 : 0))
+            : Math.min(10 + skillScore + lengthScore + (hasMetrics ? 10 : 0) + (hasLinks ? 5 : 0), 95);
+        const techScore = detectedSkills.length === 0
+            ? Math.min(15, lengthScore)
+            : Math.min(10 + Math.min(detectedSkills.length * 10, 65) + (hasMetrics ? 12 : 0) + (hasLinks ? 6 : 0), 95);
+        const cultureScore = Math.min(30 + lengthScore * 2 + (hasMetrics ? 15 : 0) + (hasLinks ? 12 : 0), 90);
 
         let decision = 'UPSKILL_RECOMMENDED';
-        let decisionHeadline = 'Additional Technical Depth Needed — Recommended for Upskilling Track';
-        let bracket = 'Skill-Building & Internship Prep Track';
-        if (atsScore >= 78 && detectedSkills.length >= 4) {
+        let decisionHeadline = detectedSkills.length === 0
+            ? 'No matching technical skills detected — paste full resume text'
+            : 'Needs more technical depth for this role';
+        let bracket = detectedSkills.length === 0 ? 'Add skills & projects to re-evaluate' : 'Build core skills first';
+        if (atsScore >= 75 && detectedSkills.length >= 4) {
             decision = 'ACCEPTED';
-            decisionHeadline = 'Candidate Cleared Autonomous Screen — Shortlist Issued!';
-            bracket = experienceYears.includes('3') || experienceYears.includes('5') ? '₹10.0 LPA - ₹18.0 LPA' : '₹6.0 LPA - ₹12.0 LPA';
-        } else if (atsScore >= 60 && detectedSkills.length >= 2) {
+            decisionHeadline = 'Strong keyword & project signal — ready for screening';
+            bracket = 'Ready for technical screening';
+        } else if (atsScore >= 52 && detectedSkills.length >= 2) {
             decision = 'CONTINGENT_ACCEPTED';
-            decisionHeadline = 'Conditionally Shortlisted — Live Technical Screening Recommended';
-            bracket = '₹4.5 LPA - ₹8.5 LPA / Paid Apprenticeship';
+            decisionHeadline = 'Partial match — recommended for technical screening';
+            bracket = 'Needs technical screening';
         }
 
         const offerRefId = `JIVA-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
         const credentialHash = '0x' + crypto.createHash('sha256').update(`${candidate}:${text.slice(0, 200)}:${Date.now()}`).digest('hex').slice(0, 10).toUpperCase();
         const screeningQuestions = buildResumeGroundedQuestions(text, detectedSkills, github, role);
+
+        const roleLower = role.toLowerCase();
+        const dept = detectedSkills.length === 0
+            ? 'Pending readable resume'
+            : (roleLower.includes('robot') || roleLower.includes('embedded') ? 'Embedded / Robotics'
+                : (roleLower.includes('ai') || roleLower.includes('ml') || roleLower.includes('data') ? 'AI & Data'
+                    : (roleLower.includes('cloud') || roleLower.includes('devops') ? 'Cloud / Infra'
+                        : (roleLower.includes('qa') ? 'QA / Testing'
+                            : (roleLower.includes('security') || roleLower.includes('cyber') ? 'Security'
+                                : (roleLower.includes('design') || roleLower.includes('ui') || roleLower.includes('product') ? 'Product & Design' : 'Software Engineering'))))));
 
         const evalResult = {
             candidateName: candidate,
@@ -5153,16 +5195,16 @@ Return a valid JSON object matching EXACTLY this structure (no markdown fences, 
             technicalDepthScore: techScore,
             allocatedRole: role,
             recommendedBracket: bracket,
-            department: role.toLowerCase().includes('robot') ? 'Autonomous Robotics Lab' : (role.toLowerCase().includes('ai') ? 'Applied AI & Neural Systems' : 'Core Software Engineering'),
+            department: dept,
             reasoningSteps: [
-                `Parsed ${text.length} characters from ${candidate}'s submission; matched ${detectedSkills.length} concrete skills (${detectedSkills.length ? detectedSkills.join(', ').toUpperCase() : 'none matched'}).`,
-                resumeHighlights[0] ? `Extracted primary resume highlight: "${resumeHighlights[0].slice(0, 110)}"` : `Analyzed submitted narrative for quantifiable technical outcomes.`,
-                `Computed real ATS score (${atsScore}%) from skills match, project metrics (${hasMetrics ? 'found' : 'missing'}), and portfolio links (${hasLinks ? 'verified' : 'none'}).`
+                `Read ${wordCount} words (${text.length} chars) from ${candidate}'s submission; matched ${detectedSkills.length} technical keyword(s)${detectedSkills.length ? `: ${detectedSkills.join(', ')}` : ''}.`,
+                resumeHighlights[0] ? `Resume highlight: "${resumeHighlights[0].slice(0, 110)}"` : 'No clear project bullets found.',
+                `Fallback keyword rubric score: ${atsScore}% (metrics: ${hasMetrics ? 'found' : 'not found'}, links: ${hasLinks ? 'found' : 'none'}).`
             ],
             extractedSkills: detectedSkills.map(s => s.toUpperCase()),
             jivaHrVerdict: detectedSkills.length > 0
-                ? `Evaluated ${candidate}'s submitted profile (${text.length} chars) with ${detectedSkills.length} detected technical competencies (${detectedSkills.slice(0, 4).join(', ').toUpperCase()}). Computed ATS match is ${atsScore}% for ${role}.`
-                : `Evaluated ${candidate}'s submission (${text.length} chars). No explicit core engineering stack keywords were matched for ${role}; add concrete technical skills, tools, and project metrics for a higher score.`,
+                ? `Detected ${detectedSkills.length} skill(s) (${detectedSkills.slice(0, 6).join(', ').toUpperCase()}) in ${wordCount} words. Keyword score is ${atsScore}% for ${role}.`
+                : `No recognized technical skills were found in the submitted text for ${role}. Paste plain resume text with your stack and projects to get an accurate review.`,
             screeningQuestions,
             offerRefId,
             credentialHash
@@ -5181,7 +5223,7 @@ Return a valid JSON object matching EXACTLY this structure (no markdown fences, 
 
         return res.json({
             success: true,
-            agent: 'JIVA-AI-HR-v2.6',
+            agent: 'JIVA',
             data: evalResult
         });
     } catch (err) {
@@ -5224,7 +5266,7 @@ const handleJivaInterview = async (req, res) => {
             }
         };
 
-        const interviewPrompt = `You are JIVA, Tech Indro's Autonomous AI HR Lead evaluating a candidate's live interview response against THEIR submitted resume.
+        const interviewPrompt = `You are JIYA, Tech Indro's Autonomous AI HR Lead evaluating a candidate's live interview response against THEIR submitted resume.
 Candidate: ${candidate}
 Target Role: ${role}
 Candidate Resume Context:
@@ -5343,6 +5385,88 @@ app.get('/api/jiva-hr/verify/:refId', (req, res) => {
 });
 
 // Endpoints for JIVA AI HR (with proto aliases for backwards compatibility)
+const { PDFParse } = require('pdf-parse');
+const mammoth = require('mammoth');
+
+const handleJivaParseResume = async (req, res) => {
+    try {
+        const filename = String((req.body && req.body.filename) || '').trim();
+        const base64Raw = String((req.body && req.body.base64) || '');
+        if (!filename || !base64Raw) {
+            return res.status(400).json({ success: false, error: 'File name and data are required.' });
+        }
+
+        const extMatch = filename.toLowerCase().match(/\.(pdf|docx|doc|txt|md)$/);
+        if (!extMatch) {
+            return res.status(400).json({ success: false, error: 'Unsupported file format. Please upload PDF, DOCX, or TXT.' });
+        }
+        const ext = '.' + extMatch[1];
+        if (ext === '.doc') {
+            return res.status(400).json({ success: false, error: 'Legacy .doc format is not supported. Save as .docx/.pdf or paste your resume text.' });
+        }
+
+        const cleanedB64 = base64Raw.includes(',') ? base64Raw.split(',').pop() : base64Raw;
+        const buf = Buffer.from(cleanedB64, 'base64');
+        if (!buf.length) {
+            return res.status(400).json({ success: false, error: 'Uploaded file appears empty.' });
+        }
+        if (buf.length > 6 * 1024 * 1024) {
+            return res.status(400).json({ success: false, error: 'File exceeds 6 MB limit.' });
+        }
+
+        let extracted = '';
+        if (ext === '.txt' || ext === '.md') {
+            extracted = buf.toString('utf8');
+        } else if (ext === '.pdf') {
+            if (buf.slice(0, 5).toString('latin1') !== '%PDF-') {
+                return res.status(400).json({ success: false, error: 'Invalid PDF file header.' });
+            }
+            const parser = new PDFParse({ data: buf });
+            try {
+                const parsed = await parser.getText();
+                extracted = String((parsed && parsed.text) || '');
+            } finally {
+                if (typeof parser.destroy === 'function') {
+                    await parser.destroy().catch(() => {});
+                }
+            }
+            extracted = extracted.replace(/\n*--\s*\d+\s+of\s+\d+\s*--\n*/g, '\n');
+        } else if (ext === '.docx') {
+            if (!(buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04)) {
+                return res.status(400).json({ success: false, error: 'Invalid DOCX file header.' });
+            }
+            const result = await mammoth.extractRawText({ buffer: buf });
+            extracted = String((result && result.value) || '');
+        }
+
+        const cleanText = extracted
+            .replace(/\r\n/g, '\n')
+            .replace(/[ \t]+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim()
+            .slice(0, 20000);
+
+        if (cleanText.length < 30) {
+            return res.status(422).json({
+                success: false,
+                error: 'No selectable text found (looks like a scanned/image PDF). Please paste your resume text directly.'
+            });
+        }
+
+        return res.json({
+            success: true,
+            filename,
+            chars: cleanText.length,
+            words: cleanText.split(/\s+/).filter(Boolean).length,
+            text: cleanText
+        });
+    } catch (err) {
+        console.error('[JIVA HR] Resume parse error:', err.message);
+        return res.status(500).json({ success: false, error: 'Could not extract text from this file. Please paste your resume text.' });
+    }
+};
+
+app.post('/api/jiva-hr/parse-resume', chatLimiter, handleJivaParseResume);
 app.post('/api/jiva-hr/evaluate', chatLimiter, handleJivaEvaluate);
 app.post('/api/proto-hr/evaluate', chatLimiter, handleJivaEvaluate);
 app.post('/api/jiva-hr/interview', chatLimiter, handleJivaInterview);
@@ -8201,42 +8325,69 @@ app.post('/api/agents/job-match', chatLimiter, async (req, res) => {
             ? (db.jivaEvaluations || []).slice().reverse().find(e => e.email === authUser.email)
             : null;
 
-        const studentName = String(candidateProfile.name || authUser?.name || 'Tech Indro Scholar').trim();
+        const studentName = String(candidateProfile.name || authUser?.name || '').trim();
         const rawSkills = Array.isArray(candidateProfile.skills)
             ? candidateProfile.skills
-            : String(candidateProfile.skills || 'Python, JavaScript, React, Node.js, SQL, DSA, System Design').split(',');
-        const studentSkills = rawSkills.map(s => s.trim()).filter(Boolean);
+            : String(candidateProfile.skills || '').split(',');
+        const studentSkills = rawSkills.map(s => String(s || '').trim()).filter(Boolean);
         const rawProjects = Array.isArray(candidateProfile.projects)
             ? candidateProfile.projects
-            : String(candidateProfile.projects || 'IndroLabs AI Code Sandbox, Real-time WebSocket Chat & Distributed Queue').split(',');
-        const studentProjects = rawProjects.map(p => p.trim()).filter(Boolean);
+            : String(candidateProfile.projects || '').split(',');
+        const studentProjects = rawProjects.map(p => String(p || '').trim()).filter(Boolean);
+
+        if (studentSkills.length === 0 && studentProjects.length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: 'Add at least one skill or project to score this role.'
+            });
+        }
 
         const jobText = `${job.title} ${job.company || ''} ${job.snippet || ''} ${job.type || ''}`.toLowerCase();
-        const domainKeywords = ['python', 'react', 'node', 'javascript', 'typescript', 'java', 'c++', 'sql', 'mongodb', 'postgres', 'aws', 'docker', 'kubernetes', 'kafka', 'redis', 'ai', 'ml', 'llm', 'dsa', 'system design', 'distributed', 'backend', 'fullstack', 'full-stack', 'embedded', 'ros', 'gate', 'isro'];
+        const domainKeywords = [
+            'python', 'javascript', 'typescript', 'java', 'c++', 'c#', '.net', 'go', 'golang', 'rust', 'php', 'ruby', 'kotlin', 'swift', 'sql',
+            'react', 'next.js', 'nextjs', 'angular', 'vue', 'html', 'css', 'tailwind', 'flutter', 'react native', 'android', 'ios',
+            'node', 'node.js', 'express', 'nestjs', 'django', 'fastapi', 'flask', 'spring', 'laravel', 'graphql', 'rest', 'kafka', 'redis', 'rabbitmq', 'microservices', 'distributed', 'backend', 'frontend', 'fullstack', 'full-stack',
+            'mongodb', 'postgres', 'postgresql', 'mysql', 'snowflake', 'airflow', 'spark', 'pandas', 'dbt', 'etl', 'tableau', 'power bi', 'excel', 'analytics',
+            'aws', 'azure', 'gcp', 'docker', 'kubernetes', 'terraform', 'jenkins', 'ci/cd', 'linux', 'devops', 'sre',
+            'ai', 'ml', 'llm', 'rag', 'langchain', 'pytorch', 'tensorflow', 'nlp', 'computer vision', 'opencv', 'machine learning', 'data science',
+            'qa', 'sdet', 'selenium', 'playwright', 'cypress', 'pytest', 'testing', 'automation',
+            'security', 'cybersecurity', 'soc', 'siem', 'appsec', 'devsecops', 'pentest',
+            'dsa', 'system design', 'embedded', 'firmware', 'vlsi', 'ros', 'iot',
+            'figma', 'ui/ux', 'product management', 'seo', 'marketing', 'sales'
+        ];
 
-        const roleTokens = domainKeywords.filter(k => jobText.includes(k));
+        const matchesKeyword = (text, kw) => {
+            const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(text);
+        };
+        const roleTokens = domainKeywords.filter(k => matchesKeyword(jobText, k));
         const studentSkillLower = studentSkills.map(s => s.toLowerCase());
         const matchedSkills = studentSkills.filter(s => {
             const sl = s.toLowerCase();
-            return jobText.includes(sl) || roleTokens.some(rt => sl.includes(rt) || rt.includes(sl));
+            return matchesKeyword(jobText, sl) || roleTokens.some(rt => matchesKeyword(sl, rt) || (sl.length >= 2 && matchesKeyword(rt, sl)));
         });
-        const finalMatched = matchedSkills.length > 0 ? matchedSkills : studentSkills.slice(0, 4);
-        const gapSkills = roleTokens.filter(rt => !studentSkillLower.some(sl => sl.includes(rt))).slice(0, 2);
+        const finalMatched = matchedSkills;
+        const gapSkills = roleTokens.filter(rt => !studentSkillLower.some(sl => sl.includes(rt))).slice(0, 6);
 
-        const overlapRatio = roleTokens.length > 0 ? (matchedSkills.length / Math.max(1, roleTokens.length)) : 0.65;
-        let matchScore = Math.round(74 + Math.min(20, overlapRatio * 20) + (latestJivaEval ? 3 : 0));
-        matchScore = Math.max(72, Math.min(96, matchScore));
+        const matchScore = roleTokens.length > 0
+            ? Math.max(0, Math.min(100, Math.round((finalMatched.length / roleTokens.length) * 100)))
+            : null;
 
+        const signOffName = studentName || '[Your Name]';
         const topProjectsText = studentProjects.slice(0, 2).join(' and ');
-        const defaultCoverLetter = `Dear ${job.company || 'Hiring'} Engineering Team,\n\nI am excited to apply for the ${job.title} position (${job.location || 'India'}). Through hands-on engineering builds on Tech Indro IndroLabs—including ${topProjectsText || 'production full-stack and algorithmic systems'}—I have built strong proficiency in ${finalMatched.join(', ')}.\n\nI thrive in high-ownership product environments, write clean testable code, and have benchmarked my problem-solving speed and system design readiness via Jiva AI HR screening.\n\nLooking forward to discussing how I can contribute immediately to ${job.company || 'your team'}.\n\nSincerely,\n${studentName}`;
-        const defaultReferralPitch = `Hi there! I am ${studentName}, an engineering builder specializing in ${finalMatched.slice(0, 3).join(', ')} (${matchScore}% profile alignment). I noticed the ${job.title} opening at ${job.company || 'your team'} and recently shipped ${studentProjects[0] || 'a production full-stack project'} on IndroLabs. Could you please refer my profile or share feedback on my portfolio? Happy to send my resume and Jiva AI HR report.`;
+        const skillsPhrase = finalMatched.length > 0 ? finalMatched.join(', ') : (studentSkills.slice(0, 4).join(', ') || 'software engineering');
+        const projectLine = topProjectsText ? ` Recent work includes ${topProjectsText}.` : '';
+        const defaultCoverLetter = `Dear ${job.company || 'Hiring'} Team,\n\nI am writing to apply for the ${job.title} role (${job.location || 'Remote/India'}). My background covers ${skillsPhrase}.${projectLine}\n\nI would welcome the chance to discuss how my experience fits your team's current priorities.\n\nBest regards,\n${signOffName}`;
+        const defaultReferralPitch = `Hi there! I'm ${signOffName}, working with ${skillsPhrase}. I saw the ${job.title} opening at ${job.company || 'your team'}${studentProjects[0] ? ` and recently built ${studentProjects[0]}` : ''}. Would you be open to referring me or sharing quick feedback on my fit?`;
 
         let coverLetter = defaultCoverLetter;
         let referralPitch = defaultReferralPitch;
-        let reasoning = `Aligned ${finalMatched.length} core technical skills (${finalMatched.join(', ')}) and IndroLabs projects against ${job.company || 'role'} requirements.`;
+        let reasoning = roleTokens.length > 0
+            ? `Matched ${finalMatched.length} of ${roleTokens.length} role keywords detected in the job posting.`
+            : 'No structured tech keywords were found in this listing for automatic percentage scoring.';
 
-        const sysPrompt = 'You are an autonomous tech placement & referral strategist agent. Return ONLY valid JSON with keys: coverLetter (concise 3-paragraph cover letter string), referralPitch (3-sentence referral DM string), reasoning (1-sentence explanation string). Do not use emojis.';
-        const userPrompt = `Candidate: ${studentName}\nSkills: ${studentSkills.join(', ')}\nProjects: ${studentProjects.join(', ')}\nJiva Verified: ${latestJivaEval ? 'Yes' : 'Ready'}\nTarget Role: ${job.title} at ${job.company} (${job.salary || 'Competitive'})\nRole Description: ${job.snippet || ''}`;
+        const sysPrompt = 'You are a concise engineering career strategist. Use ONLY the candidate skills and projects provided; do not invent projects, credentials, or screening results. Return ONLY valid JSON with keys: coverLetter (concise 3-paragraph cover letter string), referralPitch (2-3 sentence referral DM string), reasoning (1-sentence factual explanation string). Do not use emojis.';
+        const userPrompt = `Candidate: ${signOffName}\nSkills: ${studentSkills.join(', ') || 'None provided'}\nProjects: ${studentProjects.join(', ') || 'None provided'}\nJiva Evaluation Completed: ${latestJivaEval ? 'Yes' : 'No'}\nTarget Role: ${job.title} at ${job.company} (${job.salary || 'Not listed'})\nRole Description: ${job.snippet || ''}`;
         const llmMatch = await callAgentJsonLLM(sysPrompt, userPrompt);
         if (llmMatch && typeof llmMatch === 'object') {
             if (llmMatch.coverLetter) coverLetter = String(llmMatch.coverLetter);
@@ -8269,9 +8420,11 @@ app.post('/api/agents/job-match', chatLimiter, async (req, res) => {
                 coverLetter,
                 referralPitch,
                 agentSteps: [
-                    `Scanned IndroLabs projects (${studentProjects.length}) & skill graph`,
-                    `Computed ${matchScore}% alignment with ${job.company || 'target company'} rubric`,
-                    'Generated personalized cover letter and startup referral pitch'
+                    `Checked ${studentSkills.length} submitted skill(s) and ${studentProjects.length} project(s)`,
+                    matchScore !== null
+                        ? `Matched ${finalMatched.length}/${roleTokens.length} detected role keywords (${matchScore}%)`
+                        : 'Skipped percentage score (listing had no structured tech keywords)',
+                    'Drafted tailored cover letter and referral note'
                 ]
             }
         });
@@ -8293,7 +8446,7 @@ function buildTrackRoadmap(track, dailyHours = 4) {
             { day: 3, focus: 'Trees, Recursion & Distributed Queues', dsa: 'Lowest Common Ancestor & Level Order Traversal', build: 'Async Job Worker with Redis Pub/Sub', core: 'Message Queues, Idempotency & CAP Theorem' },
             { day: 4, focus: 'Graphs, BFS/DFS & Microservice Auth', dsa: 'Course Schedule Topological Sort & Shortest Path', build: 'Implement JWT Rotation + CSRF Protection', core: 'Load Balancing, Consistent Hashing & Sharding' },
             { day: 5, focus: 'Dynamic Programming & AI Engineering', dsa: 'Coin Change + Longest Increasing Subsequence', build: 'Ship RAG Hybrid Search Endpoint with Caching', core: 'Vector Embeddings & LLM Latency Optimization' },
-            { day: 6, focus: 'System Design Case Study & Mock Interview', dsa: 'LRU Cache (O(1) Doubly Linked List + Map)', build: 'Design URL Shortener / Notification Service on IndroLabs', core: 'Jiva AI HR Technical Screening Simulation' },
+            { day: 6, focus: 'System Design Case Study & Mock Interview', dsa: 'LRU Cache (O(1) Doubly Linked List + Map)', build: 'Design URL Shortener / Notification Service on IndroLabs', core: 'Jiya AI HR Technical Screening Simulation' },
             { day: 7, focus: 'Timed Assessment & Startup Applications', dsa: '90-Minute Mixed Product Company Contest', build: 'Polish Portfolio Case Studies & Auto-Match Top 5 Roles', core: 'Weak-Topic Spaced Repetition Flashcard Review' }
         ],
         'gate-isro': [
@@ -8455,210 +8608,49 @@ app.post('/api/agents/roadmap/rebalance', (req, res) => {
 });
 
 // ============================================================================
-// TECH INDRO MCP AGENT HTTP BRIDGE (Outreach, Cold Email, LinkedIn, PPT Deck)
+// TECH INDRO PI AGENT (LangChain.js Tool-Calling + MCP HTTP Bridge)
 // ============================================================================
-const MCP_HTTP_TOOLS = [
-    { name: 'draft_cold_email', server: 'gmail', category: 'Outreach', description: 'Draft personalized cold emails for jobs & internships to founders or recruiters.' },
-    { name: 'draft_linkedin_referral', server: 'linkedin', category: 'Outreach', description: 'Generate <=300 char connection note, referral DM, and follow-up for developers/founders.' },
-    { name: 'build_presentation_deck', server: 'slides', category: 'Productivity', description: 'Create a 5-10 slide PPT presentation deck with speaker notes & downloadable .pptx.' },
-    { name: 'outreach_playbook', server: 'coach', category: 'Guidance', description: 'Step-by-step guide on how to request referrals, send cold emails, and follow up.' },
-    { name: 'list_live_jobs', server: 'core', category: 'Jobs', description: 'Query real live tech jobs and internships from the Tech Indro database.' },
-    { name: 'get_course_catalog', server: 'core', category: 'Courses', description: 'Search structured Tech Indro courses and roadmaps.' },
-    { name: 'verify_certificate', server: 'core', category: 'Verification', description: 'Verify a Tech Indro certificate ID.' }
-];
-
-function detectMcpIntent(promptText = '') {
-    const q = String(promptText).toLowerCase();
-    if (/(ppt|powerpoint|slide|presentation|deck|pitch deck)/.test(q)) return 'build_presentation_deck';
-    if (/(linkedin|referral|refer|developer ko|engineer ko|connection note|dm )/.test(q)) return 'draft_linkedin_referral';
-    if (/(cold mail|cold email|email likh|mail likh|mail bhej|gmail|founder ko email|internship email|job email)/.test(q)) return 'draft_cold_email';
-    if (/(job|internship|vacancy|opening|hiring|package|lpa)/.test(q)) return 'list_live_jobs';
-    if (/(course|syllabus|learn|python|roadmap|curriculum)/.test(q)) return 'get_course_catalog';
-    if (/(kaise|how to|guide|tip|tarika|strategy|format|mistake|follow up|followup)/.test(q)) return 'outreach_playbook';
-    return 'bot_chat';
-}
-
 app.get('/api/mcp/tools', (req, res) => {
+    const providerInfo = piAgent.getAvailableProviderInfo();
     res.json({
         success: true,
-        protocol: 'MCP v1.0',
-        emailDispatchReady: Boolean(process.env.BREVO_API_KEY),
-        tools: MCP_HTTP_TOOLS
+        protocol: 'MCP v1.0 + LangChain.js',
+        agentReady: true,
+        llmProvider: providerInfo.provider || 'deterministic_fallback',
+        model: providerInfo.modelName,
+        engine: providerInfo.engine,
+        emailDispatchReady: Boolean(process.env.BREVO_API_KEY && process.env.BREVO_API_KEY.trim().length > 15 && !process.env.BREVO_API_KEY.trim().startsWith('[')),
+        tools: piAgent.TOOL_CATALOG
     });
 });
 
 app.post('/api/mcp/execute', chatLimiter, async (req, res) => {
     try {
-        const { tool = 'auto', prompt = '', args = {}, activeServers = {} } = req.body || {};
-        const selectedTool = tool === 'auto' ? detectMcpIntent(prompt) : String(tool);
-        const trace = [];
-
-        if (selectedTool === 'draft_cold_email') {
-            const inputArgs = {
-                ...args,
-                studentName: args.studentName || args.name,
-                targetRole: args.targetRole || (prompt ? 'Software Engineering / Tech Intern' : undefined),
-                company: args.company || (prompt ? 'Target Startup' : undefined)
-            };
-            const base = mcpOutreach.buildColdEmail(inputArgs);
-            if (prompt || args.company || args.targetRole) {
-                const sys = 'You write plain, honest, human-sounding cold emails for Indian engineering students. Keep sentences short, natural, and direct. Use ONLY the facts, skills, and project details given by the user—never invent fake metrics (like 10k req/sec) or bracket placeholders like [College]. Strictly avoid AI buzzwords (no delve, thrive, leverage, impressed by your work, admire, cutting-edge, synergy, or em-dashes). Return ONLY valid JSON with keys: subject (string), body (string), followUpBody (string), bestPractices (array of 3 short practical tips). No emojis.';
-                const usr = `Student request: ${prompt || 'Draft cold email'}\nStudent Name: ${inputArgs.studentName || 'Student'}\nRole: ${inputArgs.targetRole || ''}\nCompany: ${inputArgs.company || ''}\nRecipient: ${inputArgs.recipientRole || 'Founder / Hiring Manager'}\nRecipient Name: ${inputArgs.recipientName || ''}\nSkills/Project: ${inputArgs.skills || ''} ${inputArgs.projectHighlight || ''}\nPortfolio: ${inputArgs.portfolioUrl || ''}`;
-                const ai = await callAgentJsonLLM(sys, usr);
-                if (ai && ai.subject && ai.body) {
-                    base.subject = String(ai.subject);
-                    base.body = String(ai.body);
-                    if (ai.followUpBody) base.followUpBody = String(ai.followUpBody);
-                    if (Array.isArray(ai.bestPractices) && ai.bestPractices.length) {
-                        base.bestPractices = ai.bestPractices.slice(0, 4).map(String);
-                    }
-                }
-            }
-            trace.push('Cold email draft ready for Gmail');
-            return res.json({ success: true, tool: selectedTool, trace, result: base });
-        }
-
-        if (selectedTool === 'draft_linkedin_referral') {
-            const inputArgs = { ...args };
-            const base = mcpOutreach.buildLinkedInReferral(inputArgs);
-            const sys = 'You write natural, concise LinkedIn messages for Indian engineering students asking developers or founders for referrals. Sound like a real person, not a template. Use ONLY details provided—never invent metrics or [College] placeholders, and avoid cliché phrases like "impressed by your work", "would love to pick your brain", buzzwords, or em-dashes. Return ONLY valid JSON with keys: connectionNote (MUST be under 290 characters), referralDm (short 4-5 line DM), followUpDm (2-line polite follow-up), checklist (array of 3 short tips). No emojis.';
-            const usr = `Student request: ${prompt || 'Draft LinkedIn referral message'}\nStudent Name: ${inputArgs.studentName || 'Student'}\nTarget Role: ${inputArgs.targetRole || 'SDE / Intern'}\nCompany: ${inputArgs.company || 'Company'}\nRecipient Type: ${inputArgs.recipientType || 'Software Engineer / Founder'}\nRecipient Name: ${inputArgs.recipientName || ''}\nProject Highlight: ${inputArgs.projectHighlight || ''}\nJob Link/ID: ${inputArgs.jobLink || ''}`;
-            const ai = await callAgentJsonLLM(sys, usr);
-            if (ai && ai.connectionNote && ai.referralDm) {
-                let note = String(ai.connectionNote).trim();
-                if (note.length > 295) note = note.slice(0, 292) + '...';
-                base.connectionNote = note;
-                base.connectionNoteLength = note.length;
-                base.referralDm = String(ai.referralDm);
-                if (ai.followUpDm) base.followUpDm = String(ai.followUpDm);
-                if (Array.isArray(ai.checklist) && ai.checklist.length) {
-                    base.checklist = ai.checklist.slice(0, 4).map(String);
-                }
-            }
-            trace.push(`Checked 300-char LinkedIn limit (${base.connectionNoteLength}/300)`);
-            return res.json({ success: true, tool: selectedTool, trace, result: base });
-        }
-
-        if (selectedTool === 'build_presentation_deck') {
-            const inputArgs = {
-                topic: args.topic || prompt || 'Student Technical Project',
-                audience: args.audience || 'Review Panel',
-                slideCount: args.slideCount || 7
-            };
-            const base = mcpOutreach.buildPresentationDeck(inputArgs);
-            const sys = 'You structure clear, practical student presentations. Write plain, concrete bullet points without AI buzzwords or fluff. Return ONLY valid JSON with key "slides", an array of objects each having: slideNumber (int), title (string), subtitle (string), bullets (array of 3 short concrete strings), speakerNotes (1-2 natural sentences). No emojis.';
-            const usr = `Create exactly ${base.slideCount} slides on topic: "${base.topic}" for audience: "${base.audience}". Extra context: ${prompt || ''}`;
-            const ai = await callAgentJsonLLM(sys, usr);
-            if (ai && Array.isArray(ai.slides) && ai.slides.length >= 3) {
-                base.slides = ai.slides.slice(0, 10).map((s, idx) => ({
-                    slideNumber: idx + 1,
-                    title: String(s.title || `Slide ${idx + 1}`),
-                    subtitle: String(s.subtitle || ''),
-                    bullets: Array.isArray(s.bullets) ? s.bullets.slice(0, 5).map(String) : [],
-                    speakerNotes: String(s.speakerNotes || '')
-                }));
-                base.slideCount = base.slides.length;
-            }
-            trace.push(`Built ${base.slideCount} slides ready for .pptx download`);
-            return res.json({ success: true, tool: selectedTool, trace, result: base });
-        }
-
-        if (selectedTool === 'outreach_playbook') {
-            const goal = args.goal || (/ppt|slide/.test(prompt.toLowerCase()) ? 'ppt' : /founder/.test(prompt.toLowerCase()) ? 'founder_dm' : /email|mail/.test(prompt.toLowerCase()) ? 'cold_email' : 'referral');
-            const base = mcpOutreach.buildOutreachPlaybook({ goal });
-            if (prompt) {
-                const advice = await callGeminiForFeature(
-                    prompt,
-                    'You are a senior Indian software engineer mentoring a college student. Answer in natural, everyday Hinglish or English depending on the question. Give clear numbered steps on asking for referrals, sending cold emails, reaching out to founders, or making project presentations. Sound genuinely human—avoid corporate or AI buzzwords, hype, and emojis.',
-                    0.4
-                );
-                if (advice) base.aiAnswer = advice;
-            }
-            trace.push('Prepared step-by-step outreach notes');
-            return res.json({ success: true, tool: selectedTool, trace, result: base });
-        }
-
-        if (selectedTool === 'list_live_jobs') {
-            const db = readDB();
-            const jobs = Array.isArray(db.jobs) ? db.jobs : [];
-            const kw = String(args.keyword || '').toLowerCase().trim();
-            const filtered = kw
-                ? jobs.filter(j => (`${j.title || ''} ${j.company || ''} ${j.location || ''}`).toLowerCase().includes(kw))
-                : jobs;
-            trace.push(`Found ${filtered.length} matching roles`);
-            return res.json({
-                success: true,
-                tool: selectedTool,
-                trace,
-                result: {
-                    total: filtered.length,
-                    jobs: filtered.slice(0, 8).map(j => ({
-                        id: j.id,
-                        title: j.title,
-                        company: j.company,
-                        location: j.location,
-                        salary: j.salary || j.ctc || 'Competitive',
-                        url: j.url || 'index.html#live-jobs'
-                    }))
-                }
-            });
-        }
-
-        if (selectedTool === 'get_course_catalog') {
-            let courses = [];
-            try {
-                courses = JSON.parse(fs.readFileSync(path.join(__dirname, 'courses.json'), 'utf8'));
-            } catch {}
-            const q = String(args.query || '').toLowerCase().trim();
-            const filtered = q
-                ? courses.filter(c => (`${c.title || ''} ${c.description || ''}`).toLowerCase().includes(q))
-                : courses;
-            trace.push(`Found ${filtered.length} courses`);
-            return res.json({
-                success: true,
-                tool: selectedTool,
-                trace,
-                result: {
-                    total: filtered.length,
-                    courses: filtered.slice(0, 8).map(c => ({ id: c.id, title: c.title, duration: c.duration, price: c.price }))
-                }
-            });
-        }
-
-        if (selectedTool === 'verify_certificate') {
-            const db = readDB();
-            const certs = Array.isArray(db.certificates) ? db.certificates : [];
-            const cid = String(args.certId || '').trim().toLowerCase();
-            const found = cid ? certs.find(c => String(c.certId || '').toLowerCase() === cid) : null;
-            trace.push(`Checked certificate ${args.certId || ''}`);
-            return res.json({
-                success: true,
-                tool: selectedTool,
-                trace,
-                result: found ? { verified: true, certificate: found } : { verified: false, certId: args.certId || '' }
-            });
-        }
-
-        // General Student Career & Outreach Helper fallback
-        const enabledNames = Object.keys(activeServers || {}).filter(k => activeServers[k]).join(', ') || 'core, gmail, linkedin, slides, coach';
-        const reply = await callGeminiForFeature(
-            prompt || 'How can I reach out for tech referrals and internships?',
-            `You are a senior software engineer helping a student in everyday Hinglish or English (connected tools: ${enabledNames}). Help them write natural cold emails, ask developers or founders for LinkedIn referrals, structure PPTs, and prepare for tech jobs. Sound warm, practical, and completely human without buzzwords or emojis.`,
-            0.45
-        );
-        trace.push('Response ready');
-        return res.json({
-            success: true,
-            tool: 'bot_chat',
-            trace,
-            result: {
-                answer: reply || mcpOutreach.buildOutreachPlaybook({ goal: 'referral' }).steps.join('\n')
+        const { sessionId, tool = 'auto', prompt = '', args = {}, activeServers = {} } = req.body || {};
+        const outcome = await piAgent.executePiAgent({
+            sessionId,
+            tool,
+            prompt,
+            args,
+            activeServers,
+            deps: {
+                readDB,
+                redisClient,
+                coursesPath: path.join(__dirname, 'courses.json')
             }
         });
+        const statusCode = outcome.success ? 200 : (outcome.code === 'EMPTY_PROMPT' || outcome.code === 'UNKNOWN_TOOL' || outcome.code === 'VALIDATION_OR_TOOL_ERROR' ? 400 : outcome.code === 'TOOL_DISABLED' ? 409 : 500);
+        return res.status(statusCode).json(outcome);
     } catch (err) {
-        console.error('[MCP Execute Error]:', err);
+        console.error('[Pi Agent Execute Error]:', err);
         return res.status(500).json({ success: false, error: 'Could not complete that request. Please try again.' });
     }
+});
+
+app.post('/api/mcp/reset', chatLimiter, async (req, res) => {
+    const { sessionId } = req.body || {};
+    const cleared = await piAgent.clearSession(sessionId, redisClient);
+    return res.json({ success: true, cleared });
 });
 
 app.post('/api/mcp/send-email', chatLimiter, async (req, res) => {

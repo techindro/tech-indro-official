@@ -33,7 +33,7 @@
     window.TI_INDIA_LANGUAGES = TI_INDIA_LANGUAGES;
 
     const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'SVG', 'CANVAS', 'IFRAME', 'OPTION']);
-    const BRAND_WORDS = new Set(['TECH INDRO', 'JIVA', 'TSOC', 'INDROLABS', 'CODECLASH', 'TECH4BHARAT']);
+    const BRAND_WORDS = new Set(['TECH INDRO', 'JIYA', 'TSOC', 'INDROLABS', 'CODECLASH', 'TECH4BHARAT']);
 
     let activeLang = localStorage.getItem('techIndroLang') || 'en';
     let memDict = {};

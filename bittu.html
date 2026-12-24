@@ -1441,6 +1441,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bittu &amp; Chittu — Bite-Sized Gamified Coding | Tech Indro">
     <meta name="twitter:description" content="Master Python, JavaScript, HTML, C++, Java, and SQL through bite-sized, gamified daily lessons with Bittu, Chittu, John, and Hawa Singh. Free interactive coding puzzles!">
+    <meta name="google-adsense-account" content="ca-pub-6121285852628882">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6121285852628882" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -1516,9 +1518,22 @@
                 <button class="audio-pill" id="soundToggleBtn" onclick="toggleSound()" title="Sound Effects">
                     <i data-lucide="volume-2" id="soundIcon" style="width: 16px; height: 16px;"></i>
                 </button>
-                <button class="btn-theme-toggle" onclick="toggleTheme()" style="background: none; border: 2px solid var(--border-color); border-radius: 10px; padding: 7px; cursor: pointer; display: flex; align-items: center;" title="Toggle Theme">
-                    <i data-lucide="moon" style="width: 16px; height: 16px;"></i>
-                </button>
+                <div class="ti-lang-switcher notranslate" id="tiLangSwitcher" data-no-translate="1">
+                    <button type="button" class="ti-lang-btn" id="tiLangBtn" aria-haspopup="listbox" aria-expanded="false" title="Switch Language Mode (22 Indian Languages)" style="height: 36px; padding: 5px 10px; border-radius: 10px; border: 2px solid var(--border-color); background: var(--bg-card); color: var(--text-main);">
+                        <span class="ti-lang-flag-badge" aria-hidden="true">
+                            <svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="20" height="4.67" y="0" fill="#FF9933"/>
+                                <rect width="20" height="4.67" y="4.67" fill="#FFFFFF"/>
+                                <rect width="20" height="4.67" y="9.33" fill="#138808"/>
+                                <circle cx="10" cy="7" r="1.7" fill="none" stroke="#000080" stroke-width="0.6"/>
+                                <circle cx="10" cy="7" r="0.45" fill="#000080"/>
+                            </svg>
+                        </span>
+                        <span class="ti-lang-label-text" id="tiLangBtnText">EN</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="ti-lang-dropdown" id="tiLangDropdown" role="listbox" aria-label="Select Indian Language"></div>
+                </div>
                 <a href="profile.html" class="stat-chip" id="userProfileChip" title="My Profile & Settings" style="text-decoration:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding: 4px 10px; border-radius: 20px; border: 1.5px solid var(--border-color); background: var(--bg-card); transition: transform 0.15s;" onmouseover="this.style.borderColor='var(--primary-orange)'" onmouseout="this.style.borderColor='var(--border-color)'">
                     <img id="bittuNavAvatar" src="assets/bittu-character.jpg" style="width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary-orange);" alt="Avatar">
                     <span id="bittuNavName" style="font-size:0.82rem;font-weight:700;color:var(--text-main);">Profile</span>
