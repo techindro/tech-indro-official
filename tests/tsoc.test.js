@@ -5,9 +5,14 @@ const path = require('path');
 
 const {
     TSOC_POINT_RULES,
+    TSOC_PASS_MAX_PER_USER,
     ADMIN_SECRET_CONVERSION,
     DEFAULT_TSOC_SEED,
     ensureTsocStore,
+    normalizeGithubHandle,
+    validateAndCreateBuilderPass,
+    getBuilderPassStats,
+    recordBuilderPassDownload,
     calculateContributionMetrics,
     buildTsocLeaderboard,
     getPublicUserTsocStats,
@@ -150,4 +155,124 @@ test('Public HTML pages never expose secret INR cash conversion details', () => 
     const adminHtml = fs.readFileSync(path.join(__dirname, '..', 'admin.html'), 'utf8');
     assert.strictEqual(adminHtml.includes('1,000 Points = ₹10'), true);
     assert.strictEqual(adminHtml.includes('50,000 Points = ₹500'), true);
+});
+
+test('Builder Pass enforces login, 1 pass per GitHub handle, and max 3 passes per user', () => {
+    const db = {};
+    ensureTsocStore(db);
+    assert.deepStrictEqual(db.tsocBuilderPasses, []);
+
+    assert.strictEqual(normalizeGithubHandle('@Octo-Cat'), 'octo-cat');
+    assert.strictEqual(normalizeGithubHandle('https://github.com/torvalds/'), 'torvalds');
+    assert.strictEqual(normalizeGithubHandle('-bad-start'), null);
+    assert.strictEqual(normalizeGithubHandle(''), null);
+
+    // 1. Logged-out users cannot claim
+    const unauth = validateAndCreateBuilderPass({
+        db,
+        userId: '',
+        fullNameInput: 'Guest User',
+        githubInput: '@guestdev'
+    });
+    assert.strictEqual(unauth.ok, false);
+    assert.strictEqual(unauth.status, 401);
+
+    // 2. First pass succeeds
+    const p1 = validateAndCreateBuilderPass({
+        db,
+        userId: 'user_a',
+        userEmail: 'a@techindro.com',
+        fullNameInput: 'Aarav Sharma',
+        githubInput: '@aarav-dev',
+        editionInput: 'cream'
+    });
+    assert.strictEqual(p1.ok, true);
+    assert.strictEqual(p1.pass.serialLabel, '#0001');
+    assert.strictEqual(p1.pass.githubHandle, 'aarav-dev');
+    assert.strictEqual(p1.remainingPasses, 2);
+
+    // 3. Same GitHub handle blocked for same user & different user
+    const dupSelf = validateAndCreateBuilderPass({
+        db,
+        userId: 'user_a',
+        fullNameInput: 'Aarav Another Name',
+        githubInput: 'https://github.com/Aarav-Dev'
+    });
+    assert.strictEqual(dupSelf.ok, false);
+    assert.strictEqual(dupSelf.status, 409);
+    assert.strictEqual(dupSelf.code, 'GITHUB_ALREADY_CLAIMED_BY_YOU');
+
+    const dupOther = validateAndCreateBuilderPass({
+        db,
+        userId: 'user_b',
+        fullNameInput: 'Impersonator',
+        githubInput: '@aarav-dev'
+    });
+    assert.strictEqual(dupOther.ok, false);
+    assert.strictEqual(dupOther.status, 409);
+    assert.strictEqual(dupOther.code, 'GITHUB_ALREADY_CLAIMED');
+
+    // 4. User A claims 2nd & 3rd passes with unique GitHub handles
+    const p2 = validateAndCreateBuilderPass({ db, userId: 'user_a', fullNameInput: 'Aarav Sharma', githubInput: '@aarav-ai' });
+    const p3 = validateAndCreateBuilderPass({ db, userId: 'user_a', fullNameInput: 'Aarav Sharma', githubInput: '@aarav-oss', editionInput: 'blue' });
+    assert.strictEqual(p2.ok, true);
+    assert.strictEqual(p2.pass.serialLabel, '#0002');
+    assert.strictEqual(p3.ok, true);
+    assert.strictEqual(p3.pass.serialLabel, '#0003');
+    assert.strictEqual(p3.remainingPasses, 0);
+
+    // 5. 4th pass blocked for User A (max 3 per user)
+    assert.strictEqual(TSOC_PASS_MAX_PER_USER, 3);
+    const p4Blocked = validateAndCreateBuilderPass({ db, userId: 'user_a', fullNameInput: 'Aarav Sharma', githubInput: '@aarav-fourth' });
+    assert.strictEqual(p4Blocked.ok, false);
+    assert.strictEqual(p4Blocked.status, 403);
+    assert.strictEqual(p4Blocked.code, 'USER_PASS_LIMIT_REACHED');
+
+    // 6. Another user can still claim with a fresh GitHub handle
+    const otherOk = validateAndCreateBuilderPass({ db, userId: 'user_b', fullNameInput: 'Priya Nair', githubInput: '@priya-ml' });
+    assert.strictEqual(otherOk.ok, true);
+    assert.strictEqual(otherOk.pass.serialLabel, '#0004');
+
+    // 7. Sanitization & case-insensitive GitHub URL normalization
+    assert.strictEqual(normalizeGithubHandle('https://github.com/Torvalds?tab=stars'), 'torvalds');
+    const scriptNameOk = validateAndCreateBuilderPass({ db, userId: 'user_b', fullNameInput: '<b>Vikram</b>   Rao', githubInput: 'https://github.com/Priya-ML' });
+    assert.strictEqual(scriptNameOk.ok, false);
+    assert.strictEqual(scriptNameOk.code, 'GITHUB_ALREADY_CLAIMED_BY_YOU');
+
+    // 8. Download counters: zero initially, real per-pass & total increment, BOLA-protected
+    assert.strictEqual(p1.pass.downloadCount, 0);
+    const dlUnauth = recordBuilderPassDownload({ db, userId: '', passId: p1.pass.id });
+    assert.strictEqual(dlUnauth.ok, false);
+    assert.strictEqual(dlUnauth.status, 401);
+
+    const dlOtherBlocked = recordBuilderPassDownload({ db, userId: 'user_b', passId: p1.pass.id });
+    assert.strictEqual(dlOtherBlocked.ok, false);
+    assert.strictEqual(dlOtherBlocked.status, 404);
+
+    const dl1 = recordBuilderPassDownload({ db, userId: 'user_a', passId: p1.pass.id });
+    assert.strictEqual(dl1.ok, true);
+    assert.strictEqual(dl1.pass.downloadCount, 1);
+    assert.strictEqual(dl1.totalDownloads, 1);
+
+    const dl2 = recordBuilderPassDownload({ db, userId: 'user_a', passId: p1.pass.id });
+    assert.strictEqual(dl2.ok, true);
+    assert.strictEqual(dl2.pass.downloadCount, 2);
+    assert.strictEqual(dl2.totalDownloads, 2);
+
+    const dlB = recordBuilderPassDownload({ db, userId: 'user_b', passId: otherOk.pass.id });
+    assert.strictEqual(dlB.ok, true);
+    assert.strictEqual(dlB.pass.downloadCount, 1);
+    assert.strictEqual(dlB.totalDownloads, 3);
+    assert.strictEqual(getBuilderPassStats(db).totalPassesIssued, 4);
+
+    // 9. TSOC HTML structural verification (removed switcher badges, LinkedIn share, auth client, download counter)
+    const tsocHtml = fs.readFileSync(path.join(__dirname, '..', 'tsoc.html'), 'utf8');
+    assert.strictEqual(tsocHtml.includes('id="bpOptCream"'), false);
+    assert.strictEqual(tsocHtml.includes('id="bpOptBlue"'), false);
+    assert.strictEqual(tsocHtml.includes('id="bpBgToggleBtn"'), false);
+    assert.strictEqual(tsocHtml.includes('id="bpLinkedInBtn"'), true);
+    assert.strictEqual(tsocHtml.includes('id="bpDownloadCount"'), false);
+    assert.strictEqual(tsocHtml.includes('Total Downloads:'), false);
+    assert.strictEqual(tsocHtml.includes('/api/tsoc/builder-pass/stats'), true);
+    assert.strictEqual(tsocHtml.includes('src="api-client.js"'), true);
 });

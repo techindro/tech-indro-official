@@ -39,6 +39,16 @@ window.TechIndroAuth = {
             return null;
         }
     },
+    getSafeRedirectTarget() {
+        try {
+            const raw = new URLSearchParams(window.location.search).get('redirect') || '';
+            const trimmed = raw.trim();
+            if (/^[a-zA-Z0-9_-]+\.html(?:\?[a-zA-Z0-9_=&%-]*)?(?:#[a-zA-Z0-9_-]+)?$/.test(trimmed)) {
+                return trimmed;
+            }
+        } catch (e) {}
+        return 'dashboard.html';
+    },
     isAuthenticated() {
         return !!this.getUser();
     },
@@ -214,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         TechIndroAuth.identifyAnalyticsUser(mfaData.user);
                         submitBtn.innerText = "Login Successful!";
                         submitBtn.style.backgroundColor = "#10b981";
-                        setTimeout(() => { window.location.href = "dashboard.html"; }, 400);
+                        setTimeout(() => { window.location.href = TechIndroAuth.getSafeRedirectTarget(); }, 400);
                         return;
                     } else {
                         alert(mfaData.error || "Invalid 2FA verification code.");
@@ -230,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     submitBtn.innerText = "Login Successful!";
                     submitBtn.style.backgroundColor = "#10b981";
                     setTimeout(() => {
-                        window.location.href = "dashboard.html";
+                        window.location.href = TechIndroAuth.getSafeRedirectTarget();
                     }, 400);
                 } else {
                     alert(data.error || "Login failed. Please check your credentials.");
@@ -283,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     submitBtn.innerText = "Account Created!";
                     submitBtn.style.backgroundColor = "#10b981";
                     alert("Account Created! Welcome to Tech Indro.");
-                    window.location.href = "dashboard.html";
+                    window.location.href = TechIndroAuth.getSafeRedirectTarget();
                 } else {
                     alert(data.error || "Registration failed. Please check your details.");
                     submitBtn.innerText = originalText;

@@ -8,11 +8,33 @@
  *   and must ONLY be invoked behind RBAC `requireRole('admin')` endpoints.
  */
 
+const crypto = require('crypto');
+
 const TSOC_POINT_RULES = Object.freeze({
     hour: 1000,
     small_task: 5000,
     big_project: 20000
 });
+
+const TSOC_PASS_MAX_PER_USER = 3;
+
+function normalizeGithubHandle(raw) {
+    let clean = String(raw || '').trim();
+    clean = clean.replace(/^https?:\/\/(?:www\.)?github\.com\//i, '');
+    clean = clean.replace(/[/?#].*$/, '').replace(/^@+/, '').trim().toLowerCase();
+    if (!/^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/.test(clean)) {
+        return null;
+    }
+    return clean;
+}
+
+function sanitizePassFullName(raw) {
+    return String(raw || '')
+        .replace(/[<>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 36);
+}
 
 // Secret admin-only conversion constants (never serialize on public/student routes)
 const ADMIN_SECRET_CONVERSION = Object.freeze({
@@ -102,7 +124,162 @@ function ensureTsocStore(db) {
         db.tsocRedemptions = [];
         mutated = true;
     }
+    if (!Array.isArray(db.tsocBuilderPasses)) {
+        db.tsocBuilderPasses = [];
+        mutated = true;
+    }
+    if (!db.tsocPassMetrics || typeof db.tsocPassMetrics !== 'object') {
+        db.tsocPassMetrics = { totalDownloads: 0 };
+        mutated = true;
+    }
     return { mutated, db };
+}
+
+/**
+ * Enforces authentic Builder Pass issuance limits:
+ * - User must be logged in (valid userId)
+ * - At most 1 Builder Pass per GitHub handle across all accounts
+ * - At most 3 Builder Passes per user account
+ */
+function validateAndCreateBuilderPass({ db, userId, userEmail, fullNameInput, githubInput, editionInput }) {
+    if (!userId || !String(userId).trim()) {
+        return {
+            ok: false,
+            status: 401,
+            code: 'UNAUTHORIZED',
+            error: 'Authentication required. Please log in to claim or download a Builder Pass.'
+        };
+    }
+
+    const fullName = sanitizePassFullName(fullNameInput);
+    if (fullName.length < 2) {
+        return {
+            ok: false,
+            status: 400,
+            code: 'INVALID_NAME',
+            error: 'Please enter your full name (at least 2 characters).'
+        };
+    }
+
+    const githubHandle = normalizeGithubHandle(githubInput);
+    if (!githubHandle) {
+        return {
+            ok: false,
+            status: 400,
+            code: 'INVALID_GITHUB',
+            error: 'Please enter a valid GitHub handle (e.g. @username).'
+        };
+    }
+
+    ensureTsocStore(db);
+    const passes = db.tsocBuilderPasses;
+    const ownerId = String(userId).trim();
+
+    const existingGithubPass = passes.find(
+        (p) => p && String(p.githubHandle || '').trim().toLowerCase() === githubHandle
+    );
+    if (existingGithubPass) {
+        if (String(existingGithubPass.userId) === ownerId) {
+            return {
+                ok: false,
+                status: 409,
+                code: 'GITHUB_ALREADY_CLAIMED_BY_YOU',
+                existingPass: existingGithubPass,
+                error: `Only 1 Builder Pass is allowed per GitHub handle. You already generated ${existingGithubPass.serialLabel} for @${githubHandle}.`
+            };
+        }
+        return {
+            ok: false,
+            status: 409,
+            code: 'GITHUB_ALREADY_CLAIMED',
+            error: `GitHub handle @${githubHandle} already has a Builder Pass issued. Only 1 pass per GitHub handle is allowed.`
+        };
+    }
+
+    const userPasses = passes.filter((p) => p && String(p.userId) === ownerId);
+    if (userPasses.length >= TSOC_PASS_MAX_PER_USER) {
+        return {
+            ok: false,
+            status: 403,
+            code: 'USER_PASS_LIMIT_REACHED',
+            error: `Pass limit reached: each account can create a maximum of ${TSOC_PASS_MAX_PER_USER} Builder Passes.`
+        };
+    }
+
+    const maxSerial = passes.reduce((m, p) => Math.max(m, Number(p && p.serialNumber) || 0), 0);
+    const serialNumber = maxSerial + 1;
+    const serialLabel = '#' + String(serialNumber).padStart(4, '0');
+    const edition = editionInput === 'blue' ? 'blue' : 'cream';
+
+    const pass = {
+        id: `tbp_${crypto.randomBytes(6).toString('hex')}`,
+        serialNumber,
+        serialLabel,
+        userId: ownerId,
+        userEmail: userEmail ? String(userEmail).trim().toLowerCase() : null,
+        fullName,
+        githubHandle,
+        edition,
+        downloadCount: 0,
+        createdAt: new Date().toISOString()
+    };
+
+    passes.push(pass);
+    return {
+        ok: true,
+        status: 201,
+        pass,
+        remainingPasses: TSOC_PASS_MAX_PER_USER - (userPasses.length + 1),
+        maxPasses: TSOC_PASS_MAX_PER_USER
+    };
+}
+
+function getBuilderPassStats(db) {
+    const passes = db && Array.isArray(db.tsocBuilderPasses) ? db.tsocBuilderPasses : [];
+    const totalDownloads = passes.reduce((sum, p) => sum + Math.max(0, Number(p && p.downloadCount) || 0), 0);
+    return {
+        totalPassesIssued: passes.length,
+        totalDownloads
+    };
+}
+
+function recordBuilderPassDownload({ db, userId, passId }) {
+    if (!userId || !String(userId).trim()) {
+        return {
+            ok: false,
+            status: 401,
+            code: 'UNAUTHORIZED',
+            error: 'Authentication required to download Builder Pass.'
+        };
+    }
+
+    ensureTsocStore(db);
+    const ownerId = String(userId).trim();
+    const targetId = String(passId || '').trim();
+    const pass = db.tsocBuilderPasses.find(
+        (p) => p && String(p.id) === targetId && String(p.userId) === ownerId
+    );
+    if (!pass) {
+        return {
+            ok: false,
+            status: 404,
+            code: 'PASS_NOT_FOUND',
+            error: 'Builder Pass not found for your account.'
+        };
+    }
+
+    pass.downloadCount = Math.max(0, Number(pass.downloadCount) || 0) + 1;
+    pass.lastDownloadedAt = new Date().toISOString();
+    const stats = getBuilderPassStats(db);
+    db.tsocPassMetrics.totalDownloads = stats.totalDownloads;
+
+    return {
+        ok: true,
+        status: 200,
+        pass,
+        totalDownloads: stats.totalDownloads,
+        totalPassesIssued: stats.totalPassesIssued
+    };
 }
 
 /**
@@ -364,13 +541,19 @@ function validateAdminRedemption({ db, contributorKey, name, userId, email, poin
 
 module.exports = {
     TSOC_POINT_RULES,
+    TSOC_PASS_MAX_PER_USER,
     ADMIN_SECRET_CONVERSION,
     DEFAULT_TSOC_SEED,
     normalizeNameSlug,
+    normalizeGithubHandle,
+    sanitizePassFullName,
     buildContributorKey,
     getCurrentMonthKey,
     calculateContributionMetrics,
     ensureTsocStore,
+    validateAndCreateBuilderPass,
+    getBuilderPassStats,
+    recordBuilderPassDownload,
     buildTsocLeaderboard,
     getPublicUserTsocStats,
     convertPointsToInrAdminOnly,

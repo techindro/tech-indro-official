@@ -1,7 +1,16 @@
 const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const mongoService = require('./mongo');
+const {
+    TSOC_PASS_MAX_PER_USER,
+    normalizeGithubHandle,
+    sanitizePassFullName,
+    validateAndCreateBuilderPass,
+    getBuilderPassStats,
+    recordBuilderPassDownload
+} = require('../utils/tsoc-points');
 
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL;
 const JSON_DB_FILE = isVercel ? path.join('/tmp', 'database.json') : path.join(__dirname, '../../database.json');
@@ -138,10 +147,26 @@ async function initializeTables() {
                 updated_at TIMESTAMPTZ DEFAULT NOW()
             );
 
+            CREATE TABLE IF NOT EXISTS tsoc_builder_passes (
+                id VARCHAR(100) PRIMARY KEY,
+                serial_number SERIAL UNIQUE NOT NULL,
+                serial_label VARCHAR(20) NOT NULL,
+                user_id VARCHAR(100) NOT NULL,
+                user_email VARCHAR(255),
+                full_name VARCHAR(120) NOT NULL,
+                github_handle VARCHAR(64) UNIQUE NOT NULL,
+                edition VARCHAR(20) DEFAULT 'cream',
+                download_count INTEGER NOT NULL DEFAULT 0,
+                created_at TIMESTAMPTZ DEFAULT NOW()
+            );
+
+            ALTER TABLE tsoc_builder_passes ADD COLUMN IF NOT EXISTS download_count INTEGER NOT NULL DEFAULT 0;
+
             -- Indexes for fast queries
             CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
             CREATE INDEX IF NOT EXISTS idx_certificates_cert_id ON certificates(cert_id);
             CREATE INDEX IF NOT EXISTS idx_mock_interviews_user ON mock_interviews(user_id);
+            CREATE INDEX IF NOT EXISTS idx_tsoc_passes_user ON tsoc_builder_passes(user_id);
         `);
         console.log('[PostgreSQL] Database tables & indexes verified/initialized.');
     } catch (err) {
@@ -534,6 +559,247 @@ const dbService = {
         }
         const db = readJsonDB();
         return db.analytics?.totalVisits || 0;
+    },
+
+    // TSOC OFFICIAL BUILDER PASSES (max 3 per user, max 1 per GitHub handle)
+    async getUserTsocBuilderPasses(userId) {
+        if (!userId) return [];
+        const ownerId = String(userId).trim();
+
+        if (isPostgresAvailable && pool) {
+            try {
+                const res = await pool.query(
+                    `SELECT id, serial_number, serial_label, user_id, user_email, full_name, github_handle, edition, download_count, created_at
+                     FROM tsoc_builder_passes
+                     WHERE user_id = $1
+                     ORDER BY serial_number DESC`,
+                    [ownerId]
+                );
+                return res.rows.map((r) => ({
+                    id: r.id,
+                    serialNumber: Number(r.serial_number),
+                    serialLabel: r.serial_label || ('#' + String(r.serial_number).padStart(4, '0')),
+                    userId: r.user_id,
+                    fullName: r.full_name,
+                    githubHandle: r.github_handle,
+                    edition: r.edition || 'cream',
+                    downloadCount: Math.max(0, Number(r.download_count) || 0),
+                    createdAt: r.created_at
+                }));
+            } catch (err) {
+                console.error('[PostgreSQL] getUserTsocBuilderPasses error:', err.message);
+            }
+        }
+
+        const db = readJsonDB();
+        const passes = Array.isArray(db.tsocBuilderPasses) ? db.tsocBuilderPasses : [];
+        return passes
+            .filter((p) => p && String(p.userId) === ownerId)
+            .sort((a, b) => (Number(b.serialNumber) || 0) - (Number(a.serialNumber) || 0))
+            .map((p) => ({
+                id: p.id,
+                serialNumber: Number(p.serialNumber),
+                serialLabel: p.serialLabel,
+                userId: p.userId,
+                fullName: p.fullName,
+                githubHandle: p.githubHandle,
+                edition: p.edition || 'cream',
+                downloadCount: Math.max(0, Number(p.downloadCount) || 0),
+                createdAt: p.createdAt
+            }));
+    },
+
+    async claimTsocBuilderPass({ userId, userEmail, fullNameInput, githubInput, editionInput }) {
+        if (isPostgresAvailable && pool) {
+            if (!userId || !String(userId).trim()) {
+                return { ok: false, status: 401, code: 'UNAUTHORIZED', error: 'Authentication required. Please log in first.' };
+            }
+            const fullName = sanitizePassFullName(fullNameInput);
+            if (fullName.length < 2) {
+                return { ok: false, status: 400, code: 'INVALID_NAME', error: 'Please enter your full name (at least 2 characters).' };
+            }
+            const githubHandle = normalizeGithubHandle(githubInput);
+            if (!githubHandle) {
+                return { ok: false, status: 400, code: 'INVALID_GITHUB', error: 'Please enter a valid GitHub handle (e.g. @username).' };
+            }
+
+            const ownerId = String(userId).trim();
+            const edition = editionInput === 'blue' ? 'blue' : 'cream';
+            const client = await pool.connect();
+            try {
+                await client.query('BEGIN');
+                await client.query('SELECT pg_advisory_xact_lock(8842101)');
+
+                const existingGhRes = await client.query(
+                    `SELECT id, serial_number, serial_label, user_id, full_name, github_handle, edition, download_count, created_at
+                     FROM tsoc_builder_passes WHERE LOWER(github_handle) = $1 LIMIT 1`,
+                    [githubHandle]
+                );
+                if (existingGhRes.rows.length > 0) {
+                    const row = existingGhRes.rows[0];
+                    await client.query('ROLLBACK');
+                    const existingPass = {
+                        id: row.id,
+                        serialNumber: Number(row.serial_number),
+                        serialLabel: row.serial_label,
+                        userId: row.user_id,
+                        fullName: row.full_name,
+                        githubHandle: row.github_handle,
+                        edition: row.edition || 'cream',
+                        downloadCount: Math.max(0, Number(row.download_count) || 0),
+                        createdAt: row.created_at
+                    };
+                    if (String(row.user_id) === ownerId) {
+                        return {
+                            ok: false,
+                            status: 409,
+                            code: 'GITHUB_ALREADY_CLAIMED_BY_YOU',
+                            existingPass,
+                            error: `Only 1 Builder Pass is allowed per GitHub handle. You already generated ${existingPass.serialLabel} for @${githubHandle}.`
+                        };
+                    }
+                    return {
+                        ok: false,
+                        status: 409,
+                        code: 'GITHUB_ALREADY_CLAIMED',
+                        error: `GitHub handle @${githubHandle} already has a Builder Pass issued. Only 1 pass per GitHub handle is allowed.`
+                    };
+                }
+
+                const countRes = await client.query(
+                    'SELECT COUNT(*)::int AS cnt FROM tsoc_builder_passes WHERE user_id = $1',
+                    [ownerId]
+                );
+                const userCount = Number(countRes.rows[0]?.cnt || 0);
+                if (userCount >= TSOC_PASS_MAX_PER_USER) {
+                    await client.query('ROLLBACK');
+                    return {
+                        ok: false,
+                        status: 403,
+                        code: 'USER_PASS_LIMIT_REACHED',
+                        error: `Pass limit reached: each account can create a maximum of ${TSOC_PASS_MAX_PER_USER} Builder Passes.`
+                    };
+                }
+
+                const maxRes = await client.query('SELECT COALESCE(MAX(serial_number), 0)::int AS max_serial FROM tsoc_builder_passes');
+                const serialNumber = Number(maxRes.rows[0]?.max_serial || 0) + 1;
+                const serialLabel = '#' + String(serialNumber).padStart(4, '0');
+                const id = `tbp_${crypto.randomBytes(6).toString('hex')}`;
+
+                const insertRes = await client.query(
+                    `INSERT INTO tsoc_builder_passes (id, serial_number, serial_label, user_id, user_email, full_name, github_handle, edition, download_count)
+                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0)
+                     RETURNING id, serial_number, serial_label, user_id, full_name, github_handle, edition, download_count, created_at`,
+                    [id, serialNumber, serialLabel, ownerId, userEmail ? String(userEmail).trim().toLowerCase() : null, fullName, githubHandle, edition]
+                );
+                await client.query('COMMIT');
+                const r = insertRes.rows[0];
+                return {
+                    ok: true,
+                    status: 201,
+                    pass: {
+                        id: r.id,
+                        serialNumber: Number(r.serial_number),
+                        serialLabel: r.serial_label,
+                        userId: r.user_id,
+                        fullName: r.full_name,
+                        githubHandle: r.github_handle,
+                        edition: r.edition || 'cream',
+                        downloadCount: Math.max(0, Number(r.download_count) || 0),
+                        createdAt: r.created_at
+                    },
+                    remainingPasses: TSOC_PASS_MAX_PER_USER - (userCount + 1),
+                    maxPasses: TSOC_PASS_MAX_PER_USER
+                };
+            } catch (err) {
+                try { await client.query('ROLLBACK'); } catch (_) {}
+                console.error('[PostgreSQL] claimTsocBuilderPass error:', err.message);
+            } finally {
+                client.release();
+            }
+        }
+
+        const db = readJsonDB();
+        const result = validateAndCreateBuilderPass({
+            db,
+            userId,
+            userEmail,
+            fullNameInput,
+            githubInput,
+            editionInput
+        });
+        if (result.ok) {
+            writeJsonDB(db);
+        }
+        return result;
+    },
+
+    async getPublicTsocBuilderPassStats() {
+        if (isPostgresAvailable && pool) {
+            try {
+                const res = await pool.query(
+                    'SELECT COUNT(*)::int AS total_passes, COALESCE(SUM(download_count), 0)::bigint AS total_downloads FROM tsoc_builder_passes'
+                );
+                return {
+                    totalPassesIssued: Number(res.rows[0]?.total_passes || 0),
+                    totalDownloads: Number(res.rows[0]?.total_downloads || 0)
+                };
+            } catch (err) {
+                console.error('[PostgreSQL] getPublicTsocBuilderPassStats error:', err.message);
+            }
+        }
+        return getBuilderPassStats(readJsonDB());
+    },
+
+    async recordTsocBuilderPassDownload({ userId, passId }) {
+        if (!userId || !String(userId).trim()) {
+            return { ok: false, status: 401, code: 'UNAUTHORIZED', error: 'Authentication required to download Builder Pass.' };
+        }
+        const ownerId = String(userId).trim();
+        const cleanPassId = String(passId || '').trim();
+
+        if (isPostgresAvailable && pool) {
+            try {
+                const upRes = await pool.query(
+                    `UPDATE tsoc_builder_passes
+                     SET download_count = download_count + 1
+                     WHERE id = $1 AND user_id = $2
+                     RETURNING id, serial_number, serial_label, user_id, full_name, github_handle, edition, download_count, created_at`,
+                    [cleanPassId, ownerId]
+                );
+                if (upRes.rows.length === 0) {
+                    return { ok: false, status: 404, code: 'PASS_NOT_FOUND', error: 'Builder Pass not found for your account.' };
+                }
+                const stats = await this.getPublicTsocBuilderPassStats();
+                const r = upRes.rows[0];
+                return {
+                    ok: true,
+                    status: 200,
+                    pass: {
+                        id: r.id,
+                        serialNumber: Number(r.serial_number),
+                        serialLabel: r.serial_label,
+                        userId: r.user_id,
+                        fullName: r.full_name,
+                        githubHandle: r.github_handle,
+                        edition: r.edition || 'cream',
+                        downloadCount: Math.max(0, Number(r.download_count) || 0),
+                        createdAt: r.created_at
+                    },
+                    totalDownloads: stats.totalDownloads,
+                    totalPassesIssued: stats.totalPassesIssued
+                };
+            } catch (err) {
+                console.error('[PostgreSQL] recordTsocBuilderPassDownload error:', err.message);
+            }
+        }
+
+        const db = readJsonDB();
+        const result = recordBuilderPassDownload({ db, userId: ownerId, passId: cleanPassId });
+        if (result.ok) {
+            writeJsonDB(db);
+        }
+        return result;
     },
 
     // RAW PASSTHROUGH / COMPATIBILITY

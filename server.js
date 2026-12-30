@@ -40,6 +40,7 @@ const {
 } = require('./src/utils/ai-templates');
 const {
     TSOC_POINT_RULES,
+    TSOC_PASS_MAX_PER_USER,
     buildContributorKey,
     calculateContributionMetrics,
     ensureTsocStore,
@@ -9303,6 +9304,115 @@ app.get('/api/tsoc/me', requireAuth, async (req, res) => {
     } catch (err) {
         console.error('[TSOC] User summary error:', err);
         return res.status(500).json({ success: false, error: 'Failed to load TSOC contributor summary' });
+    }
+});
+
+// Public aggregate download & issuance counter for TSOC Builder Pass (zero PII)
+app.get('/api/tsoc/builder-pass/stats', async (req, res) => {
+    try {
+        const stats = await dbService.getPublicTsocBuilderPassStats();
+        return res.json({
+            success: true,
+            totalPassesIssued: stats.totalPassesIssued,
+            totalDownloads: stats.totalDownloads
+        });
+    } catch (err) {
+        console.error('[TSOC] Builder pass stats error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to load download stats' });
+    }
+});
+
+// Authenticated User's Official Builder Passes (max 3 per user, max 1 per GitHub handle)
+app.get('/api/tsoc/builder-pass', requireAuth, async (req, res) => {
+    try {
+        const [passes, stats] = await Promise.all([
+            dbService.getUserTsocBuilderPasses(req.user.id),
+            dbService.getPublicTsocBuilderPassStats()
+        ]);
+        return res.json({
+            success: true,
+            authenticated: true,
+            maxPasses: TSOC_PASS_MAX_PER_USER,
+            remainingPasses: Math.max(0, TSOC_PASS_MAX_PER_USER - passes.length),
+            totalDownloads: stats.totalDownloads,
+            totalPassesIssued: stats.totalPassesIssued,
+            passes
+        });
+    } catch (err) {
+        console.error('[TSOC] Builder pass list error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to load your Builder Passes' });
+    }
+});
+
+app.post('/api/tsoc/builder-pass', requireAuth, async (req, res) => {
+    try {
+        const { fullName, githubHandle, edition } = req.body || {};
+        const result = await dbService.claimTsocBuilderPass({
+            userId: req.user.id,
+            userEmail: req.user.email,
+            fullNameInput: fullName,
+            githubInput: githubHandle,
+            editionInput: edition
+        });
+
+        const [passes, stats] = await Promise.all([
+            dbService.getUserTsocBuilderPasses(req.user.id),
+            dbService.getPublicTsocBuilderPassStats()
+        ]);
+        if (!result.ok) {
+            return res.status(result.status || 400).json({
+                success: false,
+                code: result.code,
+                error: result.error,
+                existingPass: result.existingPass || null,
+                maxPasses: TSOC_PASS_MAX_PER_USER,
+                remainingPasses: Math.max(0, TSOC_PASS_MAX_PER_USER - passes.length),
+                totalDownloads: stats.totalDownloads,
+                totalPassesIssued: stats.totalPassesIssued,
+                passes
+            });
+        }
+
+        return res.status(201).json({
+            success: true,
+            pass: result.pass,
+            maxPasses: TSOC_PASS_MAX_PER_USER,
+            remainingPasses: result.remainingPasses,
+            totalDownloads: stats.totalDownloads,
+            totalPassesIssued: stats.totalPassesIssued,
+            passes
+        });
+    } catch (err) {
+        console.error('[TSOC] Claim builder pass error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to issue Official Builder Pass' });
+    }
+});
+
+app.post('/api/tsoc/builder-pass/:id/download', requireAuth, async (req, res) => {
+    try {
+        const result = await dbService.recordTsocBuilderPassDownload({
+            userId: req.user.id,
+            passId: req.params.id
+        });
+        if (!result.ok) {
+            return res.status(result.status || 400).json({
+                success: false,
+                code: result.code,
+                error: result.error
+            });
+        }
+
+        const passes = await dbService.getUserTsocBuilderPasses(req.user.id);
+        return res.json({
+            success: true,
+            pass: result.pass,
+            totalDownloads: result.totalDownloads,
+            totalPassesIssued: result.totalPassesIssued,
+            passes
+        });
+    } catch (err) {
+        console.error('[TSOC] Record pass download error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to record pass download' });
     }
 });
 
