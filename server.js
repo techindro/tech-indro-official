@@ -1,9 +1,12 @@
-require('dotenv').config();
+const path = require('path');
+const fs = require('fs');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+if (fs.existsSync(path.join(__dirname, '.env.local'))) {
+    require('dotenv').config({ path: path.join(__dirname, '.env.local'), override: true });
+}
 const { GoogleGenAI } = require('@google/genai');
 const express = require('express');
 const cors = require('cors');
-const fs = require('fs');
-const path = require('path');
 const cluster = require('cluster');
 const os = require('os');
 const { exec, spawn } = require('child_process');
@@ -22,6 +25,29 @@ const emailService = require('./src/services/email');
 const mcpOutreach = require('./src/services/mcp-outreach');
 const piAgent = require('./src/services/pi-agent');
 const backupService = require('./src/services/backup');
+const {
+    resolveJwtSecret,
+    sanitizeLogData,
+    validatePasswordStrength,
+    sanitizeHtml
+} = require('./src/utils/security');
+const {
+    extractCleanTopic,
+    detectDomain,
+    generateTailoredDiagram,
+    generateTailoredInfographic,
+    generateTailoredCode
+} = require('./src/utils/ai-templates');
+const {
+    TSOC_POINT_RULES,
+    buildContributorKey,
+    calculateContributionMetrics,
+    ensureTsocStore,
+    buildTsocLeaderboard,
+    getPublicUserTsocStats,
+    buildAdminTsocOverview,
+    validateAdminRedemption
+} = require('./src/utils/tsoc-points');
 kafkaClient.startConsumer().catch(err => console.warn('[Kafka] Background consumer start error:', err.message));
 
 // Tech Indro FastAPI + LangChain RAG Microservice Configuration
@@ -71,28 +97,7 @@ async function fetchRagContext(message, agent = 'general', maxResults = 3, traci
 
 // --- Tech Indro Enterprise Security Hardening Engine ---
 
-// 1. Sensitive Data Masking & Safe Logging Middleware
-function sanitizeLogData(data) {
-    if (!data) return data;
-    if (typeof data === 'string') {
-        return data.replace(/(password|token|otp|cvv|secret|key|authorization|bearer)\s*[:=]\s*['"]?[^\s,'"]+/gi, '$1=[REDACTED]');
-    }
-    if (typeof data === 'object') {
-        const clean = Array.isArray(data) ? [] : {};
-        for (const [k, v] of Object.entries(data)) {
-            if (/password|token|otp|cvv|secret|authorization|cookie|cardNumber/i.test(k)) {
-                clean[k] = '[REDACTED]';
-            } else if (typeof v === 'object' && v !== null) {
-                clean[k] = sanitizeLogData(v);
-            } else {
-                clean[k] = v;
-            }
-        }
-        return clean;
-    }
-    return data;
-}
-
+// 1. Sensitive Data Masking & Safe Logging Middleware (imported from src/utils/security.js)
 const originalConsoleLog = console.log;
 const originalConsoleError = console.error;
 const originalConsoleWarn = console.warn;
@@ -100,40 +105,9 @@ console.log = (...args) => originalConsoleLog(...args.map(sanitizeLogData));
 console.error = (...args) => originalConsoleError(...args.map(sanitizeLogData));
 console.warn = (...args) => originalConsoleWarn(...args.map(sanitizeLogData));
 
-// 2. Authentication Configuration & Cryptographic Secret Protection
-let JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET || JWT_SECRET === 'techindro_super_secret_jwt_key_2026_secure') {
-    if (process.env.NODE_ENV === 'production') {
-        originalConsoleError('[CRITICAL SECURITY WARNING] JWT_SECRET is unset or using a default key in production! Generating secure ephemeral key.');
-        JWT_SECRET = crypto.randomBytes(48).toString('hex');
-    } else {
-        JWT_SECRET = process.env.JWT_SECRET || ('techindro_dev_secret_' + crypto.randomBytes(24).toString('hex'));
-    }
-}
+// 2. Authentication Configuration & Cryptographic Secret Protection (fail-fast in prod)
+const JWT_SECRET = resolveJwtSecret(process.env);
 const JWT_EXPIRES_IN = '7d';
-
-// 3. Password Complexity Policy
-function validatePasswordStrength(password) {
-    if (!password || typeof password !== 'string') return { valid: false, message: 'Password is required' };
-    if (password.length < 8) return { valid: false, message: 'Password must be at least 8 characters long.' };
-    if (!/[A-Z]/.test(password)) return { valid: false, message: 'Password must contain at least one uppercase letter (A-Z).' };
-    if (!/[a-z]/.test(password)) return { valid: false, message: 'Password must contain at least one lowercase letter (a-z).' };
-    if (!/[0-9]/.test(password)) return { valid: false, message: 'Password must contain at least one number (0-9).' };
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) return { valid: false, message: 'Password must contain at least one special character (!@#$%^&*).' };
-    return { valid: true };
-}
-
-// 4. Anti-XSS Sanitizer (HTML Entity Encoding)
-function sanitizeHtml(str) {
-    if (typeof str !== 'string') return str;
-    return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;')
-        .replace(/\//g, '&#x2F;');
-}
 
 // 5. SSRF (Server-Side Request Forgery) Prevention
 function isSafeUrl(urlString) {
@@ -270,13 +244,13 @@ app.use((req, res, next) => {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
     res.setHeader('Content-Security-Policy',
         "default-src 'self'; " +
-        `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdnjs.cloudflare.com https://checkout.razorpay.com https://cdn.jsdelivr.net ${posthogCspSource}; ` +
+        `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdnjs.cloudflare.com https://checkout.razorpay.com https://cdn.jsdelivr.net https://challenges.cloudflare.com ${posthogCspSource}; ` +
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; " +
         "font-src 'self' https://fonts.gstatic.com data:; " +
         "img-src 'self' data: https: blob:; " +
-        `connect-src 'self' https://api.razorpay.com https://api.groq.com https://api.sarvam.ai https://generativelanguage.googleapis.com https://kroki.io https://ce.judge0.com https://openlibrary.org https://api.openalex.org ws: wss: ${posthogCspSource}; ` +
+        `connect-src 'self' https://api.razorpay.com https://api.groq.com https://api.sarvam.ai https://generativelanguage.googleapis.com https://kroki.io https://ce.judge0.com https://openlibrary.org https://api.openalex.org https://challenges.cloudflare.com ws: wss: ${posthogCspSource}; ` +
         "worker-src 'self' blob:; " +
-        "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://www.youtube.com https://www.youtube-nocookie.com; " +
+        "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://techindro.substack.com https://substack.com https://*.substack.com; " +
         "object-src 'none'; " +
         "base-uri 'self';"
     );
@@ -437,7 +411,9 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(express.static(__dirname)); // Serve static files safely
+app.get('/jobs', (req, res) => res.sendFile(path.join(__dirname, 'hiring.html')));
+app.get('/indrolabs', (req, res) => res.sendFile(path.join(__dirname, 'cyber-playground.html')));
+app.use(express.static(__dirname, { extensions: ['html'] })); // Serve static files & clean URLs (/login) safely
 
 // --- Tech Indro Enterprise Authentication & RBAC Helpers ---
 function generateToken(user) {
@@ -770,6 +746,26 @@ const compilerLimiter = createRateLimiter('compiler', 20, 60 * 1000, 'Security N
 const chatLimiter = createRateLimiter('chat', 30, 60 * 1000, 'Security Notice: AI Mentor rate limit reached (Max 30 requests/min).');
 const contactLimiter = createRateLimiter('contact', 5, 10 * 60 * 1000, 'Please wait before sending another message.');
 
+// Standard Uptime & Readiness Health Endpoint
+app.get('/api/health', (req, res) => {
+    const postgresConnected = Boolean(dbService.isPostgres && dbService.isPostgres());
+    const mongoConnected = Boolean(mongoService.isConnected && mongoService.isConnected());
+    res.json({
+        ok: true,
+        status: 'ok',
+        service: 'tech-indro-api',
+        version: '1.0.0',
+        timestamp: new Date().toISOString(),
+        uptimeSeconds: Math.floor(process.uptime()),
+        storage: {
+            postgres: postgresConnected,
+            mongodb: mongoConnected,
+            flatFileFallback: !postgresConnected && !mongoConnected,
+            ephemeralFilesystem: Boolean(isVercel)
+        }
+    });
+});
+
 // Infrastructure Diagnostics Endpoint (Redis & Apache Kafka Status)
 app.get('/api/infrastructure/health', async (req, res) => {
     try {
@@ -845,16 +841,15 @@ try {
     cachedTotalVisits = initialDb.analytics?.totalVisits || 0;
 } catch (e) {}
 
-setInterval(() => {
+setInterval(async () => {
     if (pendingVisits > 0) {
+        const visitsToFlush = pendingVisits;
+        pendingVisits = 0;
         try {
-            const db = readDB();
-            if (!db.analytics) db.analytics = { totalVisits: 0 };
-            db.analytics.totalVisits += pendingVisits;
-            cachedTotalVisits = db.analytics.totalVisits;
-            pendingVisits = 0;
-            writeDB(db);
+            const total = await dbService.incrementVisits(visitsToFlush);
+            if (typeof total === 'number') cachedTotalVisits = total;
         } catch (e) {
+            pendingVisits += visitsToFlush;
             console.error('[Analytics] Flush error:', e.message);
         }
     }
@@ -871,20 +866,60 @@ app.use((req, res, next) => {
 
 // --- routes ---
 
+async function verifyTurnstileToken(token, remoteIp) {
+    const secret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+    if (!secret) return { ok: true, skipped: true };
+    if (!token || typeof token !== 'string' || !token.trim()) {
+        return { ok: false, error: "Please complete the security check (Cloudflare Turnstile)." };
+    }
+    try {
+        const body = new URLSearchParams({
+            secret,
+            response: token.trim(),
+            ...(remoteIp ? { remoteip: remoteIp } : {})
+        });
+        const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+        });
+        const data = await resp.json();
+        if (!data.success) {
+            return { ok: false, error: "Security verification failed. Please refresh and try again." };
+        }
+        return { ok: true };
+    } catch (err) {
+        console.warn('[Turnstile] Verification request error:', err.message);
+        return { ok: false, error: "Could not verify security check. Please try again." };
+    }
+}
+
+app.get('/api/auth/turnstile-config', (req, res) => {
+    const siteKey = (process.env.TURNSTILE_SITE_KEY || '').trim();
+    const hasSecret = Boolean((process.env.TURNSTILE_SECRET_KEY || '').trim());
+    res.json({
+        enabled: Boolean(siteKey && hasSecret),
+        siteKey: siteKey || ''
+    });
+});
+
 app.post('/api/auth/login', authLimiter, async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password, turnstileToken } = req.body;
         if (!email || !password) return res.status(400).json({ error: "Email and password are required" });
 
-        const cleanEmail = String(email).trim().toLowerCase();
-        const db = readDB();
-        const userIndex = db.users.findIndex(u => u.email && u.email.toLowerCase() === cleanEmail);
+        const turnstileCheck = await verifyTurnstileToken(turnstileToken, req.ip);
+        if (!turnstileCheck.ok) {
+            return res.status(400).json({ error: turnstileCheck.error });
+        }
 
-        if (userIndex === -1) {
+        const cleanEmail = String(email).trim().toLowerCase();
+        const user = await dbService.findUserByEmail(cleanEmail);
+
+        if (!user) {
             return res.status(401).json({ error: "Invalid email or password" });
         }
 
-        const user = db.users[userIndex];
         let passwordMatches = false;
 
         // Check if password is a bcrypt hash ($2a$, $2b$, $2y$)
@@ -896,12 +931,10 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
             // Legacy plain-text check
             passwordMatches = (user.password === password);
             if (passwordMatches) {
-                // Auto-upgrade legacy password to bcrypt with cost 12
+                // Auto-upgrade legacy password to bcrypt with cost 12 across Postgres/Mongo/JSON
                 try {
-                    const upgradedHash = await bcrypt.hash(password, 12);
-                    user.password = upgradedHash;
-                    db.users[userIndex] = user;
-                    writeDB(db);
+                    user.password = await bcrypt.hash(password, 12);
+                    await dbService.createUser(user);
                 } catch (migrationErr) {
                     console.warn('[Auth Security] Auto-upgrade failed:', migrationErr.message);
                 }
@@ -929,8 +962,7 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
 
         if (!user.role) {
             user.role = 'student';
-            db.users[userIndex] = user;
-            writeDB(db);
+            await dbService.createUser(user).catch(() => {});
         }
 
         // Emit Kafka event asynchronously
@@ -950,7 +982,11 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
 // register user with strict password policy & role authorization
 app.post('/api/auth/register', authLimiter, async (req, res) => {
     try {
-        const { name, email, password, role } = req.body;
+        const { name, email, password, role, turnstileToken } = req.body;
+        const turnstileCheck = await verifyTurnstileToken(turnstileToken, req.ip);
+        if (!turnstileCheck.ok) {
+            return res.status(400).json({ error: turnstileCheck.error });
+        }
         if (!name || !email || !password) return res.status(400).json({ error: "All fields are required" });
 
         const cleanEmail = String(email).trim().toLowerCase();
@@ -965,8 +1001,8 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
             return res.status(400).json({ error: pwdValidation.message });
         }
 
-        const db = readDB();
-        if (db.users.find(u => u.email && u.email.toLowerCase() === cleanEmail)) {
+        const existingUser = await dbService.findUserByEmail(cleanEmail);
+        if (existingUser) {
             return res.status(409).json({ error: "An account with this email already exists." });
         }
 
@@ -985,18 +1021,16 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        const newUser = { 
-            id: Date.now().toString(), 
-            name: sanitizeHtml(String(name).trim()), 
-            email: cleanEmail, 
-            password: hashedPassword, 
+        const newUser = await dbService.createUser({
+            id: Date.now().toString(),
+            name: sanitizeHtml(String(name).trim()),
+            email: cleanEmail,
+            password: hashedPassword,
             role: assignedRole,
             twoFactorEnabled: false,
             twoFactorSecret: null,
-            createdAt: new Date().toISOString() 
-        };
-        db.users.push(newUser);
-        writeDB(db);
+            createdAt: new Date().toISOString()
+        });
 
         // Emit Kafka event asynchronously
         kafkaClient.publishEvent('techindro.users.activity', newUser.id, { 
@@ -1390,10 +1424,6 @@ app.post('/api/auth/forgot-password', authLimiter, async (req, res) => {
             emailSent,
             message: 'If an account exists for that email, a password reset OTP has been sent.'
         };
-        if (isDev) {
-            payload.otp = resetOtp;
-            payload.devNotice = 'Development mode active: Reset OTP returned for local testing.';
-        }
         res.json(payload);
     } catch (error) {
         console.error('[ForgotPassword] Error:', error);
@@ -1509,6 +1539,280 @@ async function handleDeleteAccount(req, res) {
 app.post('/api/auth/delete-account', requireAuth, authLimiter, handleDeleteAccount);
 app.delete('/api/auth/account', requireAuth, authLimiter, handleDeleteAccount);
 
+// Social OAuth 2.0 Authentication (Google, Discord, Facebook, Apple)
+function hasUsableEnv(val) {
+    return Boolean(val && typeof val === 'string' && val.trim() && !val.trim().startsWith('['));
+}
+
+function getOAuthConfig(provider, req) {
+    const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'http').split(',')[0].trim();
+    const host = req.get('host');
+    const origin = `${proto}://${host}`;
+    const redirectUri = `${origin}/api/auth/oauth/${provider}/callback`;
+
+    if (provider === 'google') {
+        const clientId = process.env.GOOGLE_CLIENT_ID;
+        const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+        if (!hasUsableEnv(clientId) || !hasUsableEnv(clientSecret)) return null;
+        return {
+            provider: 'google',
+            clientId: clientId.trim(),
+            clientSecret: clientSecret.trim(),
+            redirectUri,
+            authUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+            scope: 'openid email profile'
+        };
+    }
+    if (provider === 'discord') {
+        const clientId = process.env.DISCORD_CLIENT_ID;
+        const clientSecret = process.env.DISCORD_CLIENT_SECRET;
+        if (!hasUsableEnv(clientId) || !hasUsableEnv(clientSecret)) return null;
+        return {
+            provider: 'discord',
+            clientId: clientId.trim(),
+            clientSecret: clientSecret.trim(),
+            redirectUri,
+            authUrl: 'https://discord.com/api/oauth2/authorize',
+            scope: 'identify email'
+        };
+    }
+    if (provider === 'github') {
+        const clientId = process.env.GITHUB_CLIENT_ID;
+        const clientSecret = process.env.GITHUB_CLIENT_SECRET;
+        if (!hasUsableEnv(clientId) || !hasUsableEnv(clientSecret)) return null;
+        return {
+            provider: 'github',
+            clientId: clientId.trim(),
+            clientSecret: clientSecret.trim(),
+            redirectUri,
+            authUrl: 'https://github.com/login/oauth/authorize',
+            scope: 'read:user user:email'
+        };
+    }
+    if (provider === 'apple') {
+        const clientId = process.env.APPLE_CLIENT_ID;
+        const teamId = process.env.APPLE_TEAM_ID;
+        if (!hasUsableEnv(clientId) || !hasUsableEnv(teamId)) return null;
+        return {
+            provider: 'apple',
+            clientId: clientId.trim(),
+            clientSecret: (process.env.APPLE_CLIENT_SECRET || '').trim(),
+            redirectUri,
+            authUrl: 'https://appleid.apple.com/auth/authorize',
+            scope: 'name email'
+        };
+    }
+    return null;
+}
+
+function signOAuthState(provider) {
+    const payload = Buffer.from(JSON.stringify({ provider, ts: Date.now(), nonce: crypto.randomBytes(8).toString('hex') })).toString('base64url');
+    const sig = crypto.createHmac('sha256', JWT_SECRET).update(payload).digest('base64url');
+    return `${payload}.${sig}`;
+}
+
+function verifyOAuthState(state, expectedProvider) {
+    if (!state || !state.includes('.')) return false;
+    const [payload, sig] = state.split('.');
+    const expectedSig = crypto.createHmac('sha256', JWT_SECRET).update(payload).digest('base64url');
+    if (sig !== expectedSig) return false;
+    try {
+        const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+        return data.provider === expectedProvider && (Date.now() - data.ts) < 10 * 60 * 1000;
+    } catch (_) {
+        return false;
+    }
+}
+
+app.get('/api/auth/oauth/providers', (req, res) => {
+    res.json({
+        providers: {
+            google: Boolean(getOAuthConfig('google', req)),
+            discord: Boolean(getOAuthConfig('discord', req)),
+            github: Boolean(getOAuthConfig('github', req)),
+            apple: Boolean(getOAuthConfig('apple', req))
+        }
+    });
+});
+
+app.get('/api/auth/oauth/:provider', (req, res) => {
+    const provider = String(req.params.provider || '').toLowerCase();
+    if (!['google', 'discord', 'github', 'apple'].includes(provider)) {
+        return res.redirect('/login.html?oauthError=' + encodeURIComponent('Unsupported login provider.'));
+    }
+    const cfg = getOAuthConfig(provider, req);
+    if (!cfg) {
+        const label = provider.charAt(0).toUpperCase() + provider.slice(1);
+        return res.redirect('/login.html?oauthError=' + encodeURIComponent(`${label} Sign-In is not configured yet. Add its OAuth Client ID & Secret in .env.`));
+    }
+    const state = signOAuthState(provider);
+    const params = new URLSearchParams({
+        client_id: cfg.clientId,
+        redirect_uri: cfg.redirectUri,
+        response_type: 'code',
+        scope: cfg.scope,
+        state
+    });
+    if (provider === 'google') params.set('access_type', 'online');
+    if (provider === 'apple') params.set('response_mode', 'form_post');
+    return res.redirect(`${cfg.authUrl}?${params.toString()}`);
+});
+
+async function handleOAuthCallback(req, res) {
+    const provider = String(req.params.provider || '').toLowerCase();
+    const code = (req.query && req.query.code) || (req.body && req.body.code);
+    const state = (req.query && req.query.state) || (req.body && req.body.state);
+    const errParam = (req.query && req.query.error) || (req.body && req.body.error);
+
+    if (errParam || !code) {
+        return res.redirect('/login.html?oauthError=' + encodeURIComponent('Sign-in was cancelled or denied.'));
+    }
+    if (!verifyOAuthState(String(state || ''), provider)) {
+        return res.redirect('/login.html?oauthError=' + encodeURIComponent('Invalid or expired OAuth state. Please try again.'));
+    }
+    const cfg = getOAuthConfig(provider, req);
+    if (!cfg) {
+        return res.redirect('/login.html?oauthError=' + encodeURIComponent('OAuth provider is not configured.'));
+    }
+
+    try {
+        let email = '';
+        let name = '';
+
+        if (provider === 'google') {
+            const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    code: String(code),
+                    client_id: cfg.clientId,
+                    client_secret: cfg.clientSecret,
+                    redirect_uri: cfg.redirectUri,
+                    grant_type: 'authorization_code'
+                })
+            });
+            const tokenData = await tokenRes.json();
+            if (!tokenData.access_token) throw new Error('Google token exchange failed');
+            const userRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+                headers: { Authorization: `Bearer ${tokenData.access_token}` }
+            });
+            const uInfo = await userRes.json();
+            email = (uInfo.email || '').toLowerCase();
+            name = uInfo.name || email.split('@')[0];
+        } else if (provider === 'discord') {
+            const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    code: String(code),
+                    client_id: cfg.clientId,
+                    client_secret: cfg.clientSecret,
+                    redirect_uri: cfg.redirectUri,
+                    grant_type: 'authorization_code'
+                })
+            });
+            const tokenData = await tokenRes.json();
+            if (!tokenData.access_token) throw new Error('Discord token exchange failed');
+            const userRes = await fetch('https://discord.com/api/users/@me', {
+                headers: { Authorization: `Bearer ${tokenData.access_token}` }
+            });
+            const uInfo = await userRes.json();
+            email = (uInfo.email || '').toLowerCase();
+            name = uInfo.global_name || uInfo.username || 'Discord Learner';
+        } else if (provider === 'github') {
+            const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json'
+                },
+                body: JSON.stringify({
+                    client_id: cfg.clientId,
+                    client_secret: cfg.clientSecret,
+                    code: String(code),
+                    redirect_uri: cfg.redirectUri
+                })
+            });
+            const tokenData = await tokenRes.json();
+            if (!tokenData.access_token) throw new Error('GitHub token exchange failed');
+            const ghHeaders = {
+                Authorization: `Bearer ${tokenData.access_token}`,
+                Accept: 'application/vnd.github+json',
+                'User-Agent': 'Tech-Indro-App'
+            };
+            const userRes = await fetch('https://api.github.com/user', { headers: ghHeaders });
+            const uInfo = await userRes.json();
+            let ghEmail = (uInfo.email || '').toLowerCase();
+            if (!ghEmail) {
+                const emailsRes = await fetch('https://api.github.com/user/emails', { headers: ghHeaders });
+                const emailsList = await emailsRes.json();
+                if (Array.isArray(emailsList)) {
+                    const primary = emailsList.find(e => e.primary && e.verified) || emailsList.find(e => e.verified) || emailsList[0];
+                    if (primary && primary.email) ghEmail = String(primary.email).toLowerCase();
+                }
+            }
+            email = ghEmail;
+            name = uInfo.name || uInfo.login || 'GitHub Learner';
+        } else if (provider === 'apple') {
+            const idToken = req.body && req.body.id_token;
+            if (idToken && idToken.includes('.')) {
+                const claims = JSON.parse(Buffer.from(idToken.split('.')[1], 'base64url').toString('utf8'));
+                email = (claims.email || '').toLowerCase();
+            }
+            if (req.body && req.body.user) {
+                try {
+                    const parsedUser = typeof req.body.user === 'string' ? JSON.parse(req.body.user) : req.body.user;
+                    const full = [parsedUser?.name?.firstName, parsedUser?.name?.lastName].filter(Boolean).join(' ');
+                    if (full) name = full;
+                } catch (_) {}
+            }
+            name = name || (email ? email.split('@')[0] : 'Apple Learner');
+        }
+
+        if (!email) {
+            return res.redirect('/login.html?oauthError=' + encodeURIComponent('Provider did not return a verified email address.'));
+        }
+
+        const db = readDB();
+        if (!Array.isArray(db.users)) db.users = [];
+        let user = db.users.find(u => u.email && u.email.toLowerCase() === email);
+        if (!user) {
+            const randomSecret = await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10);
+            user = {
+                id: Date.now().toString(),
+                name: sanitizeHtml(String(name).trim()),
+                email,
+                password: randomSecret,
+                role: 'student',
+                oauthProvider: provider,
+                isVerified: true,
+                enrolledCourses: [],
+                points: 0,
+                createdAt: new Date().toISOString()
+            };
+            db.users.push(user);
+            writeDB(db);
+        }
+
+        const { password: _, ...userSafe } = user;
+        userSafe.role = userSafe.role || 'student';
+        const token = generateToken(userSafe);
+        res.cookie('techIndroToken', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+        return res.redirect('/dashboard.html');
+    } catch (err) {
+        console.error(`[OAuth ${provider}] Callback Error:`, err.message);
+        return res.redirect('/login.html?oauthError=' + encodeURIComponent(`${provider} sign-in failed. Please try again.`));
+    }
+}
+
+app.get('/api/auth/oauth/:provider/callback', handleOAuthCallback);
+app.post('/api/auth/oauth/apple/callback', express.urlencoded({ extended: true }), handleOAuthCallback);
+
 // OTP cache backed by Redis and localized fallback
 const otpCache = new Map();
 
@@ -1563,12 +1867,6 @@ app.post('/api/auth/send-otp', authLimiter, async (req, res) => {
         emailSent,
         success: true
     };
-
-    // Only expose OTP in response if running in development mode
-    if (isDev) {
-        responsePayload.otp = generatedOtp;
-        responsePayload.devNotice = "Development mode active: OTP auto-filled for easy testing.";
-    }
 
     res.json(responsePayload);
 });
@@ -1659,6 +1957,63 @@ app.post('/api/contact', contactLimiter, (req, res) => {
     writeDB(db);
 
     res.json({ message: "Contact form submitted successfully!", contact: newContact });
+});
+
+// newsletter subscription (saved in DB + confirmation via Brevo)
+app.post('/api/newsletter/subscribe', contactLimiter, async (req, res) => {
+    try {
+        const cleanEmail = String(req.body?.email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+            return res.status(400).json({ error: 'Please enter a valid email address.' });
+        }
+
+        const db = readDB();
+        db.newsletterSubscribers = db.newsletterSubscribers || [];
+        const existing = db.newsletterSubscribers.find(s => s.email && s.email.toLowerCase() === cleanEmail);
+        if (existing) {
+            return res.json({
+                success: true,
+                alreadySubscribed: true,
+                message: "You're already subscribed to Tech Indro updates!"
+            });
+        }
+
+        const subscriber = {
+            id: 'sub_' + Date.now(),
+            email: cleanEmail,
+            source: String(req.body?.source || 'homepage').slice(0, 64),
+            subscribedAt: new Date().toISOString()
+        };
+        db.newsletterSubscribers.push(subscriber);
+        writeDB(db);
+
+        let emailSent = false;
+        try {
+            const mailRes = await emailService.sendEmail({
+                to: cleanEmail,
+                subject: 'Welcome to Tech Indro Newsletter',
+                html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;border:1px solid #e4e4e7;border-radius:14px;background:#ffffff;color:#09090b;">
+                    <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#fff7ed;color:#ea580c;font-size:12px;font-weight:700;margin-bottom:14px;">TECH INDRO DISPATCH</div>
+                    <h2 style="margin:0 0 10px;font-size:22px;">You're subscribed!</h2>
+                    <p style="color:#52525b;font-size:15px;line-height:1.6;">Thanks for subscribing to the Tech Indro newsletter. You'll receive the latest AI insights, engineering deep dives, and course updates straight in your inbox.</p>
+                    <p style="margin-top:20px;font-size:12px;color:#71717a;">Tech Indro EdTech &bull; Build Real Tech That Empowers Bharat</p>
+                </div>`,
+                text: "Thanks for subscribing to Tech Indro's newsletter! You'll receive the latest AI insights and course updates in your inbox."
+            });
+            emailSent = Boolean(mailRes && mailRes.success);
+        } catch (err) {
+            console.warn('[Newsletter] Welcome email dispatch error:', err.message);
+        }
+
+        return res.json({
+            success: true,
+            emailSent,
+            message: 'Subscribed! The latest AI insights & course updates are headed to your inbox.'
+        });
+    } catch (error) {
+        console.error('[Newsletter] Subscribe error:', error);
+        return res.status(500).json({ error: 'Unable to subscribe right now. Please try again.' });
+    }
 });
 
 // fetch all courses (with Redis Caching)
@@ -1849,7 +2204,7 @@ app.post('/api/admin/backup/create', requireAuth, requireRole('admin'), async (r
     try {
         const result = await backupService.writeLocalBackupSnapshot({
             reason: 'admin',
-            includeSecrets: true,
+            includeSecrets: false,
             maxKeep: 15
         });
         return res.json(result);
@@ -1861,7 +2216,7 @@ app.post('/api/admin/backup/create', requireAuth, requireRole('admin'), async (r
 // Automated periodic local DB backup every 6 hours (active when not on read-only serverless)
 if (!process.env.VERCEL && (!cluster.isPrimary || os.cpus().length === 1)) {
     const runScheduledBackup = () => {
-        backupService.writeLocalBackupSnapshot({ reason: 'auto', includeSecrets: true, maxKeep: 15 })
+        backupService.writeLocalBackupSnapshot({ reason: 'auto', includeSecrets: false, maxKeep: 15 })
             .then(r => console.log(`[Backup] Auto-snapshot saved (${r.counts.users} users): ${r.files[0]}`))
             .catch(err => console.warn('[Backup] Auto-snapshot skipped:', err.message));
     };
@@ -3432,694 +3787,7 @@ app.post('/api/payment/checkout', requireAuth, (req, res) => {
 });
 
 
-// ============================================================================
-// DYNAMIC DOMAIN & TOPIC EXTRACTION FOR REAL-TIME DIAGRAMS & ROADMAPS
-// ============================================================================
-
-function extractCleanTopic(message) {
-    let clean = message
-        .replace(/^(please|kripya|bhaiya|sir|can you|could you|btao|batao|batayein|dikhao|bnao|banao|generate|create|visualize|make|draw|show)\s+/gi, '')
-        .replace(/\b(diagram|flowcharts?|architecture|system design|infographics?|roadmaps?|kroki|graphs?|charts?|definition|kya hai|kaise|kaise karein|samjhao|code|example|batao|banao|chahiye|dikhao|kro|karo|bhej|bnao|btao)\b/gi, '')
-        .replace(/[?.,!]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    return clean || 'Distributed Application';
-}
-
-function detectDomain(message) {
-    const q = message.toLowerCase();
-    if (/\b(login|auth|jwt|oauth|signup|sign in|session|password|token|bearer|sso|credentials|cookie|mfa|otp)\b/i.test(q)) {
-        return 'auth';
-    }
-    if (/\b(ecommerce|e-commerce|cart|checkout|payment|stripe|razorpay|order|invoice|hyperswitch|billing|inventory|shop|store)\b/i.test(q)) {
-        return 'ecommerce';
-    }
-    if (/\b(machine learning|deep learning|ml|ai|artificial intelligence|llm|rag|vector|embedding|neural|nlp|computer vision|transformer|pytorch|tensorflow|scikit|model training)\b/i.test(q)) {
-        return 'ml_ai';
-    }
-    if (/\b(devops|ci\/cd|cicd|docker|kubernetes|k8s|jenkins|github actions|pipeline|terraform|ansible|deploy|helm|cluster|container)\b/i.test(q)) {
-        return 'devops';
-    }
-    if (/\b(full stack|fullstack|web dev|web development|frontend and backend)\b/i.test(q)) {
-        return 'fullstack';
-    }
-    if (/\b(python|django|fastapi|flask|pip)\b/i.test(q)) {
-        return 'python';
-    }
-    if (/\b(binary search tree|bst|binary search|dsa|tree node|binary tree|avl tree|graph traversal|directed graph|graph bfs|graph dfs|linked list|sorting|quicksort|mergesort|hashmap|dynamic programming|\bdp\b|heap|recursion|sliding window|two pointer|stack and queue|call stack)\b/i.test(q)) {
-        return 'dsa';
-    }
-    if (/\b(database|db|postgres|postgresql|mongodb|mysql|redis|cache|caching|kafka|sharding|replication|master-slave|read replica|acid|sql|nosql|query optimization)\b/i.test(q)) {
-        return 'database';
-    }
-    if (/\b(cyber security|security|firewall|waf|zero-trust|zero trust|xss|sqli|penetration testing|pen testing|hacker|hacking|ddos|csrf|malware|vulnerability)\b/i.test(q)) {
-        return 'security';
-    }
-    if (/\b(network|networking|dns|http|https|osi|cdn|websocket|tcp|udp|load balancer|reverse proxy|ip address|subnet)\b/i.test(q)) {
-        return 'networking';
-    }
-    if (/\b(isro|satellite|orbit|space|ground station|telemetry|payload|rocket|sensor grid|propulsion|spacecraft)\b/i.test(q)) {
-        return 'isro';
-    }
-    if (/\b(blockchain|web3|crypto|ethereum|solidity|smart contract|bitcoin|defi|nft|mempool|gas fee|consensus)\b/i.test(q)) {
-        return 'blockchain';
-    }
-    if (/\b(react|frontend|nextjs|next\.js|redux|vue|angular|virtual dom|component lifecycle|props|state management|hooks|tailwind|css flex)\b/i.test(q)) {
-        return 'frontend';
-    }
-    if (/\b(bank|banking|finance|fintech|transaction|ledger|double-entry|2pc|two phase commit|atm)\b/i.test(q)) {
-        return 'banking';
-    }
-    return 'custom';
-}
-
-function generateTailoredDiagram(domain, cleanTopic) {
-    if (domain === 'auth') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#fff7ed", color="#ea580c", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  User [label="Client / Mobile App", fillcolor="#f8fafc", color="#94a3b8"];
-  Gateway [label="API Gateway\\n(Rate Limiter & SSL Proxy)"];
-  AuthService [label="Auth Microservice\\n(Bcrypt & JWT Sign)", fillcolor="#fef3c7", color="#d97706"];
-  RedisCache [label="Redis Token Store\\n(Sub-ms JTI Expiry Check)", shape=cylinder, fillcolor="#f0fdf4", color="#16a34a"];
-  UserDB [label="PostgreSQL DB\\n(Hashed Salt Credentials)", shape=cylinder, fillcolor="#eff6ff", color="#2563eb"];
-
-  User -> Gateway [label="1. POST /api/auth/login"];
-  Gateway -> AuthService [label="2. Forward Request"];
-  AuthService -> UserDB [label="3. Verify Email/Hash"];
-  UserDB -> AuthService [label="4. Record Validated"];
-  AuthService -> RedisCache [label="5. Store Active Session"];
-  AuthService -> User [label="6. Return Signed JWT Bearer"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'ecommerce') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#fff7ed", color="#ff6b35", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Shopper [label="Shopper UI", fillcolor="#f8fafc", color="#94a3b8"];
-  CartService [label="Cart & Order Service\\n(Item Pricing & Tax)"];
-  PaymentSwitch [label="Payment Orchestrator\\n(Hyperswitch / Stripe API)", fillcolor="#fef3c7", color="#d97706"];
-  BankGateway [label="Card / UPI Bank Gateway\\n(3DS / OTP Verification)", fillcolor="#f0fdf4", color="#16a34a"];
-  InventoryDB [label="Inventory & Order DB\\n(Stock Decrement)", shape=cylinder, fillcolor="#eff6ff", color="#2563eb"];
-  EventBus [label="Kafka Event Stream\\n(OrderPlaced Event)", fillcolor="#faf5ff", color="#9333ea"];
-
-  Shopper -> CartService [label="Checkout"];
-  CartService -> PaymentSwitch [label="Create Payment Intent"];
-  PaymentSwitch -> BankGateway [label="Process Authorization"];
-  BankGateway -> PaymentSwitch [label="Settlement OK"];
-  PaymentSwitch -> InventoryDB [label="Confirm Order"];
-  PaymentSwitch -> EventBus [label="Publish Event"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'ml_ai') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#2563eb", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Query [label="User Prompt / Query", fillcolor="#f8fafc", color="#94a3b8"];
-  Embedder [label="Embedding Engine\\n(Text-Embedding-3)"];
-  VectorDB [label="Vector Store (Milvus/Pinecone)\\n(Cosine Similarity Search)", shape=cylinder, fillcolor="#fef3c7", color="#d97706"];
-  Retriever [label="Context Synthesizer\\n(Reranking & Chunk Prep)"];
-  LLM [label="GenAI Foundation LLM\\n(Llama 3.3 / Gemini Flash)", fillcolor="#f0fdf4", color="#16a34a"];
-  Response [label="Streaming Answer with Citations", fillcolor="#fff7ed", color="#ea580c"];
-
-  Query -> Embedder [label="Raw Text"];
-  Embedder -> VectorDB [label="Dense Vector"];
-  VectorDB -> Retriever [label="Top-K Relevant Chunks"];
-  Retriever -> LLM [label="Augmented Prompt"];
-  LLM -> Response [label="Inference Stream"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'devops') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#f0fdf4", color="#16a34a", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Git [label="Git Commit & Push", fillcolor="#f8fafc", color="#94a3b8"];
-  CI [label="GitHub Actions CI\\n(Pytest, ESLint, Trivy Scan)"];
-  Builder [label="Docker Multi-Stage Build\\n(Production Image Creation)", fillcolor="#eff6ff", color="#2563eb"];
-  Registry [label="Container Registry\\n(AWS ECR / Docker Hub)", shape=cylinder, fillcolor="#fef3c7", color="#d97706"];
-  GitOps [label="ArgoCD / Helm Engine\\n(Sync Manifests)"];
-  K8s [label="Kubernetes Cluster\\n(Zero-Downtime Rolling Update)", fillcolor="#faf5ff", color="#9333ea"];
-
-  Git -> CI [label="Webhook Trigger"];
-  CI -> Builder [label="Tests Passed"];
-  Builder -> Registry [label="Push Image Tag"];
-  Registry -> GitOps [label="Version Bump"];
-  GitOps -> K8s [label="Deploy Pods"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'dsa') {
-        return `\`\`\`kroki:graphviz
-digraph BST {
-  node [shape=circle, style="filled", fillcolor="#eff6ff", color="#2563eb", fontname="Helvetica", fontsize=12, width=0.6];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  root [label="50", fillcolor="#fef3c7", color="#d97706"];
-  n30 [label="30"];
-  n70 [label="70"];
-  n20 [label="20"];
-  n40 [label="40"];
-  n60 [label="60"];
-  n80 [label="80"];
-
-  root -> n30 [label="Left (< 50)"];
-  root -> n70 [label="Right (> 50)"];
-  n30 -> n20 [label="Left (< 30)"];
-  n30 -> n40 [label="Right (> 30)"];
-  n70 -> n60 [label="Left (< 70)"];
-  n70 -> n80 [label="Right (> 70)"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'database') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#2563eb", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  AppServer [label="Application Backend", fillcolor="#f8fafc", color="#94a3b8"];
-  RedisCache [label="Redis In-Memory Cache\\n(Sub-ms Cache-Aside)", shape=cylinder, fillcolor="#f0fdf4", color="#16a34a"];
-  PrimaryDB [label="Primary PostgreSQL Master\\n(Persistent ACID Writes & WAL)", shape=cylinder, fillcolor="#fef3c7", color="#d97706"];
-  Replica1 [label="Read Replica 1\\n(Query Offloading)", shape=cylinder];
-  Replica2 [label="Read Replica 2\\n(Query Offloading)", shape=cylinder];
-  KafkaCDC [label="Kafka Debezium CDC\\n(Change Data Capture)", fillcolor="#faf5ff", color="#9333ea"];
-
-  AppServer -> RedisCache [label="1. Check Cache"];
-  AppServer -> PrimaryDB [label="2. Direct Writes"];
-  PrimaryDB -> Replica1 [label="Replication Stream"];
-  PrimaryDB -> Replica2 [label="Replication Stream"];
-  PrimaryDB -> KafkaCDC [label="Stream WAL Events"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'security') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#fff1f2", color="#e11d48", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  PublicTraffic [label="Public Client Traffic", fillcolor="#f8fafc", color="#94a3b8"];
-  WAF [label="Cloudflare WAF & DDoS Shield\\n(Bot & Signature Filter)"];
-  RateLimiter [label="Distributed Rate Limiter\\n(Token Bucket / Leaky Bucket)"];
-  ZeroTrust [label="Zero-Trust Identity Gateway\\n(Mutual TLS & JWT Claims)", fillcolor="#fef3c7", color="#d97706"];
-  Microservice [label="Hardened Internal Service", fillcolor="#f0fdf4", color="#16a34a"];
-  SIEM [label="SIEM Audit Logger\\n(Real-Time Threat Detection)", shape=cylinder, fillcolor="#eff6ff", color="#2563eb"];
-
-  PublicTraffic -> WAF [label="Ingress HTTPS"];
-  WAF -> RateLimiter [label="Traffic Clean"];
-  RateLimiter -> ZeroTrust [label="Within Quota"];
-  ZeroTrust -> Microservice [label="Authenticated"];
-  Microservice -> SIEM [label="Audit Trail Log"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'networking') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#2563eb", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Browser [label="Browser Client", fillcolor="#f8fafc", color="#94a3b8"];
-  DNS [label="Recursive DNS Resolver\\n(8.8.8.8 / 1.1.1.1)"];
-  CDN [label="CDN Edge PoP\\n(Cached Static Assets & SSL)", fillcolor="#fef3c7", color="#d97706"];
-  Proxy [label="Reverse Proxy (NGINX)\\n(TLS 1.3 Termination)"];
-  AppServer [label="Origin Web Application", fillcolor="#f0fdf4", color="#16a34a"];
-
-  Browser -> DNS [label="1. Resolve Domain"];
-  DNS -> Browser [label="2. Return A/AAAA IP"];
-  Browser -> CDN [label="3. Request URL"];
-  CDN -> Proxy [label="4. Cache Miss Forward"];
-  Proxy -> AppServer [label="5. HTTP/2 Upstream"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'isro') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#faf5ff", color="#9333ea", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Payload [label="Spacecraft Payload Sensors\\n(Spectrometer & Gyro)"];
-  OBC [label="Onboard Computer (OBC)\\n(Telemetry Packet Encoding)", fillcolor="#eff6ff", color="#2563eb"];
-  Transmitter [label="S-Band Radio Downlink\\n(2.2 GHz Carrier)"];
-  Dish [label="Ground Station Parabolic Dish\\n(ISRO ISTRAC Station)", fillcolor="#fef3c7", color="#d97706"];
-  Decom [label="Telemetry Decom Engine\\n(Doppler & CRC Correction)"];
-  MissionControl [label="Mission Operations Dashboard", fillcolor="#f0fdf4", color="#16a34a"];
-
-  Payload -> OBC [label="Sensor Bus"];
-  OBC -> Transmitter [label="Encrypted Frames"];
-  Transmitter -> Dish [label="RF Downlink"];
-  Dish -> Decom [label="Demodulated Bitstream"];
-  Decom -> MissionControl [label="Real-time Health Data"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'blockchain') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#fff7ed", color="#ea580c", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  DApp [label="Web3 DApp UI", fillcolor="#f8fafc", color="#94a3b8"];
-  Wallet [label="Non-Custodial Wallet\\n(Sign with Secp256k1 Key)"];
-  RPC [label="JSON-RPC Node Provider\\n(Infura / Alchemy)", fillcolor="#eff6ff", color="#2563eb"];
-  Mempool [label="Mempool Transaction Queue\\n(Gas Price Ordering)", fillcolor="#fef3c7", color="#d97706"];
-  EVM [label="EVM Validator Network\\n(Smart Contract Execution)"];
-  Ledger [label="Immutable Blockchain Block\\n(Proof of Stake Finality)", shape=cylinder, fillcolor="#f0fdf4", color="#16a34a"];
-
-  DApp -> Wallet [label="1. Prepare Tx"];
-  Wallet -> RPC [label="2. eth_sendRawTransaction"];
-  RPC -> Mempool [label="3. Broadcast"];
-  Mempool -> EVM [label="4. Propose in Block"];
-  EVM -> Ledger [label="5. State Root Updated"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'frontend') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#0284c7", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Action [label="User Event (Click / Input)", fillcolor="#f8fafc", color="#94a3b8"];
-  Component [label="React Functional Component\\n(JSX Declaration)"];
-  StateHook [label="State Hook (useState/Zustand)\\n(Immutable State Update)", fillcolor="#fef3c7", color="#d97706"];
-  VirtualDOM [label="Virtual DOM Tree\\n(Diffing & Reconciliation)"];
-  Fiber [label="React Fiber Engine\\n(Prioritized Work Slices)", fillcolor="#f0fdf4", color="#16a34a"];
-  DOM [label="Browser Real DOM\\n(Batch Paint & Reflow)", fillcolor="#fff7ed", color="#ea580c"];
-
-  Action -> Component [label="Trigger Handler"];
-  Component -> StateHook [label="Dispatch Action"];
-  StateHook -> VirtualDOM [label="New VDOM Tree"];
-  VirtualDOM -> Fiber [label="Compute Patches"];
-  Fiber -> DOM [label="Commit Updates"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'banking') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#f0fdf4", color="#16a34a", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Customer [label="Banking App / ATM", fillcolor="#f8fafc", color="#94a3b8"];
-  Switch [label="Banking Switch / ISO 8583 Gateway\\n(PIN & MAC Verification)"];
-  Coordinator [label="2-Phase Commit Coordinator\\n(Prepare & Commit Phases)", fillcolor="#fef3c7", color="#d97706"];
-  FraudEngine [label="Fraud Detection Engine\\n(ML Anomaly Score)", fillcolor="#fff1f2", color="#e11d48"];
-  CoreBanking [label="Core Banking Ledger DB\\n(Double-Entry ACID Balance)", shape=cylinder, fillcolor="#eff6ff", color="#2563eb"];
-  Notifier [label="SMS & Push Notification Service"];
-
-  Customer -> Switch [label="Transfer Request"];
-  Switch -> FraudEngine [label="Risk Check"];
-  FraudEngine -> Coordinator [label="Risk Pass"];
-  Coordinator -> CoreBanking [label="Execute Double-Entry"];
-  CoreBanking -> Notifier [label="Credit/Debit Alert"];
-}
-\`\`\``;
-    }
-
-    if (domain === 'python') {
-        return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#0284c7", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  Client [label="Client HTTP Request", fillcolor="#f8fafc", color="#94a3b8"];
-  Uvicorn [label="Uvicorn ASGI Server\\n(Asynchronous Event Loop)"];
-  FastAPI [label="FastAPI Framework\\n(Path Operations & Middleware)", fillcolor="#fef3c7", color="#d97706"];
-  Pydantic [label="Pydantic Schema Validator\\n(Strict Type Coercion)"];
-  Database [label="Async SQLAlchemy Engine\\n(Connection Pooling)", shape=cylinder, fillcolor="#f0fdf4", color="#16a34a"];
-
-  Client -> Uvicorn [label="HTTP Request"];
-  Uvicorn -> FastAPI [label="ASGI Scope"];
-  FastAPI -> Pydantic [label="Validate JSON"];
-  Pydantic -> Database [label="Run Query"];
-  Database -> Client [label="JSON Response"];
-}
-\`\`\``;
-    }
-
-    // Dynamic Graphviz tailored for Custom Open-Ended Topic
-    const safeTopic = (cleanTopic || 'System Architecture').replace(/["\\]/g, '').slice(0, 30);
-    return `\`\`\`kroki:graphviz
-digraph G {
-  rankdir=LR;
-  node [shape=box, style="rounded,filled", fillcolor="#fff7ed", color="#ff6b35", fontname="Helvetica", fontsize=11];
-  edge [color="#64748b", fontname="Helvetica", fontsize=10];
-
-  InputSource [label="1. ${safeTopic} Client / Request", fillcolor="#f8fafc", color="#94a3b8"];
-  IngestionGateway [label="2. Gateway & Input Validator\\n(Authentication & Schema Check)"];
-  CoreEngine [label="3. ${safeTopic} Core Logic\\n(Business Rules & Orchestration)", fillcolor="#fef3c7", color="#d97706"];
-  DataStore [label="4. Persistent Storage\\n(State & Transaction Log)", shape=cylinder, fillcolor="#eff6ff", color="#2563eb"];
-  DispatchService [label="5. Output & Client Notification", fillcolor="#f0fdf4", color="#16a34a"];
-
-  InputSource -> IngestionGateway [label="Trigger Request"];
-  IngestionGateway -> CoreEngine [label="Valid Payload"];
-  CoreEngine -> DataStore [label="Persist State"];
-  CoreEngine -> DispatchService [label="Emit Result"];
-  DispatchService -> InputSource [label="Deliver Callback"];
-}
-\`\`\``;
-}
-
-function generateTailoredInfographic(domain, cleanTopic) {
-    if (domain === 'auth') {
-        return `\`\`\`infographic
-Title: JWT & Zero-Trust Authentication Lifecycle
-Step 1: Credential Submission | User submits encrypted email and password through SSL/TLS channel
-Step 2: Password Verification | Backend retrieves salt and validates password hash using Bcrypt
-Step 3: Cryptographic Token Minting | Server signs stateless JWT access token and refresh token pair
-Step 4: Protected API Authorization | Client includes Bearer token in HTTP Authorization header
-Step 5: Token Rotation & Invalidation | Redis blacklists compromised tokens and issues rotated credentials
-\`\`\``;
-    }
-
-    if (domain === 'ecommerce') {
-        return `\`\`\`infographic
-Title: E-Commerce Order & Payment Fulfillment Pipeline
-Step 1: Cart Checkout & Price Lock | Items validated against live inventory and pricing locked with UUID
-Step 2: Payment Intent Creation | Orchestrator creates transactional session with payment gateway
-Step 3: Webhook Verification | Asynchronous cryptographic signature verification of payment success
-Step 4: Inventory Decrement & Ledger | Atomic database decrement prevents double-allocation
-Step 5: Event Bus & Logistics Dispatch | Kafka publishes OrderPlaced event triggering invoice and shipping
-\`\`\``;
-    }
-
-    if (domain === 'ml_ai') {
-        return `\`\`\`infographic
-Title: End-to-End MLOps & GenAI Pipeline Roadmap
-Step 1: Data Ingestion & Sanitization | Clean multimodal dataset and parse raw unstructured text
-Step 2: Vectorization & Chunking | Generate semantic embeddings and index into Vector DB with cosine metric
-Step 3: Model Training & Fine-Tuning | Supervised fine-tuning (LoRA/QLoRA) on domain specific corpus
-Step 4: RAG Retrieval & Prompt Assembly | Dynamic similarity search retrieves top-k chunks for context injection
-Step 5: High-Throughput Model Serving | Deploy via vLLM or FastAPI with token streaming and telemetry
-\`\`\``;
-    }
-
-    if (domain === 'devops') {
-        return `\`\`\`infographic
-Title: Zero-Downtime DevOps & Cloud CI/CD Roadmap
-Step 1: Source Control & Linting | Git push triggers automated linting, type checks, and security scans
-Step 2: Unit & Integration Testing | Isolated test containers validate business logic and regressions
-Step 3: Immutable Container Packaging | Docker multi-stage build produces minimal vulnerability-free image
-Step 4: GitOps Reconciliation | ArgoCD detects new image tag and reconciles declarative K8s manifests
-Step 5: Canary Rollout & Observability | Traffic shifted progressively with Prometheus and Grafana monitoring
-\`\`\``;
-    }
-
-    if (domain === 'dsa') {
-        return `\`\`\`infographic
-Title: DSA Problem Solving & Tree Operations Mastery
-Step 1: Base Invariant & Edge Cases | Handle null roots, single node trees, and boundary conditions
-Step 2: Binary Search Property Check | Navigate left for smaller keys and right for larger keys in O(log N)
-Step 3: Recursive Traversal Algorithms | Master In-Order (Sorted), Pre-Order, and Post-Order traversals
-Step 4: Node Balancing & Rotations | Apply AVL or Red-Black tree rotations to prevent O(N) degradation
-Step 5: Space & Time Complexity Proof | Benchmark recursive stack memory O(H) and iteration efficiency
-\`\`\``;
-    }
-
-    if (domain === 'database') {
-        return `\`\`\`infographic
-Title: High-Availability Database Scaling Roadmap
-Step 1: Normalized Schema & Indexing | Design 3NF relational models with optimized B-Tree compound indexes
-Step 2: Cache-Aside Layer | Deploy Redis cluster for sub-millisecond frequent reads with TTL expiration
-Step 3: Primary-Replica Replication | Route write queries to Master and scale read queries across Read Replicas
-Step 4: Horizontal Table Sharding | Partition massive datasets across discrete database nodes by Shard Key
-Step 5: Change Data Capture (CDC) | Stream WAL transaction logs via Debezium and Kafka to data warehouse
-\`\`\``;
-    }
-
-    if (domain === 'security') {
-        return `\`\`\`infographic
-Title: Enterprise Cyber Security Defense Roadmap
-Step 1: Edge Perimeter Defense | Cloudflare WAF, DDoS mitigation, and SSL/TLS 1.3 protocol enforcement
-Step 2: Identity & Access Management | Enforce Multi-Factor Authentication (MFA) and least-privilege RBAC
-Step 3: Input Sanitization & Validation | Defense against SQL Injection, XSS, and CSRF using strict schemas
-Step 4: Microservice Zero-Trust | Mutual TLS (mTLS) certificate exchange between internal microservices
-Step 5: Continuous SIEM & Vulnerability Scanning | Automated automated penetration testing and SOC incident response
-\`\`\``;
-    }
-
-    if (domain === 'python') {
-        return `\`\`\`infographic
-Title: Python Senior Backend Engineer Roadmap
-Step 1: Core Python & Memory Model | Deep dive into GIL, generators, list comprehensions, and decorators
-Step 2: Object-Oriented & Design Patterns | Abstract base classes, dependency injection, and factory pattern
-Step 3: Asynchronous Programming | AsyncIO event loops, coroutines, and task concurrency
-Step 4: Production REST APIs with FastAPI | Pydantic data validation, SQLAlchemy ORM, and JWT authentication
-Step 5: Testing & Cloud Deployment | Pytest test suites, Docker containerization, and AWS Lambda/ECS
-\`\`\``;
-    }
-
-    const safeTopic = (cleanTopic || 'Technical Implementation').replace(/["\\]/g, '').slice(0, 35);
-    return `\`\`\`infographic
-Title: ${safeTopic} Implementation Roadmap
-Step 1: Architecture Design & Requirements | Define system boundaries, data contracts, and scalability SLAs
-Step 2: Core Engine & Business Logic | Implement robust algorithms, error handlers, and business validation
-Step 3: Persistent Data Layer | Design database models, indexes, and caching strategies for low latency
-Step 4: Integration & Security Hardening | Add authentication, rate-limiting, CORS, and logging middleware
-Step 5: Automated Testing & Deployment | Configure CI/CD pipeline, containerize with Docker, and launch
-\`\`\``;
-}
-
-function generateTailoredCode(domain, cleanTopic) {
-    if (domain === 'auth') {
-        return `\`\`\`python
-from fastapi import FastAPI, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from pydantic import BaseModel
-import jwt
-from datetime import datetime, timedelta
-
-app = FastAPI(title="Tech Indro JWT Authentication")
-
-SECRET_KEY = "techindro_secret_key_production"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
-
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
-
-def create_access_token(data: dict):
-    to_encode = data.copy()
-    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
-
-@app.post("/api/auth/login")
-def login(form_data: OAuth2PasswordRequestForm = Depends()):
-    # In production, verify against bcrypt hashed password in database
-    if form_data.username == "student@techindro.com" and form_data.password == "securePassword123":
-        token = create_access_token({"sub": form_data.username, "role": "engineer"})
-        return {"access_token": token, "token_type": "bearer"}
-    raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-
-@app.get("/api/protected/profile")
-def get_profile(token: str = Depends(oauth2_scheme)):
-    try:
-        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        return {"status": "authenticated", "user": payload.get("sub"), "role": payload.get("role")}
-    except jwt.PyJWTError:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Token invalid or expired")
-\`\`\``;
-    }
-
-    if (domain === 'ecommerce') {
-        return `\`\`\`python
-from fastapi import FastAPI, HTTPException, Header
-from pydantic import BaseModel
-from typing import List
-import uuid
-
-app = FastAPI(title="Tech Indro E-Commerce Payment Orchestrator")
-
-class OrderItem(BaseModel):
-    product_id: str
-    quantity: int
-    unit_price: float
-
-class CheckoutRequest(BaseModel):
-    user_id: str
-    items: List[OrderItem]
-    currency: str = "INR"
-
-@app.post("/api/checkout/create-session")
-def create_checkout_session(payload: CheckoutRequest):
-    order_id = f"ORD-{uuid.uuid4().hex[:8].upper()}"
-    total_amount = sum(item.quantity * item.unit_price for item in payload.items)
-    
-    # Generate transactional payment intent for Hyperswitch / Stripe gateway
-    payment_intent = {
-        "order_id": order_id,
-        "amount": total_amount,
-        "currency": payload.currency,
-        "status": "requires_payment_method",
-        "client_secret": f"pi_secret_{uuid.uuid4().hex[:16]}"
-    }
-    return {"success": True, "order_id": order_id, "payment_session": payment_intent}
-
-@app.post("/api/checkout/webhook")
-def payment_webhook(event: dict, x_signature: str = Header(None)):
-    # Verify cryptographic webhook signature to avoid replay attacks
-    if event.get("type") == "payment.succeeded":
-        order_id = event["data"]["order_id"]
-        # Trigger atomic stock decrement and dispatch OrderPlaced event to Kafka
-        return {"status": "success", "order_id": order_id, "inventory": "updated"}
-    return {"status": "ignored"}
-\`\`\``;
-    }
-
-    if (domain === 'dsa') {
-        return `\`\`\`python
-class TreeNode:
-    def __init__(self, val: int):
-        self.val = val
-        self.left = None
-        self.right = None
-
-class BinarySearchTree:
-    def __init__(self):
-        self.root = None
-
-    def insert(self, val: int):
-        if not self.root:
-            self.root = TreeNode(val)
-            return
-        
-        curr = self.root
-        while True:
-            if val < curr.val:
-                if not curr.left:
-                    curr.left = TreeNode(val)
-                    break
-                curr = curr.left
-            else:
-                if not curr.right:
-                    curr.right = TreeNode(val)
-                    break
-                curr = curr.right
-
-    def search(self, val: int) -> bool:
-        curr = self.root
-        while curr:
-            if curr.val == val:
-                return True
-            elif val < curr.val:
-                curr = curr.left
-            else:
-                curr = curr.right
-        return False
-
-# Demonstration
-bst = BinarySearchTree()
-for num in [50, 30, 70, 20, 40, 60, 80]:
-    bst.insert(num)
-
-print("Searching 40:", bst.search(40))  # True (O(log N))
-print("Searching 95:", bst.search(95))  # False
-\`\`\``;
-    }
-
-    if (domain === 'ml_ai') {
-        return `\`\`\`python
-import numpy as np
-
-class VectorRAGRetriever:
-    def __init__(self):
-        self.documents = []
-        self.embeddings = []
-
-    def add_document(self, doc_id: str, text: str, embedding: np.ndarray):
-        self.documents.append({"id": doc_id, "text": text})
-        self.embeddings.append(embedding / np.linalg.norm(embedding))
-
-    def retrieve_context(self, query_embedding: np.ndarray, top_k: int = 3):
-        norm_query = query_embedding / np.linalg.norm(query_embedding)
-        # Compute Cosine Similarity
-        matrix = np.array(self.embeddings)
-        scores = np.dot(matrix, norm_query)
-        top_indices = np.argsort(scores)[::-1][:top_k]
-        
-        results = []
-        for idx in top_indices:
-            results.append({
-                "doc": self.documents[idx]["text"],
-                "similarity_score": float(scores[idx])
-            })
-        return results
-
-# Initialize and test
-retriever = VectorRAGRetriever()
-retriever.add_document("doc1", "FastAPI uses Starlette and Pydantic for high performance", np.random.rand(128))
-retriever.add_document("doc2", "Kafka handles high throughput distributed event streaming", np.random.rand(128))
-top_matches = retriever.retrieve_context(np.random.rand(128), top_k=2)
-print("Retrieved Context Chunks:", top_matches)
-\`\`\``;
-    }
-
-    // Default clean Python code tailored to topic
-    const funcName = (cleanTopic || 'execute_task').toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 24) || 'process_workflow';
-    return `\`\`\`python
-from typing import Dict, Any
-
-def ${funcName}(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """
-    Production-grade processing pipeline for: ${cleanTopic}
-    Validates input parameters, executes business rules, and returns structured result.
-    """
-    if not payload:
-        raise ValueError("Payload cannot be empty")
-    
-    # Execute core business logic
-    processed_data = {
-        "topic": "${cleanTopic}",
-        "status": "SUCCESS",
-        "records_processed": len(payload),
-        "execution_metadata": {
-            "version": "2.0-production",
-            "active": True
-        }
-    }
-    return processed_data
-
-# Example execution
-result = ${funcName}({"source": "Tech Indro Client", "request_id": "REQ-7749"})
-print("Execution Result:", result)
-\`\`\``;
-}
+// Dynamic AI diagram, roadmap & code templates imported from src/utils/ai-templates.js
 
 // Smart Dynamic Local Fallback Engine (Hindi, English, Bhojpuri - Real Technical Content, Tailored to Question)
 function generateDynamicLocalResponse(message, isBhojpuri, isHindi, agent, ragResult) {
@@ -5545,7 +5213,7 @@ app.get('/api/certificate/verify/:certId', (req, res) => {
                 verified: true,
                 certificate: {
                     certId,
-                    studentName: req.query.studentName || 'Rahul Sharma',
+                    studentName: req.query.studentName || 'Satyam Suryavanshi',
                     courseName: req.query.courseName || 'Applied AI and Data Science Program',
                     issueDate: req.query.issueDate || 'July 2026',
                     status: 'AUTHENTIC_VERIFIED',
@@ -9565,6 +9233,216 @@ app.post('/api/notifications/read', (req, res) => {
         return res.json({ success: true });
     } catch (err) {
         return res.status(500).json({ success: false, error: err.message });
+    }
+});
+
+
+// =========================================================================
+// TSOC (Tech Indro Summer of Code) Points & Admin Cash Redemption API
+// =========================================================================
+
+// Public Leaderboard (ONLY Name, Total Hours, Total Points, Rank — NO INR conversion data)
+app.get('/api/tsoc/leaderboard', (req, res) => {
+    try {
+        const db = readDB();
+        const { mutated } = ensureTsocStore(db);
+        if (mutated) writeDB(db);
+
+        const fullBoard = buildTsocLeaderboard(db.tsocContributions, db.users || []);
+        const publicBoard = fullBoard.map((row) => ({
+            rank: row.rank,
+            name: row.name,
+            totalHours: row.totalHours,
+            totalPoints: row.totalPoints,
+            smallTasksCount: row.smallTasksCount,
+            bigProjectsCount: row.bigProjectsCount
+        }));
+
+        return res.json({
+            success: true,
+            rules: TSOC_POINT_RULES,
+            totalContributors: publicBoard.length,
+            leaderboard: publicBoard
+        });
+    } catch (err) {
+        console.error('[TSOC] Public leaderboard error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to load TSOC leaderboard' });
+    }
+});
+
+// Authenticated User TSOC Stats (Total Points, Total Hours, Rank — NO INR conversion data)
+app.get('/api/tsoc/me', requireAuth, async (req, res) => {
+    try {
+        const db = readDB();
+        const { mutated } = ensureTsocStore(db);
+        if (mutated) writeDB(db);
+
+        const allUsers = Array.isArray(db.users) ? db.users : [];
+        let resolvedUser =
+            allUsers.find((u) => u && String(u.id) === String(req.user.id)) ||
+            (req.user.email ? allUsers.find((u) => u && String(u.email).trim().toLowerCase() === String(req.user.email).trim().toLowerCase()) : null);
+
+        if (!resolvedUser && req.user.email && dbService && typeof dbService.findUserByEmail === 'function') {
+            try {
+                resolvedUser = await dbService.findUserByEmail(req.user.email);
+            } catch (e) {}
+        }
+
+        const effectiveUser = {
+            id: (resolvedUser && resolvedUser.id) || req.user.id,
+            email: (resolvedUser && resolvedUser.email) || req.user.email,
+            name: (resolvedUser && resolvedUser.name) || req.user.name || (req.user.email ? req.user.email.split('@')[0] : 'TSOC Contributor')
+        };
+
+        const stats = getPublicUserTsocStats(effectiveUser, db.tsocContributions, allUsers);
+        return res.json({
+            success: true,
+            rules: TSOC_POINT_RULES,
+            stats
+        });
+    } catch (err) {
+        console.error('[TSOC] User summary error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to load TSOC contributor summary' });
+    }
+});
+
+// ADMIN-ONLY: Full TSOC Accounting + Secret INR Conversion (1000 Pts = 10 INR, Max 50000 Pts = 500 INR/month)
+app.get('/api/admin/tsoc/summary', requireAuth, requireRole('admin'), (req, res) => {
+    try {
+        const db = readDB();
+        const { mutated } = ensureTsocStore(db);
+        if (mutated) writeDB(db);
+
+        const requestedMonth = typeof req.query.month === 'string' && /^\d{4}-\d{2}$/.test(req.query.month.trim())
+            ? req.query.month.trim()
+            : undefined;
+
+        const overview = buildAdminTsocOverview(db, requestedMonth);
+        const registeredUsers = (Array.isArray(db.users) ? db.users : []).map((u) => ({
+            id: String(u.id),
+            name: u.name || 'Student',
+            email: u.email || '',
+            role: u.role || 'student'
+        }));
+
+        return res.json({
+            success: true,
+            ...overview,
+            registeredUsers
+        });
+    } catch (err) {
+        console.error('[TSOC Admin] Summary error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to load TSOC admin overview' });
+    }
+});
+
+// ADMIN-ONLY: Award TSOC Points (Hour = 1000, Small Task = 5000, Big Project = 20000)
+app.post('/api/admin/tsoc/award', requireAuth, requireRole('admin'), (req, res) => {
+    try {
+        const db = readDB();
+        ensureTsocStore(db);
+
+        const cleanStr = (v, max = 120) => String(v || '').replace(/[<>]/g, '').trim().slice(0, max);
+        const { userId, email, name, type, quantity, hours, note } = req.body || {};
+
+        const allUsers = Array.isArray(db.users) ? db.users : [];
+        const matchedUser =
+            (userId && allUsers.find((u) => u && String(u.id) === String(userId))) ||
+            (email && allUsers.find((u) => u && String(u.email).trim().toLowerCase() === String(email).trim().toLowerCase())) ||
+            null;
+
+        const resolvedUserId = matchedUser ? String(matchedUser.id) : (userId ? cleanStr(userId, 64) : null);
+        const resolvedEmail = matchedUser ? matchedUser.email : (email ? cleanStr(email, 120).toLowerCase() : null);
+        const resolvedName = cleanStr((matchedUser && matchedUser.name) || name, 80);
+
+        if (!resolvedName) {
+            return res.status(400).json({ success: false, error: 'Contributor name or registered user is required.' });
+        }
+
+        let metrics;
+        try {
+            metrics = calculateContributionMetrics(type, quantity, hours);
+        } catch (valErr) {
+            return res.status(400).json({ success: false, error: valErr.message });
+        }
+
+        const entry = {
+            id: `tsoc_${crypto.randomBytes(6).toString('hex')}`,
+            contributorKey: buildContributorKey({ userId: resolvedUserId, email: resolvedEmail, name: resolvedName }),
+            userId: resolvedUserId,
+            email: resolvedEmail,
+            name: resolvedName,
+            type: metrics.type,
+            quantity: metrics.quantity,
+            hours: metrics.hours,
+            points: metrics.points,
+            note: cleanStr(note, 200),
+            awardedBy: req.user.email || req.user.id || 'admin',
+            createdAt: new Date().toISOString()
+        };
+
+        db.tsocContributions.push(entry);
+        writeDB(db);
+
+        return res.status(201).json({
+            success: true,
+            message: `Awarded ${metrics.points} TSOC Points to ${resolvedName}.`,
+            contribution: entry,
+            overview: buildAdminTsocOverview(db)
+        });
+    } catch (err) {
+        console.error('[TSOC Admin] Award points error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to award TSOC points' });
+    }
+});
+
+// ADMIN-ONLY: Record Secret Monthly Cash Redemption (1000 Pts = 10 INR, Max 50000 Pts = 500 INR/month)
+app.post('/api/admin/tsoc/redeem', requireAuth, requireRole('admin'), (req, res) => {
+    try {
+        const db = readDB();
+        ensureTsocStore(db);
+
+        const cleanStr = (v, max = 160) => String(v || '').replace(/[<>]/g, '').trim().slice(0, max);
+        const { contributorKey, userId, email, name, points, note, monthKey } = req.body || {};
+
+        const validation = validateAdminRedemption({
+            db,
+            contributorKey: contributorKey ? cleanStr(contributorKey, 120) : undefined,
+            userId: userId ? cleanStr(userId, 64) : undefined,
+            email: email ? cleanStr(email, 120) : undefined,
+            name: name ? cleanStr(name, 80) : undefined,
+            pointsInput: points,
+            monthKeyInput: typeof monthKey === 'string' && /^\d{4}-\d{2}$/.test(monthKey.trim()) ? monthKey.trim() : undefined
+        });
+
+        if (!validation.ok) {
+            return res.status(400).json({ success: false, error: validation.error });
+        }
+
+        const redemption = {
+            id: `tsoc_red_${crypto.randomBytes(6).toString('hex')}`,
+            contributorKey: validation.contributor.contributorKey,
+            name: validation.contributor.name,
+            points: validation.points,
+            inrAmount: validation.inrAmount,
+            monthKey: validation.monthKey,
+            note: cleanStr(note, 200),
+            processedBy: req.user.email || req.user.id || 'admin',
+            createdAt: new Date().toISOString()
+        };
+
+        db.tsocRedemptions.push(redemption);
+        writeDB(db);
+
+        return res.status(201).json({
+            success: true,
+            message: `Redeemed ${validation.points} Points (₹${validation.inrAmount}) for ${validation.contributor.name}.`,
+            redemption,
+            overview: buildAdminTsocOverview(db, validation.monthKey)
+        });
+    } catch (err) {
+        console.error('[TSOC Admin] Redeem error:', err);
+        return res.status(500).json({ success: false, error: 'Failed to process TSOC redemption' });
     }
 });
 

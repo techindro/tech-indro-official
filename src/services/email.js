@@ -10,7 +10,7 @@ async function sendEmail({ to, subject, html, text }) {
     const senderEmail = process.env.BREVO_SENDER_EMAIL || 'shubhamkumarpatel45@gmail.com';
     const senderName = process.env.BREVO_SENDER_NAME || 'Tech Indro';
 
-    if (!apiKey) {
+    if (!apiKey || String(apiKey).trim().startsWith("[")) {
         console.warn('[Brevo] BREVO_API_KEY not configured in environment variables.');
         return { success: false, error: 'BREVO_API_KEY is missing' };
     }

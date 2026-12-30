@@ -308,8 +308,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tech Indro - My Dashboard">
     <meta name="twitter:description" content="Tech Indro — LLM Based Adaptive Learning and Career Platform.">
-    <meta name="google-adsense-account" content="ca-pub-6121285852628882">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6121285852628882" crossorigin="anonymous"></script>
 </head>
 <body>
     <header id="header">
@@ -352,6 +350,37 @@
                 </div>
             </div>
         </div>
+
+        <!-- TSOC Points & Contribution Summary -->
+        <section id="tsocDashboardCard" aria-label="TSOC Contributor Stats" style="margin-bottom: 2rem; padding: 1.5rem 1.75rem; border-radius: 18px; background: var(--surface, rgba(255,255,255,0.03)); border: 1px solid var(--border, rgba(255,255,255,0.12));">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.15rem;">
+                <div>
+                    <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary, #ff6b35);">
+                        <i data-lucide="trophy" style="width: 15px; height: 15px;"></i>
+                        TSOC — Tech Indro Summer of Code
+                    </div>
+                    <h2 style="margin: 0.2rem 0 0; font-size: 1.35rem; color: var(--text-main);">My TSOC Points Standing</h2>
+                </div>
+                <a href="leaderboard.html#tsocLeaderboardSection" style="padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 700; text-decoration: none; border-radius: 10px; border: 1.5px solid rgba(255, 107, 53, 0.45); color: #ff6b35; background: rgba(255, 107, 53, 0.06);">View Leaderboard</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem;">
+                <div style="padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid var(--border, rgba(255,255,255,0.1)); background: rgba(255, 107, 53, 0.06);">
+                    <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Total Points</div>
+                    <div id="tsocUserTotalPoints" style="font-size: 1.75rem; font-weight: 800; color: var(--primary, #ff6b35); margin-top: 0.25rem;">0 Pts</div>
+                </div>
+                <div style="padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid var(--border, rgba(255,255,255,0.1));">
+                    <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Total Hours</div>
+                    <div id="tsocUserTotalHours" style="font-size: 1.75rem; font-weight: 800; color: var(--text-main); margin-top: 0.25rem;">0 hrs</div>
+                </div>
+                <div style="padding: 1rem 1.15rem; border-radius: 14px; border: 1px solid var(--border, rgba(255,255,255,0.1));">
+                    <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">TSOC Rank</div>
+                    <div id="tsocUserRank" style="font-size: 1.75rem; font-weight: 800; color: var(--text-main); margin-top: 0.25rem;">Unranked</div>
+                </div>
+            </div>
+            <p id="tsocUserHint" style="margin: 0.9rem 0 0; font-size: 0.84rem; color: var(--text-muted);">
+                Earn TSOC Points: 1 Hour Contribution = 1,000 Pts • 1 Small Task = 5,000 Pts • 1 Big Project = 20,000 Pts
+            </p>
+        </section>
 
         <!-- Student Workspace & Quick Tools -->
         <div style="margin-bottom: 2.5rem;">
@@ -624,7 +653,7 @@
                             <div class="ti-cert-certify-label">This is to certify that</div>
 
                             <!-- Student Name -->
-                            <div class="ti-cert-student-name" id="certUserName">Rahul Sharma</div>
+                            <div class="ti-cert-student-name" id="certUserName">Satyam Suryavanshi</div>
 
                             <!-- Center Circular Crimson Seal -->
                             <div class="ti-cert-seal-wrap">
@@ -908,6 +937,45 @@
                 }
             } catch (e) {}
         });
+
+        // Load Authenticated User's TSOC Points, Hours & Rank (Points ONLY — never show cash values)
+        (async function loadUserTsocStanding() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+            const ptsEl = document.getElementById('tsocUserTotalPoints');
+            const hrsEl = document.getElementById('tsocUserTotalHours');
+            const rankEl = document.getElementById('tsocUserRank');
+            const hintEl = document.getElementById('tsocUserHint');
+            if (!ptsEl || !hrsEl || !rankEl) return;
+
+            try {
+                const res = await fetch('/api/tsoc/me', { credentials: 'include' });
+                if (res.status === 401) {
+                    if (hintEl) {
+                        hintEl.textContent = 'Sign in to view your synced TSOC Points, Hours, and Leaderboard Rank.';
+                    }
+                    return;
+                }
+                const data = await res.json();
+                if (!res.ok || !data.success || !data.stats) return;
+
+                const stats = data.stats;
+                ptsEl.textContent = `${Number(stats.totalPoints || 0).toLocaleString('en-IN')} Pts`;
+                hrsEl.textContent = `${Number(stats.totalHours || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })} hrs`;
+                rankEl.textContent = stats.rank
+                    ? `#${stats.rank} / ${Number(stats.totalContributors || stats.rank)}`
+                    : 'Unranked';
+
+                if (hintEl && Array.isArray(stats.recentContributions) && stats.recentContributions.length > 0) {
+                    const latest = stats.recentContributions[0];
+                    const typeLabels = { hour: 'Hour Contribution', small_task: 'Small Task', big_project: 'Big Project' };
+                    hintEl.textContent = `Latest TSOC credit: +${Number(latest.points || 0).toLocaleString('en-IN')} Pts (${typeLabels[latest.type] || latest.type}) • 1 Hr = 1,000 Pts • 1 Task = 5,000 Pts • 1 Project = 20,000 Pts`;
+                }
+            } catch (err) {
+                console.warn('[TSOC Dashboard] Unable to fetch user stats:', err.message);
+            }
+        })();
     </script>
 </body>
 </html>

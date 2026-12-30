@@ -1,0 +1,348 @@
+/* Tech Indro Unified Dark Slate Navy Theme (#0f172a canvas, #1e293b cards, #FF8C00 orange, #FFFFFF text) */
+
+header nav > .nav-links,
+nav.top-nav > .nav-links {
+    margin-left: auto;
+    margin-right: 12px;
+}
+
+.ti-theme-global-btn svg {
+    display: block;
+}
+
+/* Prevent ti-i18n bottom-left pill overlap in AI Mentor sidebar footer */
+.ai-sidebar .sidebar-footer {
+    padding-bottom: 54px !important;
+}
+
+/* Shared Dark Teal Tokens across all subpages */
+[data-theme="dark"] {
+    --primary: #FF8C00;
+    --primary-hover: #E07B00;
+    --accent: #FF8C00;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-glass: rgba(15, 23, 42, 0.94);
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --border: #334155;
+    --text-main: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] body {
+    background-color: #0f172a !important;
+    color: #FFFFFF !important;
+}
+
+/* Programs Page */
+[data-theme="dark"] .filter-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #FFFFFF;
+}
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .filter-btn:hover {
+    background: #FF8C00;
+    border-color: #FF8C00;
+    color: #FFFFFF;
+}
+[data-theme="dark"] .search-container input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #FFFFFF;
+}
+[data-theme="dark"] .course-card,
+[data-theme="dark"] .program-card,
+[data-theme="dark"] .cert-showcase-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+
+/* About Page */
+[data-theme="dark"] .top-nav {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom-color: #334155;
+}
+[data-theme="dark"] .top-nav .brand,
+[data-theme="dark"] .top-nav .nav-links a:not(.nav-login) {
+    color: #FFFFFF;
+}
+[data-theme="dark"] .about-hero h1,
+[data-theme="dark"] .vision-title,
+[data-theme="dark"] .domains-label,
+[data-theme="dark"] .domain-card h3,
+[data-theme="dark"] .founder-box blockquote,
+[data-theme="dark"] .founder-name {
+    color: #FFFFFF;
+}
+[data-theme="dark"] .about-badge,
+[data-theme="dark"] .top-nav .nav-links a.nav-login,
+[data-theme="dark"] .top-nav .nav-links a.active-pill {
+    background: #FF8C00 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .vision-text,
+[data-theme="dark"] .domain-card p,
+[data-theme="dark"] .about-footer,
+[data-theme="dark"] .about-footer a {
+    color: rgba(255, 255, 255, 0.82);
+}
+[data-theme="dark"] .domain-card,
+[data-theme="dark"] .founder-box {
+    background: #1e293b;
+    border-color: #334155;
+}
+[data-theme="dark"] .founder-box {
+    border-left-color: #FF8C00;
+}
+[data-theme="dark"] .about-footer {
+    border-top-color: #334155;
+}
+[data-theme="dark"] .stats-pill {
+    background: #1e293b;
+    border-color: #334155;
+    color: #FFFFFF;
+}
+[data-theme="dark"] img[src*="about-cycle-riders.jpg"] {
+    mix-blend-mode: normal !important;
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 8px 14px;
+    filter: none !important;
+}
+
+/* TSOC Page */
+[data-theme="dark"] header#header nav {
+    background: rgba(30, 41, 59, 0.96) !important;
+    border: 1px solid #334155 !important;
+}
+[data-theme="dark"] header#header .logo span {
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] header#header .nav-links a:not(.login-btn) {
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] header#header .login-btn,
+[data-theme="dark"] .tsoc-hero .btn-primary {
+    background: #FF8C00 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .t-content,
+[data-theme="dark"] .project-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #FFFFFF;
+}
+[data-theme="dark"] .t-container::after {
+    background-color: #0f172a;
+}
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .t-content h3,
+[data-theme="dark"] .project-card h3 {
+    color: #FFFFFF;
+}
+[data-theme="dark"] .stat-card p,
+[data-theme="dark"] .t-content p,
+[data-theme="dark"] .project-card p {
+    color: rgba(255, 255, 255, 0.82);
+}
+[data-theme="dark"] .p-icon {
+    background: rgba(255, 140, 0, 0.16);
+    color: #FF8C00;
+}
+[data-theme="dark"] .tech-tag {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #FFFFFF;
+}
+
+/* Hiring (JIYA HR) Page */
+[data-theme="dark"] {
+    --bg-page: #0f172a;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+    --text-main: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.8);
+    --ef-bg: #0f172a;
+    --ef-surface: #1e293b;
+    --ef-surface-2: #172233;
+    --ef-border: #334155;
+    --ef-border-strong: #475569;
+    --ef-ink: #FFFFFF;
+    --ef-ink-2: rgba(255, 255, 255, 0.85);
+    --ef-ink-3: rgba(255, 255, 255, 0.72);
+    --ef-accent: #FF8C00;
+    --ef-accent-hover: #E07B00;
+    --ef-accent-soft: rgba(255, 140, 0, 0.16);
+    --ef-accent-border: rgba(255, 140, 0, 0.4);
+    --ef-teal-soft: rgba(20, 184, 166, 0.14);
+    --ef-amber-soft: rgba(255, 140, 0, 0.16);
+}
+[data-theme="dark"] header {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-bottom-color: #334155 !important;
+}
+[data-theme="dark"] .hero {
+    background: #0f172a !important;
+    border-bottom-color: #334155 !important;
+}
+[data-theme="dark"] .logo-text,
+[data-theme="dark"] .hero-h1,
+[data-theme="dark"] .panel-title,
+[data-theme="dark"] .dropzone-text-primary,
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .agent-id-name,
+[data-theme="dark"] .jiva-profile-bio p,
+[data-theme="dark"] .jiva-profile-bio strong,
+[data-theme="dark"] #efLogFold summary span:first-child,
+[data-theme="dark"] .nav-links a {
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .hero-desc,
+[data-theme="dark"] .dropzone-text-sub,
+[data-theme="dark"] .ef-kpi-label,
+[data-theme="dark"] .agent-id-sub {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+[data-theme="dark"] .ef-subnav-wrap,
+[data-theme="dark"] .ef-section-card,
+[data-theme="dark"] .panel-card,
+[data-theme="dark"] .agent-hud-card,
+[data-theme="dark"] .workspace-panel,
+[data-theme="dark"] .job-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] details.ef-fold,
+[data-theme="dark"] details.ef-fold summary,
+[data-theme="dark"] #efLogFold summary,
+[data-theme="dark"] .ef-kpi-card,
+[data-theme="dark"] .upload-dropzone,
+[data-theme="dark"] .form-input,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .form-textarea,
+[data-theme="dark"] .skill-pill,
+[data-theme="dark"] .back-btn,
+[data-theme="dark"] .agent-speech-bubble,
+[data-theme="dark"] .jiva-profile-bio,
+[data-theme="dark"] .voice-toggle-btn {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .terminal-box {
+    background: #0b1120 !important;
+}
+[data-theme="dark"] .jiva-focus-pills span {
+    background: rgba(255, 140, 0, 0.16) !important;
+    border-color: rgba(255, 140, 0, 0.42) !important;
+    color: #FFA733 !important;
+}
+[data-theme="dark"] .ef-nav-tab {
+    background: transparent !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .ef-nav-tab.active,
+[data-theme="dark"] .btn-evaluate {
+    background: #FF8C00 !important;
+    border-color: #FF8C00 !important;
+    color: #FFFFFF !important;
+}
+
+/* AI Mentor Workspace */
+[data-theme="dark"] .saas-app,
+[data-theme="dark"] .ai-main-stage {
+    --ai-primary: #FF8C00;
+    --ai-primary-hover: #E07B00;
+    --ai-canvas-bg: #0f172a;
+    --ai-sidebar-bg: #0f172a;
+    --ai-card-bg: #1e293b;
+    --ai-border: #334155;
+    --ai-border-hover: #475569;
+    --ai-text-main: #FFFFFF;
+    --ai-text-muted: rgba(255, 255, 255, 0.8);
+    --ai-primary-tint: rgba(255, 140, 0, 0.16);
+}
+[data-theme="dark"] .stage-top-bar,
+[data-theme="dark"] .ai-sidebar {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .btn-new-chat,
+[data-theme="dark"] .user-profile-badge,
+[data-theme="dark"] .active-persona-pill,
+[data-theme="dark"] .prompt-card-chip,
+[data-theme="dark"] .prompt-bar-wrap,
+[data-theme="dark"] .lang-select-box,
+[data-theme="dark"] .btn-icon-soft,
+[data-theme="dark"] .btn-voice-toggle,
+[data-theme="dark"] .ai-infographic-card,
+[data-theme="dark"] .flashcard-front,
+[data-theme="dark"] .ai-video-link-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .prompt-card-chip:hover {
+    background: #283548 !important;
+    border-color: #FF8C00 !important;
+}
+[data-theme="dark"] .kbd-shortcut {
+    background: #0f172a !important;
+    color: #FFFFFF !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .stage-prompt-dock {
+    background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.92) 22%, #0f172a 100%) !important;
+}
+[data-theme="dark"] .prompt-input-field {
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .btn-prompt-send {
+    background: #FF8C00 !important;
+}
+[data-theme="dark"] .role-nav-item {
+    color: rgba(255, 255, 255, 0.85);
+}
+[data-theme="dark"] .role-nav-item:hover,
+[data-theme="dark"] .role-nav-item.active {
+    background: rgba(255, 140, 0, 0.16);
+    color: #FF8C00;
+}
+
+/* Certificate Studio (Dark Teal workspace while preserving crisp printable certificate sheet) */
+[data-theme="dark"] .cert-nav,
+[data-theme="dark"] .cert-edit-toolbar,
+[data-theme="dark"] .cert-verification-box {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .cert-nav-title span:first-child,
+[data-theme="dark"] .cert-edit-title span {
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .cert-nav a,
+[data-theme="dark"] .cert-nav button:not(.btn-download-pdf),
+[data-theme="dark"] .cert-edit-toolbar input,
+[data-theme="dark"] .cert-edit-toolbar select {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .cert-nav .btn-download-pdf,
+[data-theme="dark"] .btn-apply-save {
+    background: #FF8C00 !important;
+    border-color: #FF8C00 !important;
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] #certificateCard h1,
+[data-theme="dark"] #certificateCard h2,
+[data-theme="dark"] #certificateCard h3 {
+    color: inherit !important;
+}

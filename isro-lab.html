@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ISRO Virtual Space Lab - Rohini AI</title>
+    <title>Tech Indro Space Labs - Rohini AI</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="female-voice.js"></script>
@@ -439,17 +439,15 @@
 </style>
     <!-- SEO Canonical, OpenGraph & Twitter Cards -->
     <link id="seo-meta-tags" rel="canonical" href="https://techindro.com/isro-lab.html">
-    <meta property="og:title" content="ISRO Virtual Space Lab - Rohini AI">
+    <meta property="og:title" content="Tech Indro Space Labs - Rohini AI">
     <meta property="og:description" content="Tech Indro — LLM Based Adaptive Learning and Career Platform.">
     <meta property="og:url" content="https://techindro.com/isro-lab.html">
     <meta property="og:site_name" content="Tech Indro">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ISRO Virtual Space Lab - Rohini AI">
+    <meta name="twitter:title" content="Tech Indro Space Labs - Rohini AI">
     <meta name="twitter:description" content="Tech Indro — LLM Based Adaptive Learning and Career Platform.">
-    <meta name="google-adsense-account" content="ca-pub-6121285852628882">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6121285852628882" crossorigin="anonymous"></script>
-    <meta name="description" content="Explore Tech Indro ISRO Space Lab interactive simulations, orbital mechanics, and aerospace engineering modules.">
+    <meta name="description" content="Explore Tech Indro Space Labs interactive simulations, orbital mechanics, and aerospace engineering modules.">
 </head>
 <body>
     <video autoplay loop muted playsinline style="position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:-1;pointer-events:none;">
@@ -461,6 +459,22 @@
         <a href="shikshak.html"><i data-lucide="arrow-left"></i> Back</a>
         <div class="mission-badge" id="envBadge">
             <i data-lucide="satellite"></i> Lunar Orbit (Default)
+        </div>
+        <div class="ti-lang-switcher notranslate" id="tiLangSwitcher" data-no-translate="1" style="margin-left: auto; position: relative;">
+            <button type="button" class="ti-lang-btn" id="tiLangBtn" aria-haspopup="listbox" aria-expanded="false" title="Switch Language Mode (22 Indian Languages)" style="display:inline-flex;align-items:center;gap:7px;height:38px;padding:6px 12px;border-radius:20px;border:1px solid rgba(148,163,184,0.45);background:rgba(15,23,42,0.72);color:#f8fafc;backdrop-filter:blur(10px);font-size:13px;font-weight:700;cursor:pointer;">
+                <span class="ti-lang-flag-badge" aria-hidden="true">
+                    <svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="20" height="4.67" y="0" fill="#FF9933"/>
+                        <rect width="20" height="4.67" y="4.67" fill="#FFFFFF"/>
+                        <rect width="20" height="4.67" y="9.33" fill="#138808"/>
+                        <circle cx="10" cy="7" r="1.7" fill="none" stroke="#000080" stroke-width="0.6"/>
+                        <circle cx="10" cy="7" r="0.45" fill="#000080"/>
+                    </svg>
+                </span>
+                <span class="ti-lang-label-text" id="tiLangBtnText">EN</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="ti-lang-dropdown" id="tiLangDropdown" role="listbox" aria-label="Select Indian Language"></div>
         </div>
     </div>
 
@@ -764,7 +778,7 @@
 
             // 2. ALWAYS use Gemini API to generate the response for ANY question
             try {
-                const aiPrompt = "You are Rohini, a friendly ISRO Space Guide and AI Mentor. You have vast knowledge and can answer ANY question—whether it's about space, coding, science, general knowledge, or casual chat. Explain clearly in Hindi/Hinglish. If asked to explain code, explain it line by line. The user asks: " + text;
+                const aiPrompt = "You are Rohini, a friendly Tech Indro Space Labs Guide and AI Mentor. You have vast knowledge and can answer ANY question—whether it's about space, coding, science, general knowledge, or casual chat. Explain clearly in Hindi/Hinglish. If asked to explain code, explain it line by line. The user asks: " + text;
                 const res = await fetch('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -791,5 +805,6 @@
 
     </script>
 <script src="main.js"></script>
+    <script src="/ti-i18n.js" defer></script>
 </body>
 </html>

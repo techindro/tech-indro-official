@@ -120,6 +120,18 @@
       "dest": "/privacy.html"
     },
     {
+      "src": "/disclaimer",
+      "dest": "/disclaimer.html"
+    },
+    {
+      "src": "/jobs",
+      "dest": "/hiring.html"
+    },
+    {
+      "src": "/indrolabs",
+      "dest": "/cyber-playground.html"
+    },
+    {
       "handle": "filesystem"
     }
   ],

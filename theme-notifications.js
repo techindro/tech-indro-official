@@ -4,13 +4,48 @@
  */
 
 (function () {
-    // 1. Theme Engine (Fixed Clean Light Theme)
-    document.documentElement.setAttribute('data-theme', 'light');
-    try { localStorage.removeItem('tech_indro_theme'); } catch (e) {}
+    // 1. Unified Theme Engine (synced via 'tiTheme' across all pages)
+    function applyStoredTheme() {
+        try {
+            const saved = localStorage.getItem('tiTheme') || localStorage.getItem('theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                return 'dark';
+            }
+        } catch (e) {}
+        document.documentElement.removeAttribute('data-theme');
+        return 'light';
+    }
 
-    window.toggleTheme = function () {};
+    const initialMode = applyStoredTheme();
 
-    function updateThemeToggleIcons() {}
+    window.toggleTheme = function () {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        if (typeof window.setTiTheme === 'function') {
+            window.setTiTheme(next);
+        } else {
+            if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+            else document.documentElement.removeAttribute('data-theme');
+            try {
+                localStorage.setItem('tiTheme', next);
+                localStorage.setItem('theme', next);
+            } catch (e) {}
+        }
+        updateThemeToggleIcons(next);
+    };
+
+    function updateThemeToggleIcons(mode) {
+        const isDark = mode === 'dark';
+        document.querySelectorAll('.ti-theme-global-btn, [data-ti-theme-toggle]').forEach(btn => {
+            btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            btn.title = isDark ? 'Switch to Light mode' : 'Switch to Dark mode';
+            btn.innerHTML = isDark
+                ? '<i data-lucide="sun" style="width:16px;height:16px;"></i>'
+                : '<i data-lucide="moon" style="width:16px;height:16px;"></i>';
+        });
+        if (window.lucide) window.lucide.createIcons();
+    }
 
     // 2. Notification Center State (Real API-backed, zero fake items)
     let liveNotifications = [];
@@ -163,17 +198,21 @@
         .header-controls-group {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             margin-left: 8px;
             position: relative;
+            flex-shrink: 0;
+        }
+        .ti-nav-right .header-controls-group {
+            margin-left: 0;
         }
         .btn-header-action {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text-main);
+            background: var(--surface, #ffffff);
+            border: 1px solid var(--border, #e2e8f0);
+            color: var(--text-main, #0f172a);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -181,10 +220,15 @@
             position: relative;
             transition: all 0.2s ease;
         }
+        [data-theme="dark"] .btn-header-action {
+            background: var(--surface, #1e293b);
+            border-color: var(--border, #334155);
+            color: var(--text-main, #FFFFFF);
+        }
         .btn-header-action:hover {
-            border-color: var(--primary);
+            border-color: #FF8C00;
             transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.22);
         }
         .notif-badge-count {
             position: absolute;
@@ -192,15 +236,40 @@
             right: -3px;
             background: #ef4444;
             color: white;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 800;
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid var(--surface);
+            border: 2px solid var(--surface, #ffffff);
+        }
+        @media (max-width: 640px) {
+            .header-controls-group {
+                margin-left: 0;
+                gap: 4px;
+            }
+            .btn-header-action {
+                width: 28px;
+                height: 28px;
+            }
+            .notif-badge-count {
+                width: 14px;
+                height: 14px;
+                font-size: 0.6rem;
+                top: -2px;
+                right: -2px;
+            }
+            .notification-dropdown-panel {
+                position: fixed !important;
+                top: 64px !important;
+                left: 10px !important;
+                right: 10px !important;
+                width: auto !important;
+                max-width: calc(100vw - 20px) !important;
+            }
         }
         .notification-dropdown-panel {
             display: none;
@@ -220,7 +289,7 @@
         }
         [data-theme="dark"] .notification-dropdown-panel {
             background: #1e293b;
-            color: #f8fafc;
+            color: #FFFFFF;
             border-color: #334155;
         }
         .notification-dropdown-panel.show {
@@ -269,7 +338,7 @@
 
     // 4. Header Injection / Wire-up
     function setupHeader() {
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        const currentTheme = document.documentElement.getAttribute('data-theme') || initialMode || 'light';
 
         // Check if controls container already exists
         if (document.getElementById('headerControlsGroup')) {
@@ -278,19 +347,36 @@
             return;
         }
 
-        // Find navbar
-        const navContainer = document.querySelector('header nav .nav-links') || document.querySelector('header nav');
-        if (!navContainer) return;
+        // Check if page already has its own theme toggle
+        const hasNativeThemeToggle = Boolean(
+            document.querySelector('.ti-theme-pill, .theme-toggle-btn, [data-ti-theme-toggle]')
+        );
 
-        // Create Header Controls Group (Bell + Theme Toggle + Dropdown)
+        const themeToggleBtnMarkup = hasNativeThemeToggle
+            ? ''
+            : `<button type="button" class="btn-header-action ti-theme-global-btn" data-ti-theme-toggle onclick="window.toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+                <i data-lucide="${currentTheme === 'dark' ? 'sun' : 'moon'}" style="width:15px;height:15px;"></i>
+            </button>`;
+
+        // Specialized placement for AI Mentor & Certificate Studio headers
+        const aiMentorBar = document.querySelector('.stage-top-bar .bar-right');
+        const certNav = document.querySelector('nav.cert-nav');
+        const bittuStats = document.querySelector('.lingo-nav .gamify-stats');
+        const tiNavRight = document.querySelector('header nav .ti-nav-right');
+        const headerNav = document.querySelector('header nav') || document.querySelector('nav.top-nav');
+
+        if (!aiMentorBar && !certNav && !bittuStats && !tiNavRight && !headerNav) return;
+
+        // Create Header Controls Group
         const controlsGroup = document.createElement('div');
         controlsGroup.id = 'headerControlsGroup';
         controlsGroup.className = 'header-controls-group';
 
         controlsGroup.innerHTML = `
+            ${themeToggleBtnMarkup}
             <!-- Notification Bell -->
-            <button class="btn-header-action" onclick="window.toggleNotificationDropdown(event)" title="Notifications">
-                <i data-lucide="bell" style="width:16px;height:16px;"></i>
+            <button type="button" class="btn-header-action" onclick="window.toggleNotificationDropdown(event)" title="Notifications" aria-label="Notifications">
+                <i data-lucide="bell" style="width:15px;height:15px;"></i>
                 <span class="notif-badge-count" style="display:none;">0</span>
             </button>
 
@@ -304,14 +390,29 @@
             </div>
         `;
 
-        // Insert controls group at top-level nav bar (never inside dropdown menus)
-        const directLogin = Array.from(navContainer.children).find(el =>
-            el.tagName === 'A' && (el.classList.contains('login-btn') || el.getAttribute('href') === 'login.html')
-        );
-        if (directLogin) {
-            directLogin.insertAdjacentElement('beforebegin', controlsGroup);
-        } else {
-            navContainer.appendChild(controlsGroup);
+        if (tiNavRight) {
+            const loginEl = tiNavRight.querySelector('.ti-login-pill');
+            if (loginEl) loginEl.insertAdjacentElement('beforebegin', controlsGroup);
+            else tiNavRight.appendChild(controlsGroup);
+        } else if (bittuStats) {
+            const profileChip = document.getElementById('userProfileChip');
+            if (profileChip) profileChip.insertAdjacentElement('beforebegin', controlsGroup);
+            else bittuStats.appendChild(controlsGroup);
+        } else if (aiMentorBar) {
+            controlsGroup.innerHTML = themeToggleBtnMarkup;
+            aiMentorBar.insertBefore(controlsGroup, aiMentorBar.lastElementChild || null);
+        } else if (certNav) {
+            controlsGroup.innerHTML = themeToggleBtnMarkup;
+            const dlBtn = certNav.querySelector('.btn-download-pdf');
+            if (dlBtn) dlBtn.insertAdjacentElement('beforebegin', controlsGroup);
+            else certNav.appendChild(controlsGroup);
+        } else if (headerNav) {
+            const hamburger = headerNav.querySelector('.hamburger');
+            if (hamburger) {
+                hamburger.insertAdjacentElement('beforebegin', controlsGroup);
+            } else {
+                headerNav.appendChild(controlsGroup);
+            }
         }
 
         updateThemeToggleIcons(currentTheme);

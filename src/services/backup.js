@@ -32,6 +32,9 @@ function sanitizeUserRecord(u, includeSecrets) {
     const copy = { ...u };
     delete copy.password;
     delete copy.twoFactorSecret;
+    delete copy.pending2faSecret;
+    delete copy.otp;
+    delete copy.otpCode;
     return copy;
 }
 

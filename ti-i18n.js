@@ -84,7 +84,7 @@
             .ti-lang-english { font-size: 12px; font-weight: 500; color: #64748b; margin-top: 2px; }
             .ti-lang-floating { position: fixed; bottom: 20px; left: 20px; z-index: 99990; }
             .ti-lang-floating .ti-lang-dropdown { top: auto; bottom: calc(100% + 10px); right: auto; left: 0; }
-            [data-theme="dark"] .ti-lang-btn { background: #1e293b; border-color: #334155; color: #f8fafc; }
+            [data-theme="dark"] .ti-lang-btn { background: #1e293b; border-color: #334155; color: #FFFFFF; }
             [data-theme="dark"] .ti-lang-dropdown { background: #0f172a; border-color: #334155; }
             [data-theme="dark"] .ti-lang-option:hover { background: #1e293b; }
             [data-theme="dark"] .ti-lang-option.active { background: rgba(99,102,241,0.22); }
@@ -113,20 +113,49 @@
                 '<div class="ti-lang-dropdown" id="tiLangDropdown" role="listbox" aria-label="Select Indian Language"></div>';
 
             const navRight = document.querySelector('header nav .nav-right-container');
-            const hamburger = document.getElementById('hamburgerBtn');
+            const navActions = document.querySelector('header .nav-actions, header .header-actions, header .header-badges');
+            const headerHamburger = document.querySelector('header .hamburger-btn, header #hamburgerBtn');
+            const hamburger = document.getElementById('hamburgerBtn') || headerHamburger;
             const headerNav = document.querySelector('header nav') || document.querySelector('nav');
+            const headerFlex = document.querySelector('header .header-wrap, header .nav-container, header .nav-wrapper, header .nav-inner');
+            const adminTopbar = document.querySelector('.topbar');
 
-            if (navRight && hamburger) {
+            if (navRight && hamburger && navRight.contains(hamburger)) {
                 navRight.insertBefore(sw, hamburger);
             } else if (navRight) {
                 navRight.appendChild(sw);
-            } else if (headerNav) {
-                const links = headerNav.querySelector('.nav-links');
-                if (links && links.parentElement === headerNav) {
-                    headerNav.appendChild(sw);
+            } else if (navActions) {
+                const actionBurger = navActions.querySelector('#hamburgerBtn, .hamburger-btn');
+                if (actionBurger) {
+                    navActions.insertBefore(sw, actionBurger);
                 } else {
-                    headerNav.appendChild(sw);
+                    navActions.appendChild(sw);
                 }
+            } else if (headerNav) {
+                headerNav.appendChild(sw);
+            } else if (headerHamburger && headerHamburger.parentElement) {
+                headerHamburger.parentElement.insertBefore(sw, headerHamburger);
+            } else if (headerFlex) {
+                const rightCluster = Array.from(headerFlex.children).reverse().find((el) => el.tagName === 'DIV' && !el.classList.contains('brand-zone'));
+                if (rightCluster) {
+                    rightCluster.appendChild(sw);
+                } else {
+                    headerFlex.appendChild(sw);
+                }
+            } else if (document.querySelector('header')) {
+                document.querySelector('header').appendChild(sw);
+            } else if (adminTopbar) {
+                let topbarRight = adminTopbar.querySelector('.ti-topbar-right');
+                if (!topbarRight) {
+                    topbarRight = document.createElement('div');
+                    topbarRight.className = 'ti-topbar-right';
+                    topbarRight.style.cssText = 'display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;';
+                    while (adminTopbar.children.length > 1) {
+                        topbarRight.appendChild(adminTopbar.children[1]);
+                    }
+                    adminTopbar.appendChild(topbarRight);
+                }
+                topbarRight.insertBefore(sw, topbarRight.firstChild);
             } else {
                 sw.classList.add('ti-lang-floating');
                 document.body.appendChild(sw);

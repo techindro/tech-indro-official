@@ -39,9 +39,9 @@
 
         [data-theme="dark"] {
             --lb-surface: #0f172a;
-            --lb-surface-hover: #1e293b;
-            --lb-surface-elevated: #151f34;
-            --lb-border-subtle: #1e293b;
+            --lb-surface-hover: #283548;
+            --lb-surface-elevated: #1e293b;
+            --lb-border-subtle: #334155;
             --lb-gold-glow: rgba(245, 158, 11, 0.45);
             --lb-gold-bg: rgba(245, 158, 11, 0.12);
             --lb-silver-glow: rgba(148, 163, 184, 0.35);
@@ -159,6 +159,17 @@
 
         @media (max-width: 900px) {
             .nav-links-desktop { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container { padding: 0 0.65rem; gap: 0.35rem; }
+            .brand-logo-link { height: 30px; gap: 6px; flex-shrink: 0; }
+            .brand-logo-text { font-size: 0.86rem; letter-spacing: 0.2px; white-space: nowrap; }
+            .nav-actions { gap: 0.35rem; flex-shrink: 0; }
+            .nav-btn-primary { padding: 0.38rem 0.6rem; font-size: 0.72rem; white-space: nowrap; gap: 4px; }
+            .nav-btn-primary svg { width: 13px !important; height: 13px !important; }
+            #tiLangSwitcher .ti-lang-btn { height: 34px !important; padding: 4px 7px !important; gap: 4px !important; }
+            #hamburgerBtn.hamburger-btn { width: 34px !important; height: 34px !important; padding: 6px !important; }
         }
 
         /* ---------------- Page Layout & Hero ---------------- */
@@ -930,8 +941,6 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tech Indro | Global Engineering Leaderboard & Hall of Fame">
     <meta name="twitter:description" content="Official global engineering leaderboard for Tech Indro. Real-time competitive rankings across DSA Test Series, TSOC Open Source Sprints, and IndroLabs CTF.">
-    <meta name="google-adsense-account" content="ca-pub-6121285852628882">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6121285852628882" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -982,7 +991,7 @@
             </div>
             <h1 class="hero-title">Engineering <span class="gradient-text">Hall of Fame</span></h1>
             <p class="hero-description">
-                Real-time competitive standings benchmarked against 120,000+ engineers nationwide across algorithm challenges, systems design tests, and TSOC production sprints.
+                Real-time competitive standings across algorithm challenges, systems design tests, and TSOC production sprints.
             </p>
         </section>
 
@@ -993,7 +1002,7 @@
                     <i data-lucide="trophy" style="width: 24px; height: 24px;"></i>
                 </div>
                 <div>
-                    <div class="kpi-val" id="metricTopScore">100 / 100</div>
+                    <div class="kpi-val" id="metricTopScore">0 / 100</div>
                     <div class="kpi-label">Highest Score</div>
                 </div>
             </div>
@@ -1003,7 +1012,7 @@
                     <i data-lucide="users" style="width: 24px; height: 24px;"></i>
                 </div>
                 <div>
-                    <div class="kpi-val" id="metricTotalCoders">4,820+</div>
+                    <div class="kpi-val" id="metricTotalCoders">0</div>
                     <div class="kpi-label">Ranked Coders</div>
                 </div>
             </div>
@@ -1013,7 +1022,7 @@
                     <i data-lucide="activity" style="width: 24px; height: 24px;"></i>
                 </div>
                 <div>
-                    <div class="kpi-val" id="metricAverageScore">74.6%</div>
+                    <div class="kpi-val" id="metricAverageScore">0.0%</div>
                     <div class="kpi-label">Platform Average</div>
                 </div>
             </div>
@@ -1023,7 +1032,7 @@
                     <i data-lucide="flame" style="width: 24px; height: 24px;"></i>
                 </div>
                 <div>
-                    <div class="kpi-val">28 Days</div>
+                    <div class="kpi-val" id="metricTopStreak">0 Days</div>
                     <div class="kpi-label">Longest Active Streak</div>
                 </div>
             </div>
@@ -1082,6 +1091,42 @@
                     </thead>
                     <tbody id="leaderboardTableBody">
                         <!-- Dynamically populated via LeaderboardEngine -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TSOC (Tech Indro Summer of Code) Points Leaderboard -->
+        <section class="table-card" id="tsocLeaderboardSection" aria-label="TSOC Points Leaderboard" style="margin-top: 2rem;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--lb-border-subtle);">
+                <div>
+                    <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary, #f97316); margin-bottom: 0.35rem;">
+                        <i data-lucide="code-2" style="width: 15px; height: 15px;"></i>
+                        Tech Indro Summer of Code
+                    </div>
+                    <h2 style="margin: 0; font-size: 1.35rem; font-weight: 800;">TSOC Contributor Points Leaderboard</h2>
+                    <p style="margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--text-muted, #64748b);">Live rankings sorted by highest TSOC points earned across sprints, tasks, and engineering projects.</p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.8rem; font-weight: 600;">
+                    <span style="padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--lb-border-subtle); background: var(--lb-surface-hover);">1 Hr = 1,000 Pts</span>
+                    <span style="padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--lb-border-subtle); background: var(--lb-surface-hover);">1 Small Task = 5,000 Pts</span>
+                    <span style="padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--lb-border-subtle); background: var(--lb-surface-hover);">1 Big Project = 20,000 Pts</span>
+                </div>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="enterprise-table" aria-label="TSOC Points Rankings">
+                    <thead>
+                        <tr>
+                            <th style="width: 90px;">Rank</th>
+                            <th>Name</th>
+                            <th style="text-align: right;">Total Hours</th>
+                            <th style="text-align: right;">Total Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tsocLeaderboardBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-muted, #64748b);">Loading TSOC contributor standings...</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -1157,6 +1202,7 @@
                     metricTopScore: document.getElementById('metricTopScore'),
                     metricTotalCoders: document.getElementById('metricTotalCoders'),
                     metricAverageScore: document.getElementById('metricAverageScore'),
+                    metricTopStreak: document.getElementById('metricTopStreak'),
                     standingUserRank: document.getElementById('standingUserRank'),
                     standingUserName: document.getElementById('standingUserName'),
                     standingUserDesc: document.getElementById('standingUserDesc'),
@@ -1179,41 +1225,52 @@
             }
 
             /**
-             * Standard baseline seed users if database is empty
+             * No fabricated seed users; returns empty list until real participants submit scores
              * @returns {LeaderboardUser[]}
              */
             getSeedUsers() {
-                return [
-                    { name: "Rahul Sharma", score: 98, badge: "Grandmaster", status: "Online", category: "dsa", streak: "28 Days", solvedCount: "142 Solved" },
-                    { name: "Priya Singh", score: 94, badge: "Systems Architect", status: "Online", category: "tsoc", streak: "21 Days", solvedCount: "119 Solved" },
-                    { name: "Amit Kumar", score: 88, badge: "Security Analyst", status: "Offline", category: "labs", streak: "14 Days", solvedCount: "96 Solved" },
-                    { name: "Ananya Roy", score: 84, badge: "Full Stack Engineer", status: "Online", category: "dsa", streak: "18 Days", solvedCount: "89 Solved" },
-                    { name: "Vikram Malhotra", score: 80, badge: "Cloud Native Pro", status: "Online", category: "tsoc", streak: "12 Days", solvedCount: "74 Solved" },
-                    { name: "Neha Gupta", score: 76, badge: "DSA Specialist", status: "Offline", category: "dsa", streak: "9 Days", solvedCount: "62 Solved" },
-                    { name: "Kavita Pillai", score: 72, badge: "Kernel Explorer", status: "Online", category: "labs", streak: "7 Days", solvedCount: "58 Solved" },
-                    { name: "Rohan Patel", score: 68, badge: "Frontend Scholar", status: "Online", category: "tsoc", streak: "5 Days", solvedCount: "44 Solved" },
-                    { name: "Sneha Reddy", score: 62, badge: "Backend Apprentice", status: "Offline", category: "dsa", streak: "3 Days", solvedCount: "38 Solved" },
-                    { name: "Aditya Verma", score: 58, badge: "Junior Developer", status: "Online", category: "tsoc", streak: "2 Days", solvedCount: "29 Solved" }
-                ];
+                return [];
             }
 
             /**
-             * Safely load and validate records from LocalStorage
+             * Safely load and validate real records from LocalStorage (purging legacy mock seed records)
              */
             loadData() {
+                const legacyFakeSignatures = new Set([
+                    'Rahul Sharma|98|Grandmaster',
+                    'Priya Singh|94|Systems Architect',
+                    'Amit Kumar|88|Security Analyst',
+                    'Ananya Roy|84|Full Stack Engineer',
+                    'Vikram Malhotra|80|Cloud Native Pro',
+                    'Neha Gupta|76|DSA Specialist',
+                    'Kavita Pillai|72|Kernel Explorer',
+                    'Rohan Patel|68|Frontend Scholar',
+                    'Sneha Reddy|62|Backend Apprentice',
+                    'Aditya Verma|58|Junior Developer'
+                ]);
+
                 try {
                     const rawData = localStorage.getItem(this.STORAGE_KEY);
                     if (!rawData) {
-                        this.users = this.getSeedUsers();
-                        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.users));
+                        this.users = [];
                         return;
                     }
 
                     const parsed = JSON.parse(rawData);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        // Hydrate missing modern metadata properties if needed
-                        this.users = parsed.map((item, index) => ({
-                            name: item.name || "Anonymous",
+                        const realEntries = parsed.filter(item =>
+                            item && !legacyFakeSignatures.has(`${item.name}|${item.score}|${item.badge}`)
+                        );
+                        if (realEntries.length !== parsed.length) {
+                            if (realEntries.length > 0) {
+                                localStorage.setItem(this.STORAGE_KEY, JSON.stringify(realEntries));
+                            } else {
+                                localStorage.removeItem(this.STORAGE_KEY);
+                            }
+                        }
+
+                        this.users = realEntries.map((item, index) => ({
+                            name: item.name || "Participant",
                             score: typeof item.score === 'number' ? item.score : 0,
                             badge: item.badge || (item.score >= 90 ? "Grandmaster" : item.score >= 75 ? "Pro Coder" : "Student"),
                             status: item.status || (index % 2 === 0 ? "Online" : "Offline"),
@@ -1222,11 +1279,11 @@
                             solvedCount: item.solvedCount || `${Math.floor(item.score * 1.3)} Solved`
                         }));
                     } else {
-                        this.users = this.getSeedUsers();
+                        this.users = [];
                     }
                 } catch (err) {
-                    console.error("[LeaderboardEngine] Failed to parse stored state. Fallback to seed dataset.", err);
-                    this.users = this.getSeedUsers();
+                    console.error("[LeaderboardEngine] Failed to parse stored state.", err);
+                    this.users = [];
                 }
             }
 
@@ -1341,15 +1398,22 @@
             }
 
             /**
-             * Update platform overview metrics
+             * Update platform overview metrics from real data only
              */
             updateMetrics(filtered) {
                 if (this.users.length > 0) {
                     const maxScore = Math.max(...this.users.map(u => u.score));
                     const avgScore = (this.users.reduce((sum, u) => sum + u.score, 0) / this.users.length).toFixed(1);
+                    const maxStreak = Math.max(...this.users.map(u => parseInt(u.streak, 10) || 0));
                     this.dom.metricTopScore.innerText = `${maxScore} / 100`;
                     this.dom.metricAverageScore.innerText = `${avgScore}%`;
-                    this.dom.metricTotalCoders.innerText = `${this.users.length.toLocaleString()}+`;
+                    this.dom.metricTotalCoders.innerText = `${this.users.length.toLocaleString()}`;
+                    if (this.dom.metricTopStreak) this.dom.metricTopStreak.innerText = `${maxStreak} Days`;
+                } else {
+                    this.dom.metricTopScore.innerText = '0 / 100';
+                    this.dom.metricAverageScore.innerText = '0.0%';
+                    this.dom.metricTotalCoders.innerText = '0';
+                    if (this.dom.metricTopStreak) this.dom.metricTopStreak.innerText = '0 Days';
                 }
             }
 
@@ -1634,7 +1698,64 @@
         // Initialize application on DOM readiness
         document.addEventListener('DOMContentLoaded', () => {
             window.leaderboardApp = new LeaderboardEngine();
+            loadTsocPointsLeaderboard();
         });
+
+        async function loadTsocPointsLeaderboard() {
+            const tbody = document.getElementById('tsocLeaderboardBody');
+            if (!tbody) return;
+
+            const esc = (str) => String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+
+            try {
+                const res = await fetch('/api/tsoc/leaderboard');
+                const data = await res.json();
+                if (!res.ok || !data.success || !Array.isArray(data.leaderboard)) {
+                    throw new Error(data.error || 'Failed to load TSOC standings');
+                }
+
+                const rows = [...data.leaderboard].sort((a, b) => (b.totalPoints - a.totalPoints) || (b.totalHours - a.totalHours));
+                if (rows.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-muted, #64748b);">No TSOC contributions recorded yet.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = rows.map((row, index) => {
+                    const rank = Number(row.rank) || (index + 1);
+                    const rowClass = rank === 1 ? 'rank-1-row' : rank === 2 ? 'rank-2-row' : rank === 3 ? 'rank-3-row' : '';
+                    const initials = esc(row.name).split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join('') || 'TI';
+                    const hours = Number(row.totalHours || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+                    const pts = Number(row.totalPoints || 0).toLocaleString('en-IN');
+
+                    return `
+                        <tr class="${rowClass}">
+                            <td><span class="rank-indicator">#${rank}</span></td>
+                            <td>
+                                <div class="user-cell-wrap">
+                                    <div class="avatar-circle" style="width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;background:rgba(249,115,22,0.12);color:#ea580c;flex-shrink:0;">${initials}</div>
+                                    <div>
+                                        <div style="font-weight: 700;">${esc(row.name)}</div>
+                                        <div style="font-size: 0.78rem; color: var(--text-muted, #64748b);">TSOC Contributor</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="text-align: right; font-family: var(--lb-font-mono); font-weight: 600;">${hours} hrs</td>
+                            <td style="text-align: right; font-family: var(--lb-font-mono); font-weight: 800; color: var(--primary, #f97316);">${pts} Pts</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: #ef4444;">Unable to load TSOC standings right now.</td></tr>';
+            }
+        }
     </script>
     <script src="main.js"></script>
 </body>

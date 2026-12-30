@@ -176,6 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             try {
                 const csrf = await TechIndroAuth.ensureCsrfToken();
+                const turnstileToken = emailLoginForm.querySelector('[name="cf-turnstile-response"]')?.value || document.querySelector('[name="cf-turnstile-response"]')?.value || '';
                 const response = await fetch(`${API_URL}/auth/login`, {
                     method: 'POST',
                     headers: { 
@@ -183,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         'X-CSRF-Token': csrf
                     },
                     credentials: 'include',
-                    body: JSON.stringify({ email, password })
+                    body: JSON.stringify({ email, password, turnstileToken })
                 });
 
                 const data = await response.json();
@@ -263,6 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             try {
                 const csrf = await TechIndroAuth.ensureCsrfToken();
+                const turnstileToken = registerForm.querySelector('[name="cf-turnstile-response"]')?.value || document.querySelector('[name="cf-turnstile-response"]')?.value || '';
                 const response = await fetch(`${API_URL}/auth/register`, {
                     method: 'POST',
                     headers: { 
@@ -270,7 +272,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         'X-CSRF-Token': csrf
                     },
                     credentials: 'include',
-                    body: JSON.stringify({ name, email, password, role: 'student' })
+                    body: JSON.stringify({ name, email, password, role: 'student', turnstileToken })
                 });
 
                 const data = await response.json();

@@ -206,6 +206,7 @@
         <a href="pricing.html" class="nav-item"><i data-lucide="credit-card" style="width:17px;height:17px;"></i> Pricing</a>
         <a href="mcp-hub.html" class="nav-item"><i data-lucide="cpu" style="width:17px;height:17px;"></i> MCP Hub</a>
         <a href="certificate.html" class="nav-item"><i data-lucide="award" style="width:17px;height:17px;"></i> Certificates</a>
+        <a href="#tsocAdminSection" class="nav-item"><i data-lucide="trophy" style="width:17px;height:17px;"></i> TSOC Points &amp; Payouts</a>
         <a href="index.html" class="nav-item"><i data-lucide="external-link" style="width:17px;height:17px;"></i> Live Site</a>
     </aside>
 
@@ -261,6 +262,114 @@
                 <div id="coursesList">Loading courses...</div>
             </div>
         </div>
+
+        <!-- TSOC Points & Admin-Only Secret Cash Conversion Panel -->
+        <section id="tsocAdminSection" style="margin-top: 24px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+                <div>
+                    <h2 style="margin:0;font-size:1.2rem;font-weight:800;color:#0f172a;">TSOC Points &amp; Secret Cash Redemption (Admin-Only)</h2>
+                    <p style="margin:4px 0 0;font-size:0.86rem;color:#64748b;">Secret conversion rule: <strong>1,000 Points = ₹10</strong> • Max Cash Redemption: <strong>50,000 Points = ₹500 / user / month</strong></p>
+                </div>
+                <span class="badge paid">Admin Confidential</span>
+            </div>
+
+            <div class="kpi-row" style="margin-bottom:20px;">
+                <div class="kpi">
+                    <div class="kpi-label">TSOC Contributors</div>
+                    <div class="kpi-val" id="tsocAdminContributors">0</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Total Points (Secret Value)</div>
+                    <div class="kpi-val" id="tsocAdminPoolValue">0 Pts (₹0)</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Redeemed This Month</div>
+                    <div class="kpi-val" id="tsocAdminMonthRedeemed">₹0</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Monthly Cap / User</div>
+                    <div class="kpi-val" style="font-size:1.2rem;line-height:1.4;">50,000 Pts = ₹500</div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:20px;">
+                <div class="card">
+                    <h2>Award TSOC Contribution Points</h2>
+                    <div id="tsocAdminAlert" style="display:none;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:12px;"></div>
+                    <div class="field">
+                        <label>Registered Student (Links directly to their Dashboard)</label>
+                        <select id="tsocAwardUserId" onchange="onTsocUserSelectChange()">
+                            <option value="">-- Optional: Select registered student or type name below --</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Contributor Display Name *</label>
+                        <input id="tsocAwardName" type="text" placeholder="e.g., Arjun Mehta or Priya Nair" />
+                    </div>
+                    <div class="field">
+                        <label>Contribution Type *</label>
+                        <select id="tsocAwardType" onchange="updateTsocAwardPreview()">
+                            <option value="hour">Hour Contribution (1 Hour = 1,000 Points)</option>
+                            <option value="small_task">Small Task (1 Small Task = 5,000 Points)</option>
+                            <option value="big_project">Big Project (1 Big Project = 20,000 Points)</option>
+                        </select>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div class="field">
+                            <label id="tsocAwardQtyLabel">Hours / Count *</label>
+                            <input id="tsocAwardQty" type="number" min="1" step="1" value="1" oninput="updateTsocAwardPreview()" />
+                        </div>
+                        <div class="field">
+                            <label>Extra Logged Hours (for Tasks/Projects)</label>
+                            <input id="tsocAwardHours" type="number" min="0" step="0.5" value="0" />
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Calculated Award (Admin Secret Equivalent)</label>
+                        <div id="tsocAwardPreview" style="padding:10px 12px;border-radius:10px;background:#fff7ed;color:#c2410c;font-weight:700;font-size:13px;">+1,000 Points (Secret ₹ Value: ₹10)</div>
+                    </div>
+                    <div class="field">
+                        <label>Task / PR Reference Note</label>
+                        <input id="tsocAwardNote" type="text" placeholder="e.g., Merged PR #42 for IndroLabs sandbox" />
+                    </div>
+                    <button class="btn-primary" type="button" onclick="awardTsocPoints()"><i data-lucide="plus-circle" style="width:16px;height:16px;"></i> Award TSOC Points</button>
+                </div>
+
+                <div class="card">
+                    <h2>Process Secret Monthly Cash Redemption</h2>
+                    <div id="tsocRedeemAlert" style="display:none;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:12px;"></div>
+                    <div class="field">
+                        <label>Select Contributor *</label>
+                        <select id="tsocRedeemKey" onchange="updateTsocRedeemPreview()">
+                            <option value="">Loading contributors...</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Points to Redeem (Max 50,000 Pts = ₹500 / month)</label>
+                        <input id="tsocRedeemPoints" type="number" min="100" step="100" value="1000" oninput="updateTsocRedeemPreview()" />
+                    </div>
+                    <div class="field">
+                        <label>Secret INR Cash Conversion (1,000 Pts = ₹10)</label>
+                        <div id="tsocRedeemPreview" style="padding:10px 12px;border-radius:10px;background:#ecfdf5;color:#047857;font-weight:700;font-size:13px;">Payout: ₹10</div>
+                    </div>
+                    <div class="field">
+                        <label>UPI / Payout Reference Note</label>
+                        <input id="tsocRedeemNote" type="text" placeholder="e.g., April TSOC Stipend Payout" />
+                    </div>
+                    <button class="btn-primary" type="button" onclick="redeemTsocPoints()"><i data-lucide="indian-rupee" style="width:16px;height:16px;"></i> Record Cash Redemption</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+                    <h2 style="margin:0;">Contributor Ledger &amp; Monthly Redemption Caps</h2>
+                    <button type="button" onclick="loadTsocAdminSummary()" style="padding:8px 14px;border:1px solid #e2e8f0;background:#fff;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">Refresh Ledger</button>
+                </div>
+                <div id="tsocAdminLedger">
+                    <div style="padding:18px;text-align:center;color:#94a3b8;font-size:13px;">Loading TSOC contributor ledger...</div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script src="api-client.js"></script>
@@ -397,8 +506,192 @@
             }
         }
 
+        let tsocAdminContributorsCache = [];
+
+        function tsocEsc(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function onTsocUserSelectChange() {
+            const sel = document.getElementById('tsocAwardUserId');
+            const nameInput = document.getElementById('tsocAwardName');
+            if (!sel || !nameInput) return;
+            const opt = sel.options[sel.selectedIndex];
+            if (sel.value && opt && opt.dataset.name) {
+                nameInput.value = opt.dataset.name;
+            }
+        }
+
+        function updateTsocAwardPreview() {
+            const type = document.getElementById('tsocAwardType')?.value || 'hour';
+            const qty = Math.max(0, Number(document.getElementById('tsocAwardQty')?.value || 0));
+            const previewEl = document.getElementById('tsocAwardPreview');
+            const rates = { hour: 1000, small_task: 5000, big_project: 20000 };
+            const pts = Math.round(qty * (rates[type] || 1000));
+            const inr = Math.round((pts / 1000) * 10 * 100) / 100;
+            if (previewEl) {
+                previewEl.textContent = `+${pts.toLocaleString('en-IN')} Points (Secret ₹ Value: ₹${inr.toLocaleString('en-IN')})`;
+            }
+        }
+
+        function updateTsocRedeemPreview() {
+            const pts = Math.max(0, Number(document.getElementById('tsocRedeemPoints')?.value || 0));
+            const key = document.getElementById('tsocRedeemKey')?.value || '';
+            const previewEl = document.getElementById('tsocRedeemPreview');
+            const selected = tsocAdminContributorsCache.find(c => c.contributorKey === key);
+            const inr = Math.round((pts / 1000) * 10 * 100) / 100;
+            if (!previewEl) return;
+
+            if (selected) {
+                previewEl.textContent = `Payout: ₹${inr.toLocaleString('en-IN')} | Available: ${selected.availablePoints.toLocaleString('en-IN')} Pts (₹${selected.availableInr}) | Month Cap Left: ${selected.remainingMonthlyPointsCap.toLocaleString('en-IN')} Pts (₹${selected.remainingMonthlyInrCap})`;
+            } else {
+                previewEl.textContent = `Payout: ₹${inr.toLocaleString('en-IN')}`;
+            }
+        }
+
+        function showTsocBoxAlert(elId, message, isError) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.style.display = 'block';
+            el.style.background = isError ? '#fef2f2' : '#ecfdf5';
+            el.style.color = isError ? '#b91c1c' : '#047857';
+            el.textContent = message;
+        }
+
+        async function loadTsocAdminSummary() {
+            const ledgerEl = document.getElementById('tsocAdminLedger');
+            try {
+                const res = await fetch('/api/admin/tsoc/summary', { credentials: 'include' });
+                if (res.status === 401 || res.status === 403) {
+                    if (ledgerEl) {
+                        ledgerEl.innerHTML = '<div style="padding:18px;text-align:center;color:#94a3b8;font-size:13px;">Admin sign-in required to view TSOC Points &amp; ₹ cash conversion ledger.</div>';
+                    }
+                    return;
+                }
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.error || 'Failed to load TSOC summary');
+
+                tsocAdminContributorsCache = Array.isArray(data.contributors) ? data.contributors : [];
+                document.getElementById('tsocAdminContributors').textContent = String(data.totals?.contributorsCount || 0);
+                document.getElementById('tsocAdminPoolValue').textContent = `${Number(data.totals?.totalPointsPool || 0).toLocaleString('en-IN')} Pts (₹${Number(data.totals?.totalPoolInrValue || 0).toLocaleString('en-IN')})`;
+                document.getElementById('tsocAdminMonthRedeemed').textContent = `₹${Number(data.totals?.totalRedeemedThisMonthInr || 0).toLocaleString('en-IN')} (${Number(data.totals?.totalRedeemedThisMonthPoints || 0).toLocaleString('en-IN')} Pts)`;
+
+                const userSel = document.getElementById('tsocAwardUserId');
+                if (userSel && Array.isArray(data.registeredUsers)) {
+                    const prev = userSel.value;
+                    userSel.innerHTML = '<option value="">-- Optional: Select registered student or type name below --</option>' +
+                        data.registeredUsers.map(u => `<option value="${tsocEsc(u.id)}" data-name="${tsocEsc(u.name)}">${tsocEsc(u.name)} (${tsocEsc(u.email)})</option>`).join('');
+                    if (prev) userSel.value = prev;
+                }
+
+                const redeemSel = document.getElementById('tsocRedeemKey');
+                if (redeemSel) {
+                    const prevKey = redeemSel.value;
+                    if (tsocAdminContributorsCache.length === 0) {
+                        redeemSel.innerHTML = '<option value="">No contributors yet</option>';
+                    } else {
+                        redeemSel.innerHTML = tsocAdminContributorsCache.map(c =>
+                            `<option value="${tsocEsc(c.contributorKey)}">#${c.rank} ${tsocEsc(c.name)} — Avail: ${c.availablePoints.toLocaleString('en-IN')} Pts (₹${c.availableInr}) | Cap Left: ₹${c.remainingMonthlyInrCap}</option>`
+                        ).join('');
+                        if (prevKey) redeemSel.value = prevKey;
+                    }
+                    updateTsocRedeemPreview();
+                }
+
+                if (ledgerEl) {
+                    if (tsocAdminContributorsCache.length === 0) {
+                        ledgerEl.innerHTML = '<div style="padding:18px;text-align:center;color:#94a3b8;font-size:13px;">No TSOC contributions logged yet.</div>';
+                    } else {
+                        ledgerEl.innerHTML = tsocAdminContributorsCache.map(c => `
+                            <div class="course-row">
+                                <div>
+                                    <div style="font-weight:700;font-size:14px;">#${c.rank} ${tsocEsc(c.name)}</div>
+                                    <div style="font-size:12px;color:#64748b;">
+                                        Hours: <strong>${c.totalHours} hrs</strong> &bull;
+                                        Total Earned: <strong>${c.totalPoints.toLocaleString('en-IN')} Pts (₹${c.earnedInrValue})</strong> &bull;
+                                        This Month Redeemed: <strong>₹${c.monthlyRedeemedInr} / ₹500</strong>
+                                    </div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                    <span class="badge free">Avail: ${c.availablePoints.toLocaleString('en-IN')} Pts (₹${c.availableInr})</span>
+                                    <span class="badge paid">Cap Left: ₹${c.remainingMonthlyInrCap}</span>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (err) {
+                if (ledgerEl) {
+                    ledgerEl.innerHTML = `<div style="padding:18px;text-align:center;color:#ef4444;font-size:13px;">${tsocEsc(err.message)}</div>`;
+                }
+            }
+        }
+
+        async function awardTsocPoints() {
+            const userId = document.getElementById('tsocAwardUserId')?.value || '';
+            const name = document.getElementById('tsocAwardName')?.value.trim() || '';
+            const type = document.getElementById('tsocAwardType')?.value || 'hour';
+            const quantity = Number(document.getElementById('tsocAwardQty')?.value || 0);
+            const hours = Number(document.getElementById('tsocAwardHours')?.value || 0);
+            const note = document.getElementById('tsocAwardNote')?.value.trim() || '';
+
+            try {
+                const csrf = await TechIndroAuth.ensureCsrfToken();
+                const res = await fetch('/api/admin/tsoc/award', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(csrf ? { 'X-CSRF-Token': csrf } : {})
+                    },
+                    body: JSON.stringify({ userId: userId || undefined, name, type, quantity, hours, note })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.error || 'Failed to award points');
+
+                showTsocBoxAlert('tsocAdminAlert', data.message || 'TSOC points awarded!', false);
+                document.getElementById('tsocAwardNote').value = '';
+                await loadTsocAdminSummary();
+            } catch (err) {
+                showTsocBoxAlert('tsocAdminAlert', err.message, true);
+            }
+        }
+
+        async function redeemTsocPoints() {
+            const contributorKey = document.getElementById('tsocRedeemKey')?.value || '';
+            const points = Number(document.getElementById('tsocRedeemPoints')?.value || 0);
+            const note = document.getElementById('tsocRedeemNote')?.value.trim() || '';
+
+            try {
+                const csrf = await TechIndroAuth.ensureCsrfToken();
+                const res = await fetch('/api/admin/tsoc/redeem', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(csrf ? { 'X-CSRF-Token': csrf } : {})
+                    },
+                    body: JSON.stringify({ contributorKey, points, note })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.error || 'Redemption failed');
+
+                showTsocBoxAlert('tsocRedeemAlert', data.message || 'Cash redemption recorded!', false);
+                document.getElementById('tsocRedeemNote').value = '';
+                await loadTsocAdminSummary();
+            } catch (err) {
+                showTsocBoxAlert('tsocRedeemAlert', err.message, true);
+            }
+        }
+
         loadCourses();
         loadBackupStatus();
+        loadTsocAdminSummary();
+        updateTsocAwardPreview();
     </script>
 </body>
 </html>

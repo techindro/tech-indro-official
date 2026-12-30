@@ -509,10 +509,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const s = document.createElement('style');
         s.id = 'ti-global-dark-css';
         s.textContent = `
-            html[data-theme="dark"], html[data-theme="dark"] body { background: #111827 !important; color: #f8fafc !important; }
-            html[data-theme="dark"] header { background: #182234 !important; border-color: #273449 !important; }
-            html[data-theme="dark"] .hero, html[data-theme="dark"] .trust-section, html[data-theme="dark"] .cta-section, html[data-theme="dark"] main > section:not(:has(.certificate-container)):not(:has(#certificateCard)) { background: #111827 !important; color: #f8fafc !important; border-color: #273449 !important; }
-            html[data-theme="dark"] .adv-batch-card, html[data-theme="dark"] .adv-path-card, html[data-theme="dark"] .feature-card, html[data-theme="dark"] .benefit-card, html[data-theme="dark"] .project-card, html[data-theme="dark"] .techlingo-card, html[data-theme="dark"] section:has(blockquote) > div { background: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+            html[data-theme="dark"], html[data-theme="dark"] body { background: #0f172a !important; color: #FFFFFF !important; }
+            html[data-theme="dark"] header { background: #0f172a !important; border-color: #334155 !important; }
+            html[data-theme="dark"] .hero, html[data-theme="dark"] .trust-section, html[data-theme="dark"] .cta-section, html[data-theme="dark"] main > section:not(:has(.certificate-container)):not(:has(#certificateCard)) { background: #0f172a !important; color: #FFFFFF !important; border-color: #334155 !important; }
+            html[data-theme="dark"] .adv-batch-card, html[data-theme="dark"] .adv-path-card, html[data-theme="dark"] .feature-card, html[data-theme="dark"] .benefit-card, html[data-theme="dark"] .project-card, html[data-theme="dark"] .techlingo-card, html[data-theme="dark"] section:has(blockquote) > div { background: #1e293b !important; color: #FFFFFF !important; border-color: #334155 !important; }
             html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] h4, html[data-theme="dark"] blockquote, html[data-theme="dark"] .hero-stat-number, html[data-theme="dark"] nav a, html[data-theme="dark"] .logo, html[data-theme="dark"] .logo span, html[data-theme="dark"] .logo-text { color: #f8fafc !important; }
             html[data-theme="dark"] p, html[data-theme="dark"] .hero-subtitle { color: #cbd5e1 !important; }
             html[data-theme="dark"] [style*="color: #0f172a"], html[data-theme="dark"] [style*="color: #1A1A1A"], html[data-theme="dark"] [style*="color: #1e293b"] { color: #f8fafc !important; }

@@ -45,24 +45,26 @@
 }
 
 [data-theme="dark"] {
-    --bg: #090d16;
-    --surface: #101728;
-    --surface-glass: rgba(16, 23, 40, 0.95);
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --border: #1e293b;
-    --card-bg: #101728;
-    --card-border: #1e293b;
-    --input-bg: #0b0f19;
-    --input-border: #28354f;
+    --primary: #FF8C00;
+    --primary-hover: #E07B00;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-glass: rgba(15, 23, 42, 0.95);
+    --text-main: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.8);
+    --border: #334155;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --input-bg: #0f172a;
+    --input-border: #334155;
     --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
     --shadow-lg: 0 10px 25px -3px rgb(0 0 0 / 0.5);
 }
 
 [data-theme="dark"] header {
-    background: rgba(16, 23, 40, 0.92) !important;
-    border-bottom: 1px solid #1e293b !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-bottom: 1px solid #334155 !important;
 }
 
 [data-theme="dark"] .logo-text .brand-name,
@@ -72,12 +74,12 @@
 
 [data-theme="dark"] .nav-link,
 [data-theme="dark"] .nav-links a {
-    color: #cbd5e1 !important;
+    color: #FFFFFF !important;
 }
 
 [data-theme="dark"] .nav-link:hover,
 [data-theme="dark"] .nav-links a:hover {
-    color: #ff6b35 !important;
+    color: #FF8C00 !important;
 }
 
 [data-theme="dark"] .channel-card,
@@ -85,8 +87,8 @@
 [data-theme="dark"] .action-banner,
 [data-theme="dark"] .edit-card,
 [data-theme="dark"] .faq-item {
-    background: #101728 !important;
-    border-color: #1e293b !important;
+    background: #1e293b !important;
+    border-color: #334155 !important;
 }
 
 [data-theme="dark"] .channel-title,
@@ -95,24 +97,24 @@
 [data-theme="dark"] .faq-group-title,
 [data-theme="dark"] .hero-title,
 [data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3 {
-    color: #f8fafc !important;
+    color: #FFFFFF !important;
 }
 
 [data-theme="dark"] .form-input,
 [data-theme="dark"] .form-textarea {
-    background: #090d16 !important;
-    border-color: #28354f !important;
+    background: #0f172a !important;
+    border-color: #334155 !important;
     color: #ffffff !important;
 }
 
 [data-theme="dark"] footer {
-    background: #070a12 !important;
-    border-top: 1px solid #1e293b !important;
+    background: #1e293b !important;
+    border-top: 1px solid #334155 !important;
 }
 
 [data-theme="dark"] footer p,
 [data-theme="dark"] footer a {
-    color: #94a3b8 !important;
+    color: rgba(255, 255, 255, 0.85) !important;
 }
 
 * {
@@ -1379,8 +1381,8 @@ footer {
 
 [data-theme="dark"] .hamburger-btn:hover,
 [data-theme="dark"] .hamburger:hover {
-    background: #2d3748;
-    border-color: #ff6b35;
+    background: #283548;
+    border-color: #FF8C00;
 }
 
 .hamburger-btn .bar,
@@ -1485,7 +1487,7 @@ footer {
 
 [data-theme="dark"] .drawer-header {
     background: #0f172a;
-    border-bottom-color: #1e293b;
+    border-bottom-color: #334155;
 }
 
 .drawer-brand {
@@ -1601,7 +1603,7 @@ footer {
 
 [data-theme="dark"] .drawer-card:hover {
     background: #283548;
-    border-color: #ff6b35;
+    border-color: #FF8C00;
 }
 
 .drawer-card-icon {
@@ -1701,7 +1703,7 @@ footer {
 
 [data-theme="dark"] .drawer-links-list li a:hover {
     background: #1e293b;
-    color: #ff6b35;
+    color: #FF8C00;
 }
 
 .drawer-icon-box {
@@ -1832,7 +1834,7 @@ footer {
 [data-theme="dark"] .drawer-contact-btn.tel-btn {
     background: #1e293b;
     color: #ffedd5;
-    border-color: #475569;
+    border-color: #334155;
 }
 
 .drawer-contact-btn.wa-btn {
@@ -1854,7 +1856,7 @@ footer {
 
 [data-theme="dark"] .drawer-footer {
     background: #0f172a;
-    border-top-color: #1e293b;
+    border-top-color: #334155;
 }
 
 .drawer-login-btn {
@@ -2159,8 +2161,9 @@ footer {
 }
 /* Footer Styles */
 footer {
-    background-color: #0f172a;
-    color: #e2e8f0;
+    background-color: #1e293b;
+    color: #FFFFFF;
+    border-top: 1px solid #334155;
     padding: 60px 0 20px;
 }
 .footer-grid {
@@ -2271,7 +2274,7 @@ footer {
 }
 [data-theme="dark"] .chat-widget-pill {
     background: #1e293b;
-    color: #f8fafc;
+    color: #FFFFFF;
     border-color: #334155;
     box-shadow: 0 4px 18px rgba(0,0,0,0.35);
 }

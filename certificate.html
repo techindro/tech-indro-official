@@ -1374,9 +1374,9 @@
     }
   }
 </style>
-    <meta name="google-adsense-account" content="ca-pub-6121285852628882">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6121285852628882" crossorigin="anonymous"></script>
     <meta name="description" content="Verify Tech Indro skill certificates with instant credential ID lookup and employer verification.">
+    <link rel="stylesheet" href="assets/css/ti-theme-sync.css?v=20261228">
+    <script src="theme-notifications.js"></script>
 </head>
 <body>
 
@@ -1565,7 +1565,7 @@
 
                                 <!-- 3. Recipient Name (Manually Editable) -->
                                 <div class="cert-student-wrapper">
-                                    <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">Rahul Sharma</div>
+                                    <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">Satyam Suryavanshi</div>
                                     <button type="button" class="name-inline-edit-btn no-cert-export" id="btnEditNameInline" onclick="focusStudentName()" title="Click to edit your name">
                                         <i data-lucide="edit-3" style="width: 12px; height: 12px;"></i> Edit Name
                                     </button>
@@ -1760,7 +1760,7 @@
             <table class="verify-info-table">
                 <tr>
                     <td>Recipient Name:</td>
-                    <td id="modalStudentName">Rahul Sharma</td>
+                    <td id="modalStudentName">Satyam Suryavanshi</td>
                 </tr>
                 <tr>
                     <td>Program / Course:</td>
@@ -2013,7 +2013,7 @@
 
         // Dynamic Deterministic Certificate ID Generator
         function computeCertId(name, course) {
-            const seed = (name || 'Rahul Sharma').trim().toLowerCase() + '::' + (course || 'Tech Indro').trim().toLowerCase();
+            const seed = (name || 'Satyam Suryavanshi').trim().toLowerCase() + '::' + (course || 'Tech Indro').trim().toLowerCase();
             let hash = 2166136261;
             for (let i = 0; i < seed.length; i++) {
                 hash ^= seed.charCodeAt(i);
@@ -2024,7 +2024,7 @@
         }
 
         // 2. Default & Saved Values
-        let defaultProfileName = "Rahul Sharma";
+        let defaultProfileName = "Satyam Suryavanshi";
         try {
             const userObj = JSON.parse(localStorage.getItem('techIndroUser'));
             if (userObj && userObj.name) defaultProfileName = userObj.name;

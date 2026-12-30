@@ -34,13 +34,18 @@ bower_components/
 *.min.css
 build/
 
-# System Files
+# System & Deployment
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 .vercel
-backups//
+backups/
+backups/*.json
+backups/*.sql
 .env*
+!.env.example
+playwright-report/
+test-results/
 
 # Python
 __pycache__/
@@ -48,5 +53,3 @@ __pycache__/
 *$py.class
 venv/
 .env/
-.vercel
-backups/
