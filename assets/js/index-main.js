@@ -432,7 +432,7 @@ if (window.lucide) window.lucide.createIcons();
                     });
                 });
 
-                if (typeof window.Matter === 'undefined') {
+                function applyStaticPillFallback() {
                     dropTray.style.height = 'auto';
                     dropTray.style.marginBottom = '0';
                     dropTray.style.display = 'flex';
@@ -443,7 +443,9 @@ if (window.lucide) window.lucide.createIcons();
                         p.style.transform = 'none';
                         p.style.cursor = 'pointer';
                     });
-                } else {
+                }
+
+                function bootMatterDrop() {
                     var M = window.Matter;
                     var engine = null;
                     var walls = [];
@@ -458,7 +460,7 @@ if (window.lucide) window.lucide.createIcons();
                     function stepPhysics(now) {
                         rafId = requestAnimationFrame(stepPhysics);
                         if (!engine) return;
-                        var dt = Math.min(now - lastFrameTime, 33);
+                        var dt = Math.max(4, Math.min(now - lastFrameTime, 33));
                         lastFrameTime = now;
                         M.Engine.update(engine, dt);
                         for (var k = 0; k < pillBodies.length; k++) {
@@ -492,11 +494,11 @@ if (window.lucide) window.lucide.createIcons();
                     function spawnVizuaraDrop() {
                         clearDropTimers();
                         var w = dropTray.clientWidth || 480;
-                        var h = dropTray.clientHeight || 380;
+                        var h = dropTray.clientHeight || 390;
 
                         if (!engine) {
                             engine = M.Engine.create();
-                            engine.gravity.y = 0.72;
+                            engine.gravity.y = 0.75;
                             trayW = w;
                             trayH = h;
                             walls = [
@@ -552,7 +554,7 @@ if (window.lucide) window.lucide.createIcons();
                                         restitution: 0.6,
                                         friction: 0.08,
                                         frictionAir: 0.014,
-                                        angle: (Math.random() - 0.5) * 0.45
+                                        angle: (Math.random() - 0.5) * 0.52
                                     }
                                 );
                                 pillBodies.push({ el: el, body: body });
@@ -577,7 +579,7 @@ if (window.lucide) window.lucide.createIcons();
                                     resetVizuaraDrop();
                                 }
                             });
-                        }, { threshold: 0.15 });
+                        }, { threshold: 0.05 });
                         dropObs.observe(dropTray);
                     } else {
                         spawnVizuaraDrop();
@@ -606,6 +608,20 @@ if (window.lucide) window.lucide.createIcons();
                         });
                         ro.observe(dropTray);
                     }
+                }
+
+                if (typeof window.Matter !== 'undefined') {
+                    bootMatterDrop();
+                } else {
+                    // Self-heal via whitelisted CDN if local matter.min.js ever fails to load
+                    var fallbackScript = document.createElement('script');
+                    fallbackScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js';
+                    fallbackScript.onload = function() {
+                        if (typeof window.Matter !== 'undefined') bootMatterDrop();
+                        else applyStaticPillFallback();
+                    };
+                    fallbackScript.onerror = applyStaticPillFallback;
+                    document.head.appendChild(fallbackScript);
                 }
             }
         })();

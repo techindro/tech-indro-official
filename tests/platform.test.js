@@ -34,8 +34,12 @@ test('vercel.json, sitemap.xml, and disclaimer.html are valid and mutually consi
     assert.ok(fs.existsSync(path.join(ROOT, 'disclaimer.html')));
 });
 
-test('.gitignore excludes secrets and local backup dumps', () => {
+test('.gitignore excludes secrets and local backup dumps while tracking Matter.js asset', () => {
     const gi = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
     assert.match(gi, /\.env\*/);
     assert.match(gi, /backups\//);
+    assert.match(gi, /!assets\/matter\.min\.js/);
+    assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'matter.min.js')), 'assets/matter.min.js must exist for Course Library physics');
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    assert.match(html, /assets\/matter\.min\.js/);
 });
