@@ -22,7 +22,7 @@
   "license": "ISC",
   "type": "commonjs",
   "engines": {
-    "node": ">=18.0.0"
+    "node": "22.x"
   },
   "bugs": {
     "url": "https://github.com/techindro/tech-indro-website/issues"

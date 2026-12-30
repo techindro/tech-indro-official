@@ -432,8 +432,7 @@ if (window.lucide) window.lucide.createIcons();
                     });
                 });
 
-                var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                if (reducedMotion || typeof window.Matter === 'undefined') {
+                if (typeof window.Matter === 'undefined') {
                     dropTray.style.height = 'auto';
                     dropTray.style.marginBottom = '0';
                     dropTray.style.display = 'flex';
@@ -475,6 +474,21 @@ if (window.lucide) window.lucide.createIcons();
                         dropTimers = [];
                     }
 
+                    function resetVizuaraDrop() {
+                        clearDropTimers();
+                        spawned = false;
+                        cancelAnimationFrame(rafId);
+                        if (engine && pillBodies.length) {
+                            pillBodies.forEach(function(item) {
+                                M.Composite.remove(engine.world, item.body);
+                            });
+                            pillBodies = [];
+                        }
+                        dropPills.forEach(function(p) {
+                            p.style.transform = 'translate(-9999px, -9999px)';
+                        });
+                    }
+
                     function spawnVizuaraDrop() {
                         clearDropTimers();
                         var w = dropTray.clientWidth || 480;
@@ -482,7 +496,7 @@ if (window.lucide) window.lucide.createIcons();
 
                         if (!engine) {
                             engine = M.Engine.create();
-                            engine.gravity.y = 0.7;
+                            engine.gravity.y = 0.72;
                             trayW = w;
                             trayH = h;
                             walls = [
@@ -518,7 +532,7 @@ if (window.lucide) window.lucide.createIcons();
                         cancelAnimationFrame(rafId);
                         rafId = requestAnimationFrame(stepPhysics);
 
-                        // Drop pills one-by-one every 100ms from top into balanced 2-column zones
+                        // Drop pills one-by-one from top (95ms stagger) into balanced 2-column zones
                         dropPills.forEach(function(el, idx) {
                             var tid = setTimeout(function() {
                                 if (!engine || !spawned) return;
@@ -530,30 +544,28 @@ if (window.lucide) window.lucide.createIcons();
                                 var clampedX = Math.min(curW - bw / 2 - 10, Math.max(bw / 2 + 10, startX));
                                 var body = M.Bodies.rectangle(
                                     clampedX,
-                                    -bh / 2 - 16 - 18 * Math.random(),
+                                    -bh / 2 - 2 - 10 * Math.random(),
                                     bw,
                                     bh,
                                     {
                                         chamfer: { radius: bh / 2 },
-                                        restitution: 0.55,
+                                        restitution: 0.6,
                                         friction: 0.08,
-                                        frictionAir: 0.015,
-                                        angle: (Math.random() - 0.5) * 0.5
+                                        frictionAir: 0.014,
+                                        angle: (Math.random() - 0.5) * 0.45
                                     }
                                 );
                                 pillBodies.push({ el: el, body: body });
                                 M.Composite.add(engine.world, body);
-                            }, idx * 100);
+                            }, idx * 95);
                             dropTimers.push(tid);
                         });
                     }
 
                     if ('IntersectionObserver' in window) {
-                        var isTrayVisible = false;
                         var dropObs = new IntersectionObserver(function(entries) {
                             entries.forEach(function(entry) {
                                 if (entry.isIntersecting) {
-                                    isTrayVisible = true;
                                     if (!spawned) {
                                         spawnVizuaraDrop();
                                     } else {
@@ -561,9 +573,8 @@ if (window.lucide) window.lucide.createIcons();
                                         cancelAnimationFrame(rafId);
                                         rafId = requestAnimationFrame(stepPhysics);
                                     }
-                                } else if (isTrayVisible) {
-                                    isTrayVisible = false;
-                                    cancelAnimationFrame(rafId);
+                                } else if (spawned) {
+                                    resetVizuaraDrop();
                                 }
                             });
                         }, { threshold: 0.15 });

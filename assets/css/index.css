@@ -2012,10 +2012,10 @@
             gap: 18px;
         }
 
-        /* 24x7 AI Doubt Resolution Banner (Brand Orange + Dark Mode Harmonized) */
+        /* 24x7 AI Doubt Resolution Banner (Harmonized Lavender Light + Dark Mode Teal) */
         .adv-doubt-banner {
-            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 48%, #FFFFFF 100%);
-            border: 1px solid rgba(255, 102, 0, 0.16);
+            background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 52%, #FFFFFF 100%);
+            border: 1px solid #E0E7FF;
             border-radius: 28px;
             padding: 48px 52px;
             position: relative;
@@ -2024,7 +2024,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 36px;
-            box-shadow: 0 20px 40px rgba(255, 102, 0, 0.08);
+            box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.08);
         }
         [data-theme="dark"] .adv-doubt-banner {
             background: linear-gradient(135deg, #122E35 0%, #0A1F24 100%);
@@ -2053,15 +2053,15 @@
             display: inline-block;
             padding: 7px 18px;
             background: #ffffff;
-            color: #FF8C00;
+            color: #4F46E5;
             font-weight: 800;
             border-radius: 30px;
             margin-bottom: 18px;
             font-size: 0.78rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
-            border: 1px solid rgba(255, 140, 0, 0.22);
-            box-shadow: 0 4px 14px rgba(255, 140, 0, 0.12);
+            border: 1px solid #E0E7FF;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
         }
         [data-theme="dark"] .adv-doubt-badge {
             background: rgba(255, 140, 0, 0.18);
@@ -2156,7 +2156,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 20px 45px rgba(255, 140, 0, 0.16);
+            box-shadow: 0 20px 45px rgba(79, 70, 229, 0.14);
             position: relative;
             z-index: 1;
         }
@@ -2170,7 +2170,7 @@
             position: absolute;
             top: -10px; left: -10px; right: -10px; bottom: -10px;
             border-radius: 50%;
-            border: 2px dashed rgba(255, 102, 0, 0.35);
+            border: 2px dashed rgba(99, 102, 241, 0.28);
             animation: tiOrbitSpin 20s linear infinite;
         }
         @media (max-width: 900px) {
@@ -2475,21 +2475,6 @@
                 padding: 7px 12px;
                 font-size: 0.76rem;
                 gap: 6px;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .ti-lib-right {
-                height: auto;
-                margin-bottom: 0;
-                display: flex;
-                flex-wrap: wrap;
-                align-content: center;
-                justify-content: center;
-                gap: 10px;
-            }
-            .ti-lib-topic-pill {
-                position: static;
-                transform: none !important;
             }
         }
 

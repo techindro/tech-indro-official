@@ -244,11 +244,11 @@ app.use((req, res, next) => {
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
     res.setHeader('Content-Security-Policy',
         "default-src 'self'; " +
-        `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdnjs.cloudflare.com https://checkout.razorpay.com https://cdn.jsdelivr.net https://challenges.cloudflare.com ${posthogCspSource}; ` +
+        `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdnjs.cloudflare.com https://checkout.razorpay.com https://cdn.jsdelivr.net https://challenges.cloudflare.com https://us-assets.i.posthog.com ${posthogCspSource}; ` +
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; " +
         "font-src 'self' https://fonts.gstatic.com data:; " +
         "img-src 'self' data: https: blob:; " +
-        `connect-src 'self' https://api.razorpay.com https://api.groq.com https://api.sarvam.ai https://generativelanguage.googleapis.com https://kroki.io https://ce.judge0.com https://openlibrary.org https://api.openalex.org https://challenges.cloudflare.com ws: wss: ${posthogCspSource}; ` +
+        `connect-src 'self' https://api.razorpay.com https://api.groq.com https://api.sarvam.ai https://generativelanguage.googleapis.com https://kroki.io https://ce.judge0.com https://openlibrary.org https://api.openalex.org https://challenges.cloudflare.com https://us-assets.i.posthog.com ws: wss: ${posthogCspSource}; ` +
         "worker-src 'self' blob:; " +
         "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://techindro.substack.com https://substack.com https://*.substack.com; " +
         "object-src 'none'; " +
