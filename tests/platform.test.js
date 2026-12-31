@@ -51,3 +51,14 @@ test('dashboard.html loads api-client.js and OAuth callback persists users via d
     assert.match(serverSrc, /res\.cookie\('techIndroOAuthPending', '1'/);
     assert.match(serverSrc, /res\.redirect\('\/dashboard\.html\?oauth=success'\)/);
 });
+
+test('certificates use [ Enter Your Name ] placeholder and Tech Indro Academic Board ethical signatory', () => {
+    for (const rel of ['certificate.html', 'dashboard.html', 'programs.html', 'server.js']) {
+        const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+        assert.equal(/Satyam (Suryavanshi|Yaduvanshi|Raghuvanshi)/i.test(src), false, `${rel} must not contain old sample student name`);
+        assert.equal(/Sangharsh\s+Singh/i.test(src), false, `${rel} must not contain Sangharsh Singh`);
+        assert.match(src, /\[ Enter Your Name \]/);
+        assert.match(src, /Tech Indro Academic Board/);
+        assert.match(src, /Academic Integrity (&amp;|&) Ethics/);
+    }
+});

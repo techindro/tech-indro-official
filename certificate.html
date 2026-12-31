@@ -1565,7 +1565,7 @@
 
                                 <!-- 3. Recipient Name (Manually Editable) -->
                                 <div class="cert-student-wrapper">
-                                    <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">Satyam Suryavanshi</div>
+                                    <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">[ Enter Your Name ]</div>
                                     <button type="button" class="name-inline-edit-btn no-cert-export" id="btnEditNameInline" onclick="focusStudentName()" title="Click to edit your name">
                                         <i data-lucide="edit-3" style="width: 12px; height: 12px;"></i> Edit Name
                                     </button>
@@ -1655,12 +1655,12 @@
                                         <div class="cert-signer-org">Tech Indro</div>
                                     </div>
 
-                                    <!-- Right Signatory: Dean of Academics -->
+                                    <!-- Right Signatory: Academic Integrity & Ethics Board -->
                                     <div class="cert-sig-col">
-                                        <div class="cert-handwritten-sig">Sangharsh Singh</div>
+                                        <div class="cert-handwritten-sig">Academic Board</div>
                                         <div class="cert-dotted-divider"></div>
-                                        <div class="cert-signer-name">Sangharsh Singh</div>
-                                        <div class="cert-signer-role">Dean of Academics</div>
+                                        <div class="cert-signer-name">Tech Indro Academic Board</div>
+                                        <div class="cert-signer-role">Academic Integrity & Ethics</div>
                                         <div class="cert-signer-org">Tech Indro</div>
                                     </div>
                                 </div>
@@ -1760,7 +1760,7 @@
             <table class="verify-info-table">
                 <tr>
                     <td>Recipient Name:</td>
-                    <td id="modalStudentName">Satyam Suryavanshi</td>
+                    <td id="modalStudentName">[ Enter Your Name ]</td>
                 </tr>
                 <tr>
                     <td>Program / Course:</td>
@@ -1780,7 +1780,7 @@
                 </tr>
                 <tr>
                     <td>Signatures:</td>
-                    <td>Shubham Patel (CEO) & Sangharsh Singh (Dean)</td>
+                    <td>Shubham Patel (Founder) &amp; Tech Indro Academic Board</td>
                 </tr>
                 <tr>
                     <td>Ledger Hash:</td>
@@ -2013,7 +2013,7 @@
 
         // Dynamic Deterministic Certificate ID Generator
         function computeCertId(name, course) {
-            const seed = (name || 'Satyam Suryavanshi').trim().toLowerCase() + '::' + (course || 'Tech Indro').trim().toLowerCase();
+            const seed = (name || '[ Enter Your Name ]').trim().toLowerCase() + '::' + (course || 'Tech Indro').trim().toLowerCase();
             let hash = 2166136261;
             for (let i = 0; i < seed.length; i++) {
                 hash ^= seed.charCodeAt(i);
@@ -2024,7 +2024,7 @@
         }
 
         // 2. Default & Saved Values
-        let defaultProfileName = "Satyam Suryavanshi";
+        let defaultProfileName = "[ Enter Your Name ]";
         try {
             const userObj = JSON.parse(localStorage.getItem('techIndroUser'));
             if (userObj && userObj.name) defaultProfileName = userObj.name;
@@ -2117,7 +2117,7 @@
 
         // Initialize DOM values
         if (studentEl) studentEl.innerText = paramStudent;
-        if (inputNameEl) inputNameEl.value = paramStudent;
+        if (inputNameEl) inputNameEl.value = (paramStudent === '[ Enter Your Name ]') ? '' : paramStudent;
 
         if (courseEl) courseEl.innerText = paramCourse;
         if (courseSelectEl) {
@@ -2183,11 +2183,12 @@
         // 4. Live Update Functions
         function updateStudentName(newName, source) {
             const trimmed = (newName || '').trim();
-            const displayName = trimmed || defaultProfileName;
+            const isPlaceholder = !trimmed || trimmed === '[ Enter Your Name ]';
+            const displayName = isPlaceholder ? '[ Enter Your Name ]' : trimmed;
             paramStudent = displayName;
 
             try {
-                if (trimmed) localStorage.setItem('techIndroCertName', trimmed);
+                if (!isPlaceholder) localStorage.setItem('techIndroCertName', trimmed);
                 else localStorage.removeItem('techIndroCertName');
             } catch(e) {}
 
@@ -2202,10 +2203,10 @@
             }
 
             if (source !== 'editable' && studentEl) studentEl.innerText = displayName;
-            if (source !== 'input' && inputNameEl) inputNameEl.value = displayName;
+            if (source !== 'input' && inputNameEl) inputNameEl.value = isPlaceholder ? '' : displayName;
 
             updateQrCode();
-            showSyncBadge(trimmed ? '✓ Name & QR Synced' : 'Live Synced');
+            showSyncBadge(!isPlaceholder ? '✓ Name & QR Synced' : 'Live Synced');
         }
 
         function updateCourseTitle(newTitle, source) {
@@ -2305,6 +2306,15 @@
             inputNameEl.addEventListener('input', (e) => updateStudentName(e.target.value, 'input'));
         }
         if (studentEl) {
+            studentEl.addEventListener('focus', () => {
+                if (studentEl.innerText.trim() === '[ Enter Your Name ]') {
+                    const sel = window.getSelection();
+                    const range = document.createRange();
+                    range.selectNodeContents(studentEl);
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                }
+            });
             studentEl.addEventListener('input', () => updateStudentName(studentEl.innerText, 'editable'));
             studentEl.addEventListener('blur', () => updateStudentName(studentEl.innerText, 'editable'));
             studentEl.addEventListener('keydown', (e) => {
@@ -2668,7 +2678,7 @@
                         `Architected end-to-end algorithmic pipelines and data structures, reducing latency by 35% across benchmark simulation tests.`,
                         `Collaborated on industry-grade capstone projects adhering to CI/CD pipelines, code security audits, and real-time telemetry.`
                     ],
-                    linkedInPost: `Proud to announce that I have successfully completed the "${paramCourse}" with Tech Indro — India's 1st AI-Powered Learning Platform!\n\nDuring this rigorous journey, my projects were evaluated by Tech Indro's Shikshak AI Engine with a verified AI Skill Score of 98.4%.\n\nSpecial thanks to Shubham Patel, Sangharsh Singh, and the mentors at Tech Indro for the transformative curriculum.\n\nVerified Credential: ${paramCertId}\n\n#TechIndro #ArtificialIntelligence #Engineering #Placements2026 #CareerGrowth #TechIndroAlumni`,
+                    linkedInPost: `Proud to announce that I have successfully completed the "${paramCourse}" with Tech Indro — India's 1st AI-Powered Learning Platform!\n\nDuring this rigorous journey, my projects were evaluated by Tech Indro's Shikshak AI Engine with a verified AI Skill Score of 98.4%.\n\nSpecial thanks to Shubham Patel, the Tech Indro Academic Board, and the mentors at Tech Indro for the transformative curriculum.\n\nVerified Credential: ${paramCertId}\n\n#TechIndro #ArtificialIntelligence #Engineering #Placements2026 #CareerGrowth #TechIndroAlumni`,
                     elevatorPitch: `I am ${paramStudent}, a certified graduate from Tech Indro's ${paramCourse} with an AI-audited 98.4% technical score. I specialize in building robust, production-ready systems and applying modern AI tools to solve high-impact engineering challenges.`
                 };
                 cachedCareerData = fallbackData;

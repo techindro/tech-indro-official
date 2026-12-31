@@ -4574,7 +4574,7 @@ Output ONLY raw valid JSON, without code block wrapping.`;
             `Architected end-to-end algorithmic pipelines and data structures, reducing latency by 35% across benchmark simulation tests.`,
             `Collaborated on industry-grade capstone projects adhering to CI/CD pipelines, code security audits, and real-time telemetry.`
         ],
-        linkedInPost: `🚀 Proud to announce that I have successfully completed the "${course}" with Tech Indro — India's 1st AI-Powered Learning Platform! 🇮🇳✨\n\nDuring this rigorous journey, my projects were evaluated by Tech Indro's Shikshak AI Engine with a verified AI Skill Score of ${score}.\n\nSpecial thanks to Shubham Patel, Sangharsh Singh, and the mentors at Tech Indro for the transformative curriculum.\n\n🔗 Verified Credential: ${certId || 'TI-CERT-2026'}\n\n#TechIndro #ArtificialIntelligence #Engineering #Placements2026 #CareerGrowth #TechIndroAlumni`,
+        linkedInPost: `🚀 Proud to announce that I have successfully completed the "${course}" with Tech Indro — India's 1st AI-Powered Learning Platform! 🇮🇳✨\n\nDuring this rigorous journey, my projects were evaluated by Tech Indro's Shikshak AI Engine with a verified AI Skill Score of ${score}.\n\nSpecial thanks to Shubham Patel, the Tech Indro Academic Board, and the mentors at Tech Indro for the transformative curriculum.\n\n🔗 Verified Credential: ${certId || 'TI-CERT-2026'}\n\n#TechIndro #ArtificialIntelligence #Engineering #Placements2026 #CareerGrowth #TechIndroAlumni`,
         elevatorPitch: `I am a certified graduate from Tech Indro's ${course} with a 98.4% AI-audited technical score. I specialize in building robust, production-ready systems and applying modern AI tools to solve high-impact engineering challenges.`
     };
 
@@ -5201,7 +5201,7 @@ app.post('/api/certificate/register', (req, res) => {
             issuer: 'Tech Indro Professional Education',
             signatories: [
                 { name: 'Shubham Patel', title: 'Founder & Lead Engineer, Tech Indro' },
-                { name: 'Sangharsh Singh', title: 'Dean of Academics, Tech Indro' }
+                { name: 'Tech Indro Academic Board', title: 'Academic Integrity & Ethics, Tech Indro' }
             ],
             status: 'AUTHENTIC_VERIFIED',
             verifiedLedger: 'Tech Indro Academic Ledger Node #1',
@@ -5248,14 +5248,14 @@ app.get('/api/certificate/verify/:certId', (req, res) => {
                 verified: true,
                 certificate: {
                     certId,
-                    studentName: req.query.studentName || 'Satyam Suryavanshi',
+                    studentName: req.query.studentName || '[ Enter Your Name ]',
                     courseName: req.query.courseName || 'Applied AI and Data Science Program',
                     issueDate: req.query.issueDate || 'July 2026',
                     status: 'AUTHENTIC_VERIFIED',
                     issuer: 'Tech Indro Professional Education',
                     signatories: [
                         { name: 'Shubham Patel', title: 'Founder & Lead Engineer, Tech Indro' },
-                        { name: 'Sangharsh Singh', title: 'Dean of Academics, Tech Indro' }
+                        { name: 'Tech Indro Academic Board', title: 'Academic Integrity & Ethics, Tech Indro' }
                     ],
                     verifiedLedger: 'Tech Indro Academic Ledger'
                 },
@@ -5356,12 +5356,12 @@ function generateCertificateOgSvg({ certId, studentName, courseName, issueDate, 
         <text x="0" y="44" font-family="'Inter', sans-serif" font-size="10" fill="#6B7280">Tech Indro</text>
     </g>
 
-    <!-- Right: Dean of Academics Sangharsh Singh -->
+    <!-- Right: Academic Integrity & Ethics Board -->
     <g transform="translate(940, 480)" text-anchor="middle">
-        <text x="0" y="-14" class="cursive-sig" font-size="28" fill="#1F2937" font-weight="700">Sangharsh Singh</text>
+        <text x="0" y="-14" class="cursive-sig" font-size="28" fill="#1F2937" font-weight="700">Academic Board</text>
         <line x1="-80" y1="0" x2="80" y2="0" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="2,3"/>
-        <text x="0" y="16" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#111827">Sangharsh Singh</text>
-        <text x="0" y="30" font-family="'Inter', sans-serif" font-size="10.5" fill="#4B5563">Dean of Academics</text>
+        <text x="0" y="16" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#111827">Tech Indro Academic Board</text>
+        <text x="0" y="30" font-family="'Inter', sans-serif" font-size="10.5" fill="#4B5563">Academic Integrity &amp; Ethics</text>
         <text x="0" y="44" font-family="'Inter', sans-serif" font-size="10" fill="#6B7280">Tech Indro</text>
     </g>
 
