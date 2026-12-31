@@ -5054,8 +5054,8 @@ app.get('/api/jiva-hr/verify/:refId', (req, res) => {
 });
 
 // Endpoints for JIVA AI HR (with proto aliases for backwards compatibility)
-const { PDFParse } = require('pdf-parse');
 const mammoth = require('mammoth');
+const { extractTextFromPdfBuffer } = require('./src/utils/pdf-parser');
 
 const handleJivaParseResume = async (req, res) => {
     try {
@@ -5090,15 +5090,7 @@ const handleJivaParseResume = async (req, res) => {
             if (buf.slice(0, 5).toString('latin1') !== '%PDF-') {
                 return res.status(400).json({ success: false, error: 'Invalid PDF file header.' });
             }
-            const parser = new PDFParse({ data: buf });
-            try {
-                const parsed = await parser.getText();
-                extracted = String((parsed && parsed.text) || '');
-            } finally {
-                if (typeof parser.destroy === 'function') {
-                    await parser.destroy().catch(() => {});
-                }
-            }
+            extracted = await extractTextFromPdfBuffer(buf);
             extracted = extracted.replace(/\n*--\s*\d+\s+of\s+\d+\s*--\n*/g, '\n');
         } else if (ext === '.docx') {
             if (!(buf[0] === 0x50 && buf[1] === 0x4b && buf[2] === 0x03 && buf[3] === 0x04)) {

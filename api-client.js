@@ -171,6 +171,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("emailLoginForm") || document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
 
+    function getFormTurnstileToken(form) {
+        if (form) {
+            const scopedInput = form.querySelector('[name="cf-turnstile-response"]');
+            if (scopedInput) return scopedInput.value || '';
+            if (form.querySelector('.cf-turnstile')) return '';
+        }
+        return document.querySelector('[name="cf-turnstile-response"]')?.value || '';
+    }
+
+    function resetFormTurnstile(form) {
+        try {
+            const widget = form ? form.querySelector('.cf-turnstile') : null;
+            if (widget && window.turnstile && typeof window.turnstile.reset === 'function') {
+                window.turnstile.reset(widget);
+            }
+        } catch (e) {}
+    }
+
     if (loginForm) {
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -186,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             try {
                 const csrf = await TechIndroAuth.ensureCsrfToken();
-                const turnstileToken = emailLoginForm.querySelector('[name="cf-turnstile-response"]')?.value || document.querySelector('[name="cf-turnstile-response"]')?.value || '';
+                const turnstileToken = getFormTurnstileToken(loginForm);
                 const response = await fetch(`${API_URL}/auth/login`, {
                     method: 'POST',
                     headers: { 
@@ -243,11 +261,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         window.location.href = TechIndroAuth.getSafeRedirectTarget();
                     }, 400);
                 } else {
+                    resetFormTurnstile(loginForm);
                     alert(data.error || "Login failed. Please check your credentials.");
                     submitBtn.innerText = originalText;
                     submitBtn.disabled = false;
                 }
             } catch (error) {
+                resetFormTurnstile(loginForm);
                 console.error("Backend Error:", error);
                 alert("Failed to connect to backend server. Please check your network.");
                 submitBtn.innerText = originalText;
@@ -274,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             try {
                 const csrf = await TechIndroAuth.ensureCsrfToken();
-                const turnstileToken = registerForm.querySelector('[name="cf-turnstile-response"]')?.value || document.querySelector('[name="cf-turnstile-response"]')?.value || '';
+                const turnstileToken = getFormTurnstileToken(registerForm);
                 const response = await fetch(`${API_URL}/auth/register`, {
                     method: 'POST',
                     headers: { 
@@ -295,11 +315,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     alert("Account Created! Welcome to Tech Indro.");
                     window.location.href = TechIndroAuth.getSafeRedirectTarget();
                 } else {
+                    resetFormTurnstile(registerForm);
                     alert(data.error || "Registration failed. Please check your details.");
                     submitBtn.innerText = originalText;
                     submitBtn.disabled = false;
                 }
             } catch (error) {
+                resetFormTurnstile(registerForm);
                 console.error("Backend Error:", error);
                 alert("Failed to connect to backend server.");
                 submitBtn.innerText = originalText;

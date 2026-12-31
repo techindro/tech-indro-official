@@ -13,6 +13,10 @@ const {
     generateTailoredInfographic,
     generateTailoredCode
 } = require('../src/utils/ai-templates');
+const {
+    ensurePdfDomPolyfills,
+    extractTextFromPdfBuffer
+} = require('../src/utils/pdf-parser');
 
 test('resolveJwtSecret enforces fail-fast in production/Vercel for missing or weak keys', () => {
     assert.throws(
@@ -51,6 +55,15 @@ test('sanitizeLogData redacts passwords, tokens, OTPs, and 2FA secrets', () => {
     const cleanedStr = sanitizeLogData('Authorization: Bearer abc123xyz password=secret');
     assert.equal(cleanedStr.includes('abc123xyz'), false);
     assert.equal(cleanedStr.includes('secret'), false);
+
+    const err = new Error('Login failed with token=supersecret123');
+    err.code = 'EAUTH';
+    const cleanedErr = sanitizeLogData(err);
+    assert.equal(cleanedErr.name, 'Error');
+    assert.equal(cleanedErr.code, 'EAUTH');
+    assert.equal(cleanedErr.message.includes('supersecret123'), false);
+    assert.ok(cleanedErr.message.includes('[REDACTED]'));
+    assert.ok(typeof cleanedErr.stack === 'string' && cleanedErr.stack.length > 0);
 });
 
 test('validatePasswordStrength enforces enterprise complexity rules', () => {
@@ -80,4 +93,42 @@ test('ai-templates classify domains and generate safe Python/Kroki blocks', () =
     const authCode = generateTailoredCode('auth', 'JWT');
     assert.equal(authCode.includes('techindro_secret_key_production'), false);
     assert.match(authCode, /os\.environ\["JWT_SECRET"\]/);
+});
+
+test('pdf-parser polyfills DOMMatrix/ImageData/Path2D and extracts text cleanly', async () => {
+    const origDOMMatrix = globalThis.DOMMatrix;
+    const origImageData = globalThis.ImageData;
+    const origPath2D = globalThis.Path2D;
+    try {
+        delete globalThis.DOMMatrix;
+        delete globalThis.ImageData;
+        delete globalThis.Path2D;
+
+        ensurePdfDomPolyfills();
+        assert.equal(typeof globalThis.DOMMatrix, 'function');
+        assert.equal(typeof globalThis.ImageData, 'function');
+        assert.equal(typeof globalThis.Path2D, 'function');
+
+        const m = new globalThis.DOMMatrix().translate(10, 20).scale(2, 3);
+        const pt = m.transformPoint({ x: 3, y: 4 });
+        assert.deepEqual({ x: pt.x, y: pt.y }, { x: 16, y: 32 });
+        assert.ok(m.inverse().a === 0.5);
+
+        const minimalPdf = Buffer.from(
+            '%PDF-1.1\n' +
+            '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n' +
+            '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n' +
+            '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj\n' +
+            '4 0 obj << /Length 44 >> stream\nBT /F1 12 Tf 20 100 Td (Hello Tech Indro) Tj ET\nendstream endobj\n' +
+            '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n' +
+            'xref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000334 00000 n \n' +
+            'trailer << /Size 6 /Root 1 0 R >>\nstartxref\n404\n%%EOF'
+        );
+        const extracted = await extractTextFromPdfBuffer(minimalPdf);
+        assert.match(extracted, /Hello Tech Indro/);
+    } finally {
+        globalThis.DOMMatrix = origDOMMatrix;
+        globalThis.ImageData = origImageData;
+        globalThis.Path2D = origPath2D;
+    }
 });

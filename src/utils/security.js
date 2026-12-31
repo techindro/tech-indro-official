@@ -42,6 +42,14 @@ function sanitizeLogData(data) {
             .replace(/(bearer\s+)[^\s,'"]+/gi, '$1[REDACTED]')
             .replace(/(password|token|otp|cvv|secret|key|authorization|twoFactorSecret|pending2faSecret)\s*[:=]\s*['"]?[^\s,'"]+/gi, '$1=[REDACTED]');
     }
+    if (data instanceof Error) {
+        return {
+            name: data.name || 'Error',
+            message: sanitizeLogData(String(data.message || '')),
+            ...(data.code ? { code: data.code } : {}),
+            ...(data.stack ? { stack: sanitizeLogData(String(data.stack)) } : {})
+        };
+    }
     if (typeof data === 'object') {
         const clean = Array.isArray(data) ? [] : {};
         for (const [k, v] of Object.entries(data)) {
