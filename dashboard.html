@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech Indro - My Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/cert-heritage.css">
+    <script src="assets/js/cert-heritage.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         .dashboard-main {
@@ -569,8 +572,10 @@
             document.getElementById('certCourseName').innerText = courseTitle;
             
             const today = new Date();
-            const dateStr = today.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' }).toUpperCase();
-            document.getElementById('certDate').innerText = dateStr;
+            const dd = String(today.getDate()).padStart(2, '0');
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const yyyy = today.getFullYear();
+            document.getElementById('certDate').innerText = `DATE OF ISSUE: ${dd} / ${mm} / ${yyyy}`;
             
             // Show toast
             const btnEvent = window.event;
@@ -627,87 +632,53 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     
-    <!-- Hidden Certificate Template (1:1 Tech Indro Professional Education Stepped-Border Design) -->
+    <!-- Hidden Certificate Template (Heritage Bharat Engraved Design 1123x794 A4) -->
     <div id="certificate-container">
-        <div class="techindro-certificate" id="certTemplate">
-            <!-- 1. Outer Burgundy Border Line -->
-            <div class="cert-border-outer">
-                <!-- 2. Middle Burgundy Border Line -->
-                <div class="cert-border-middle">
-                    <!-- 3. Inner Burgundy Border Line -->
-                    <div class="cert-border-inner">
-                        
-                        <!-- 4 Stepped Corner Motifs -->
-                        <div class="corner-box corner-tl"></div>
-                        <div class="corner-box corner-tr"></div>
-                        <div class="corner-box corner-bl"></div>
-                        <div class="corner-box corner-br"></div>
+        <div class="techindro-certificate ti-heritage-cert ti-cert-fixed-a4" id="certTemplate" data-heritage-cert="dashboard">
+            <div data-heritage-bg></div>
+            <div class="ti-cert-inner-stage">
+                <div class="ti-cert-top-row">
+                    <div class="ti-cert-msme-slot" data-heritage-msme></div>
+                    <div class="ti-cert-title-col">
+                        <div class="ti-cert-brand-top">Techindro</div>
+                        <div class="ti-cert-prog-sub">Certified Engineering &amp; Technology Program</div>
+                        <div class="ti-cert-main-heading">Certificate of Completion</div>
+                        <div class="ti-cert-kicker">THIS IS TO CERTIFY THAT</div>
+                    </div>
+                    <div class="ti-cert-seal-slot" data-heritage-seal></div>
+                </div>
 
-                        <!-- Inner Content Padding -->
-                        <div class="cert-content">
-                            <!-- Top Header: Logo + Professional Education -->
-                            <div class="ti-cert-header-row">
-                                <img src="assets/tech-indro-logo.png" alt="Tech Indro" class="ti-cert-logo">
-                                <div class="ti-cert-pro-edu">
-                                    <div class="ti-cert-pro-title">Professional</div>
-                                    <div class="ti-cert-edu-title">Education</div>
-                                </div>
-                            </div>
+                <div class="ti-cert-center-col">
+                    <div class="ti-cert-name-row">
+                        <div class="ti-cert-student-name" id="certUserName">[Enter Your Name]</div>
+                    </div>
+                    <div class="ti-cert-body-phrase">HAS SUCCESSFULLY COMPLETED<br>THE CERTIFIED PRACTICAL COURSE IN</div>
+                    <div class="ti-cert-course-title" id="certCourseName">FULL STACK &amp; SYSTEM ENGINEERING</div>
+                    <div class="ti-cert-date-label" id="certDate">DATE OF ISSUE: [DD / MM / YYYY]</div>
+                </div>
 
-                            <!-- "This is to certify that" -->
-                            <div class="ti-cert-certify-label">This is to certify that</div>
-
-                            <!-- Student Name -->
-                            <div class="ti-cert-student-name" id="certUserName">[ Enter Your Name ]</div>
-
-                            <!-- Center Circular Crimson Seal -->
-                            <div class="ti-cert-seal-wrap">
-                                <div class="ti-cert-seal-outer">
-                                    <div class="ti-cert-seal-middle">
-                                        <div class="ti-cert-seal-inner">
-                                            <div class="ti-cert-seal-top">TECH INDRO</div>
-                                            <div class="ti-cert-seal-emblem" style="display: flex; align-items: center; justify-content: center; margin: 1px 0; color: #8B1E2D;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="20" x2="22" y2="20"></line><line x1="6" y1="20" x2="6" y2="10"></line><line x1="10" y1="20" x2="10" y2="10"></line><line x1="14" y1="20" x2="14" y2="10"></line><line x1="18" y1="20" x2="18" y2="10"></line><polygon points="12 2 2 8 22 8"></polygon></svg></div>
-                                            <div class="ti-cert-seal-bot">OFFICIAL SEAL • VERIFIED</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- "has successfully completed the" -->
-                            <div class="ti-cert-completed-label">has successfully completed the</div>
-
-                            <!-- Course Title -->
-                            <div class="ti-cert-course-title" id="certCourseName">Applied AI and Data Science Program</div>
-
-                            <!-- Date -->
-                            <div class="ti-cert-date-label" id="certDate">in July 2026</div>
-
-                            <!-- Two Signatures Row with Dotted Lines -->
-                            <div class="ti-cert-signatures-row">
-                                <!-- Left Signatory: Founder & Lead Engineer Shubham Patel -->
-                                <div class="ti-cert-sig-col">
-                                    <div class="ti-cert-handwritten-sig">Shubham Patel</div>
-                                    <div class="ti-cert-dotted-line"></div>
-                                    <div class="ti-cert-sig-name">Shubham Patel</div>
-                                    <div class="ti-cert-sig-role">Founder & Lead Engineer</div>
-                                    <div class="ti-cert-sig-org">Tech Indro</div>
-                                </div>
-
-                                <!-- Right Signatory: Tech Indro Academic Board -->
-                                <div class="ti-cert-sig-col">
-                                    <div class="ti-cert-handwritten-sig">Academic Board</div>
-                                    <div class="ti-cert-dotted-line"></div>
-                                    <div class="ti-cert-sig-name">Tech Indro Academic Board</div>
-                                    <div class="ti-cert-sig-role">Academic Integrity & Ethics</div>
-                                    <div class="ti-cert-sig-org">Tech Indro</div>
-                                </div>
-                            </div>
+                <div class="ti-cert-bottom-row">
+                    <div class="ti-cert-left-brand-block">
+                        <div class="ti-cert-farmer-slot" data-heritage-farmer></div>
+                        <div class="ti-cert-left-verify-row">
+                            <div class="ti-cert-logo-slot" data-heritage-logo></div>
                         </div>
+                        <div class="ti-cert-verify-text">VERIFY AT TECHINDRO.COM/VERIFY</div>
+                    </div>
 
+                    <div class="ti-cert-center-crest-slot" data-heritage-crest></div>
+
+                    <div class="ti-cert-right-sig-block">
+                        <div class="ti-cert-sig-script">Shubham Patel</div>
+                        <div class="ti-cert-sig-rule"></div>
+                        <div class="ti-cert-sig-name">SHUBHAM PATEL</div>
+                        <div class="ti-cert-sig-role">FOUNDER &amp; LEAD ENGINEER</div>
+                        <div class="ti-cert-sig-org">TECHINDRO</div>
                     </div>
                 </div>
             </div>
         </div>
+        <script>if (window.TechIndroHeritageCert) window.TechIndroHeritageCert.hydrate(document);</script>
     </div>
     
     <style>

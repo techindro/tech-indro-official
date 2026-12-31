@@ -1,0 +1,510 @@
+/* ==========================================================================
+   Tech Indro — Heritage Engraved Guilloche Certificate Stylesheet
+   Shared across certificate.html, programs.html showcase, and dashboard.html
+   Matches exact 297:210 (1123x794) A4 Landscape proportion via cqw scaling.
+   ========================================================================== */
+
+:root,
+body[data-theme="heritage"] {
+    --cert-ink: #1F3752;
+    --cert-ink-dark: #111827;
+    --cert-ink-muted: #475F78;
+    --cert-paper: #FBF9F2;
+    --cert-paper-edge: #F3EEE0;
+    --cert-sig-ink: #17345E;
+    --cert-accent-light: rgba(31, 55, 82, 0.07);
+}
+
+body[data-theme="burgundy"] {
+    --cert-ink: #7F1D2B;
+    --cert-ink-dark: #1F1215;
+    --cert-ink-muted: #6E3B46;
+    --cert-sig-ink: #58121E;
+    --cert-accent-light: rgba(127, 29, 43, 0.07);
+}
+
+body[data-theme="navy"] {
+    --cert-ink: #1B366B;
+    --cert-ink-dark: #0F172A;
+    --cert-ink-muted: #3E547A;
+    --cert-sig-ink: #10254D;
+    --cert-accent-light: rgba(27, 54, 107, 0.07);
+}
+
+body[data-theme="emerald"] {
+    --cert-ink: #14533C;
+    --cert-ink-dark: #0E231B;
+    --cert-ink-muted: #386353;
+    --cert-sig-ink: #0F3D2C;
+    --cert-accent-light: rgba(20, 83, 60, 0.07);
+}
+
+.ti-heritage-cert {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1123 / 794;
+    container-type: inline-size;
+    background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, var(--cert-paper) 64%, var(--cert-paper-edge) 100%);
+    color: var(--cert-ink-dark);
+    overflow: hidden;
+    box-sizing: border-box;
+    user-select: text;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ti-heritage-cert.ti-cert-fixed-a4 {
+    width: 1123px;
+    height: 794px;
+    aspect-ratio: auto;
+    container-type: normal;
+}
+
+/* Vector Background Layers (Guilloche Border, Map, Security Mesh, Illustrations) */
+.ti-cert-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--cert-ink);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ti-cert-inner-stage {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    padding: 8.6% 8.4% 9.6% 8.4%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Honors Ribbon */
+.ti-heritage-cert .cert-ribbon-wrap {
+    position: absolute;
+    top: 2.2%;
+    right: auto;
+    left: 50%;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    transform: translateX(-50%);
+    z-index: 12;
+    display: none;
+}
+
+.ti-heritage-cert .cert-ribbon-wrap.active {
+    display: block;
+}
+
+.ti-heritage-cert .cert-ribbon {
+    position: static;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: auto;
+    background: linear-gradient(135deg, #D97706, #F59E0B, #B45309);
+    color: #FFFFFF;
+    font-size: 1.05cqw;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    padding: 0.35cqw 1.6cqw;
+    border-radius: 999px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 10px rgba(180, 83, 9, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+}
+
+/* Top Zone: MSME Left | Brand/Title Center | Bharat Crest Right */
+.ti-cert-top-row {
+    display: grid;
+    grid-template-columns: 16% 68% 16%;
+    align-items: start;
+    width: 100%;
+}
+
+.ti-cert-msme-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 0.4cqw;
+    color: var(--cert-ink);
+}
+
+.ti-cert-msme-slot svg {
+    width: 10.6cqw;
+    height: auto;
+    display: block;
+}
+
+.ti-cert-title-col {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.2cqw;
+}
+
+.ti-cert-brand-top {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.05cqw;
+    font-weight: 800;
+    color: var(--cert-ink-dark);
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+}
+
+.ti-cert-prog-sub {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.62cqw;
+    font-weight: 700;
+    color: var(--cert-ink-dark);
+    line-height: 1.16;
+    margin-top: 0.15cqw;
+    white-space: nowrap;
+}
+
+.ti-cert-main-heading {
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    font-size: 3.05cqw;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.12;
+    margin: 0.45cqw 0 0.55cqw;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+}
+
+.ti-cert-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.12cqw;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: #1F2937;
+    text-transform: uppercase;
+}
+
+.ti-cert-seal-slot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding-top: 0.15cqw;
+    color: var(--cert-ink);
+}
+
+.ti-cert-seal-slot svg {
+    width: 9.4cqw;
+    height: 9.4cqw;
+    display: block;
+}
+
+/* Middle Recipient / Course / Date Zone */
+.ti-cert-center-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: -0.3cqw;
+}
+
+.ti-cert-name-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7cqw;
+    max-width: 94%;
+    margin: 0.25cqw 0 0.75cqw;
+    flex-wrap: nowrap;
+}
+
+.ti-heritage-cert .cert-student-name,
+.ti-heritage-cert .ti-cert-student-name,
+.ti-heritage-cert .cert-card-student {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3.65cqw;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    margin: 0;
+    padding: 0.2cqw 0.8cqw;
+    border-radius: 6px;
+    border: 1.5px dashed transparent;
+    outline: none;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.ti-heritage-cert .cert-student-name:hover,
+.ti-heritage-cert .cert-course-title:hover,
+.ti-heritage-cert .cert-date-line:hover {
+    background: var(--cert-accent-light);
+    border-color: var(--cert-ink-muted);
+}
+
+.ti-heritage-cert .cert-student-name:focus,
+.ti-heritage-cert .cert-course-title:focus,
+.ti-heritage-cert .cert-date-line:focus {
+    background: #FFFFFF;
+    border-color: var(--cert-ink);
+    box-shadow: 0 0 0 3px var(--cert-accent-light);
+}
+
+.ti-heritage-cert .name-inline-edit-btn {
+    font-size: 0.88cqw;
+    padding: 0.26cqw 0.58cqw;
+    border-color: var(--cert-ink-muted);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--cert-ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ti-cert-body-phrase {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.24cqw;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #1E293B;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.ti-heritage-cert .cert-course-title,
+.ti-heritage-cert .ti-cert-course-title,
+.ti-heritage-cert .cert-card-course {
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.72cqw;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #0F172A;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin: 0.35cqw 0 0.45cqw;
+    padding: 0.12cqw 0.6cqw;
+    border-radius: 5px;
+    border: 1.5px dashed transparent;
+    outline: none;
+}
+
+.ti-heritage-cert .cert-date-line,
+.ti-heritage-cert .ti-cert-date-label,
+.ti-heritage-cert .cert-card-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.18cqw;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #1F2937;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0.12cqw 0.5cqw;
+    border-radius: 4px;
+    border: 1px dashed transparent;
+    outline: none;
+}
+
+/* Bottom Zone: Bharat Illustration + Logo Left | Lotus Crest Center | Shubham Patel Right */
+.ti-cert-bottom-row {
+    display: grid;
+    grid-template-columns: 39% 22% 39%;
+    align-items: end;
+    width: 100%;
+    position: relative;
+}
+
+.ti-cert-left-brand-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding-bottom: 0.25cqw;
+}
+
+.ti-cert-farmer-slot {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.25cqw;
+    color: var(--cert-ink);
+}
+
+.ti-cert-farmer-slot svg {
+    width: 20.5cqw;
+    height: auto;
+    display: block;
+}
+
+.ti-cert-left-verify-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85cqw;
+    width: 100%;
+}
+
+.ti-cert-logo-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ti-cert-logo-slot svg {
+    width: 10.2cqw;
+    height: auto;
+    display: block;
+}
+
+.ti-cert-verify-text {
+    font-size: 0.78cqw;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cert-ink);
+    text-transform: uppercase;
+    margin-top: 0.25cqw;
+    white-space: nowrap;
+}
+
+.ti-cert-id-micro {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.62cqw;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cert-ink-muted);
+    margin-top: 0.1cqw;
+    white-space: nowrap;
+}
+
+.ti-cert-qr-inline {
+    background: #FFFFFF;
+    padding: 0.28cqw;
+    border-radius: 0.35cqw;
+    border: 1px solid rgba(31, 55, 82, 0.28);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.ti-cert-qr-inline canvas,
+.ti-cert-qr-inline img {
+    width: 4.1cqw !important;
+    height: 4.1cqw !important;
+    display: block;
+}
+
+.ti-cert-center-crest-slot {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    color: var(--cert-ink);
+    margin-bottom: -0.25cqw;
+}
+
+.ti-cert-center-crest-slot svg {
+    width: 11.4cqw;
+    height: auto;
+    display: block;
+}
+
+.ti-cert-right-sig-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+    padding-bottom: 0.35cqw;
+}
+
+.ti-cert-sig-script {
+    font-family: 'Dancing Script', 'Caveat', cursive;
+    font-size: 2.9cqw;
+    font-weight: 700;
+    color: var(--cert-sig-ink);
+    line-height: 1.05;
+    transform: rotate(-2.5deg);
+    margin-bottom: 0.15cqw;
+    white-space: nowrap;
+}
+
+.ti-cert-sig-rule {
+    width: 16.5cqw;
+    border-bottom: 1.5px solid var(--cert-ink);
+    margin-bottom: 0.4cqw;
+}
+
+.ti-cert-sig-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.08cqw;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #0F172A;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.ti-cert-sig-role {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82cqw;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    color: var(--cert-ink-muted);
+    text-transform: uppercase;
+    margin-top: 0.12cqw;
+    white-space: nowrap;
+}
+
+.ti-cert-sig-org {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82cqw;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cert-ink);
+    text-transform: uppercase;
+    margin-top: 0.08cqw;
+}
+
+/* Fixed 1123x794 pixel mappings for dashboard A4 template & high-DPI clone export */
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-inner-stage { padding: 96px 94px 108px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-ribbon { font-size: 12px; padding: 4px 18px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-msme-slot svg { width: 118px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-brand-top { font-size: 23px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-prog-sub { font-size: 18px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-main-heading { font-size: 34px; margin: 5px 0 6px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-kicker { font-size: 12.5px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-seal-slot svg { width: 106px; height: 106px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-student-name,
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-student-name,
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-card-student { font-size: 41px; padding: 2px 9px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-body-phrase { font-size: 14px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-course-title,
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-course-title,
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-card-course { font-size: 19px; margin: 4px 0 5px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-date-line,
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-date-label,
+.ti-heritage-cert.ti-cert-fixed-a4 .cert-card-date { font-size: 13px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-farmer-slot svg { width: 230px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-logo-slot svg { width: 114px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-verify-text { font-size: 8.8px; margin-top: 3px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-id-micro { font-size: 7px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-qr-inline { padding: 3px; border-radius: 4px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-qr-inline canvas,
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-qr-inline img { width: 46px !important; height: 46px !important; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-center-crest-slot { margin-bottom: -3px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-center-crest-slot svg { width: 128px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-sig-script { font-size: 32px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-sig-rule { width: 185px; margin-bottom: 5px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-sig-name { font-size: 12px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-sig-role { font-size: 9.2px; }
+.ti-heritage-cert.ti-cert-fixed-a4 .ti-cert-sig-org { font-size: 9.2px; }
+
+@media (max-width: 520px) {
+    .ti-cert-top-row { grid-template-columns: 15% 70% 15%; }
+    .ti-cert-main-heading { font-size: 2.75cqw; }
+    .ti-cert-prog-sub { font-size: 1.48cqw; }
+    .ti-cert-seal-slot svg { width: 8.2cqw; height: 8.2cqw; }
+}

@@ -5248,9 +5248,9 @@ app.get('/api/certificate/verify/:certId', (req, res) => {
                 verified: true,
                 certificate: {
                     certId,
-                    studentName: req.query.studentName || '[ Enter Your Name ]',
-                    courseName: req.query.courseName || 'Applied AI and Data Science Program',
-                    issueDate: req.query.issueDate || 'July 2026',
+                    studentName: req.query.studentName || '[Enter Your Name]',
+                    courseName: req.query.courseName || 'Full Stack & System Engineering',
+                    issueDate: req.query.issueDate || '[DD / MM / YYYY]',
                     status: 'AUTHENTIC_VERIFIED',
                     issuer: 'Tech Indro Professional Education',
                     signatories: [
@@ -5284,92 +5284,124 @@ function escapeXml(str) {
     });
 }
 
-// Dynamic OpenGraph 1200x630 Viral Certificate Card Generator
-// Dynamic OpenGraph 1200x630 Certificate matching the exact Showcase Design (MIT Burgundy Stepped Border)
-function generateCertificateOgSvg({ certId, studentName, courseName, issueDate, honors, aiScore }) {
+// Dynamic OpenGraph 1200x630 Heritage Bharat Guilloche Certificate Card Generator
+function generateCertificateOgSvg({ certId, studentName, courseName, issueDate }) {
+    const cleanDate = (issueDate || '[DD / MM / YYYY]').replace(/^DATE OF ISSUE:\s*/i, '').trim() || '[DD / MM / YYYY]';
     return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
     <defs>
         <style>
-            @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap');
-            .serif-title { font-family: 'Inter', -apple-system, sans-serif; }
-            .cursive-sig { font-family: 'Dancing Script', 'Brush Script MT', cursive; }
+            .heritage-serif { font-family: Georgia, 'Times New Roman', serif; }
+            .cursive-sig { font-family: 'Brush Script MT', 'Segoe Script', cursive; }
         </style>
+        <path id="ogSealTop" d="M 964,126 A 48,48 0 1,1 1060,126"/>
+        <path id="ogSealBot" d="M 960,128 A 52,52 0 0,0 1064,128"/>
+        <clipPath id="ogLogoO"><circle cx="253" cy="482" r="11"/></clipPath>
+        <mask id="ogLogoHole">
+            <rect x="0" y="0" width="1200" height="630" fill="white"/>
+            <circle cx="253" cy="482" r="6.4" fill="black"/>
+        </mask>
     </defs>
 
-    <!-- Outer Canvas Background -->
+    <!-- Outer Backdrop -->
     <rect width="1200" height="630" fill="#0b1120"/>
-    
-    <!-- White Certificate Paper Frame -->
-    <rect x="40" y="20" width="1120" height="590" rx="14" fill="#ffffff" filter="drop-shadow(0px 20px 40px rgba(0,0,0,0.5))"/>
 
-    <!-- Stepped Burgundy Borders (#8B1E2D) -->
-    <rect x="58" y="38" width="1084" height="554" fill="none" stroke="#8B1E2D" stroke-width="3"/>
-    <rect x="65" y="45" width="1070" height="540" fill="none" stroke="#8B1E2D" stroke-width="1.2"/>
-    <rect x="72" y="52" width="1056" height="526" fill="none" stroke="#8B1E2D" stroke-width="1.8"/>
+    <!-- Ivory Parchment Card -->
+    <rect x="34" y="18" width="1132" height="594" rx="12" fill="#FBF9F2"/>
 
-    <!-- Corner Ornate Brackets -->
-    <path d="M62 76 L62 62 L76 62" stroke="#8B1E2D" stroke-width="2.5" fill="none"/>
-    <path d="M1138 76 L1138 62 L1124 62" stroke="#8B1E2D" stroke-width="2.5" fill="none"/>
-    <path d="M62 554 L62 568 L76 568" stroke="#8B1E2D" stroke-width="2.5" fill="none"/>
-    <path d="M1138 554 L1138 568 L1124 568" stroke="#8B1E2D" stroke-width="2.5" fill="none"/>
+    <!-- Slate Navy Guilloche Perimeter Frame -->
+    <rect x="52" y="34" width="1096" height="562" fill="none" stroke="#1F3752" stroke-width="3"/>
+    <rect x="60" y="42" width="1080" height="546" fill="none" stroke="#1F3752" stroke-width="14" stroke-opacity="0.1"/>
+    <rect x="60" y="42" width="1080" height="546" fill="none" stroke="#1F3752" stroke-width="1.4"/>
+    <rect x="74" y="56" width="1052" height="518" fill="none" stroke="#1F3752" stroke-width="1.4"/>
+    <rect x="80" y="62" width="1040" height="506" fill="none" stroke="#1F3752" stroke-width="0.9"/>
 
-    <!-- Header: Tech Indro Professional Education -->
-    <g transform="translate(600, 95)" text-anchor="middle">
-        <rect x="-135" y="-22" width="40" height="40" rx="8" fill="#ff6b35"/>
-        <text x="-115" y="6" font-family="'Inter', sans-serif" font-size="20" font-weight="900" fill="#ffffff" text-anchor="middle">TI</text>
-        <text x="-80" y="-3" font-family="'Inter', sans-serif" font-size="16" font-weight="900" fill="#8B1E2D" text-anchor="start" letter-spacing="-0.3">Professional</text>
-        <text x="-80" y="15" font-family="'Inter', sans-serif" font-size="16" font-weight="900" fill="#8B1E2D" text-anchor="start" letter-spacing="-0.3">Education</text>
+    <!-- Corner Rosette Medallions -->
+    <g fill="#F4F0E4" stroke="#1F3752" stroke-width="1.5">
+        <circle cx="62" cy="44" r="18"/><circle cx="62" cy="44" r="9"/>
+        <circle cx="1138" cy="44" r="18"/><circle cx="1138" cy="44" r="9"/>
+        <circle cx="62" cy="586" r="18"/><circle cx="62" cy="586" r="9"/>
+        <circle cx="1138" cy="586" r="18"/><circle cx="1138" cy="586" r="9"/>
     </g>
 
-    <!-- "This is to certify that" -->
-    <text x="600" y="155" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">This is to certify that</text>
+    <!-- Faint Bharat Map Silhouette -->
+    <path d="M445,295 L462,285 L476,298 L474,315 L490,328 L504,342 L516,340 L530,354 L518,370 L504,392 L496,418 L480,446 L464,474 L452,492 L440,474 L430,446 L422,422 L410,404 L394,392 L396,376 L412,366 L408,348 L422,332 Z" fill="none" stroke="#1F3752" stroke-width="1.2" opacity="0.1"/>
 
-    <!-- Student Name -->
-    <text x="600" y="205" font-family="'Inter', sans-serif" font-size="38" font-weight="800" fill="#111827" text-anchor="middle" letter-spacing="-0.5">${escapeXml(studentName)}</text>
-
-    <!-- Centered Official Red Emblem Seal (#8B1E2D) -->
-    <g transform="translate(600, 268)">
-        <circle cx="0" cy="0" r="36" fill="none" stroke="#8B1E2D" stroke-width="1.8"/>
-        <circle cx="0" cy="0" r="31" fill="none" stroke="#8B1E2D" stroke-width="1" stroke-dasharray="2.5,2"/>
-        <circle cx="0" cy="0" r="26" fill="#FFF8F8" stroke="#8B1E2D" stroke-width="1.2"/>
-        <text x="0" y="-12" font-family="'Inter', sans-serif" font-size="5" font-weight="800" fill="#8B1E2D" text-anchor="middle" letter-spacing="1">TECH INDRO</text>
-        <text x="0" y="5" font-size="14" text-anchor="middle">🏛️</text>
-        <text x="0" y="16" font-family="'Inter', sans-serif" font-size="4" font-weight="700" fill="#8B1E2D" text-anchor="middle" letter-spacing="0.5">OFFICIAL SEAL • VERIFIED</text>
+    <!-- Top-Left MSME Udyam Badge -->
+    <g transform="translate(155, 118)" text-anchor="middle" fill="#1F3752">
+        <polygon points="0,-32 -16,-22 16,-22" fill="none" stroke="#1F3752" stroke-width="1.6"/>
+        <line x1="-10" y1="-20" x2="-10" y2="-8" stroke="#1F3752" stroke-width="2"/>
+        <line x1="0" y1="-20" x2="0" y2="-8" stroke="#1F3752" stroke-width="2"/>
+        <line x1="10" y1="-20" x2="10" y2="-8" stroke="#1F3752" stroke-width="2"/>
+        <text x="0" y="14" font-family="'Inter', sans-serif" font-size="22" font-weight="800" letter-spacing="2">MSME</text>
+        <text x="0" y="27" font-family="'Inter', sans-serif" font-size="7" font-weight="700" letter-spacing="0.5">UDYAM REGISTERED • INDIA</text>
     </g>
 
-    <!-- "has successfully completed the" -->
-    <text x="600" y="335" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#475569" text-anchor="middle">has successfully completed the</text>
-
-    <!-- Course Title -->
-    <text x="600" y="375" font-family="'Inter', sans-serif" font-size="25" font-weight="800" fill="#111827" text-anchor="middle" letter-spacing="-0.3">${escapeXml(courseName)}</text>
-
-    <!-- Issue Date -->
-    <text x="600" y="405" font-family="'Inter', sans-serif" font-size="13" font-weight="500" fill="#4B5563" text-anchor="middle">${escapeXml((() => { const raw = (issueDate || 'July 2026').trim(); return raw.toLowerCase().startsWith('in ') ? raw : `in ${raw}`; })())}</text>
-
-    <!-- Dual Signatures Row with Dotted Lines -->
-    <!-- Left: Founder & Lead Engineer Shubham Patel -->
-    <g transform="translate(260, 480)" text-anchor="middle">
-        <text x="0" y="-14" class="cursive-sig" font-size="28" fill="#1F2937" font-weight="700">Shubham Patel</text>
-        <line x1="-80" y1="0" x2="80" y2="0" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="2,3"/>
-        <text x="0" y="16" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#111827">Shubham Patel</text>
-        <text x="0" y="30" font-family="'Inter', sans-serif" font-size="10.5" fill="#4B5563">Founder &amp; Lead Engineer</text>
-        <text x="0" y="44" font-family="'Inter', sans-serif" font-size="10" fill="#6B7280">Tech Indro</text>
+    <!-- Top-Center Titles -->
+    <g transform="translate(600, 100)" text-anchor="middle">
+        <text x="0" y="0" class="heritage-serif" font-size="22" font-weight="800" fill="#111827">Techindro</text>
+        <text x="0" y="26" class="heritage-serif" font-size="20" font-weight="700" fill="#111827">Certified Engineering &amp; Technology Program</text>
+        <text x="0" y="64" class="heritage-serif" font-size="38" font-weight="800" fill="#0F172A">Certificate of Completion</text>
+        <text x="0" y="92" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#1F2937" letter-spacing="2">THIS IS TO CERTIFY THAT</text>
     </g>
 
-    <!-- Right: Academic Integrity & Ethics Board -->
-    <g transform="translate(940, 480)" text-anchor="middle">
-        <text x="0" y="-14" class="cursive-sig" font-size="28" fill="#1F2937" font-weight="700">Academic Board</text>
-        <line x1="-80" y1="0" x2="80" y2="0" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="2,3"/>
-        <text x="0" y="16" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#111827">Tech Indro Academic Board</text>
-        <text x="0" y="30" font-family="'Inter', sans-serif" font-size="10.5" fill="#4B5563">Academic Integrity &amp; Ethics</text>
-        <text x="0" y="44" font-family="'Inter', sans-serif" font-size="10" fill="#6B7280">Tech Indro</text>
+    <!-- Top-Right Circular Bharat Seal -->
+    <g>
+        <circle cx="1012" cy="126" r="62" fill="#FBF9F2" stroke="#1F3752" stroke-width="2.6"/>
+        <circle cx="1012" cy="126" r="56" fill="none" stroke="#1F3752" stroke-width="1" stroke-dasharray="2,2"/>
+        <circle cx="1012" cy="126" r="36" fill="none" stroke="#1F3752" stroke-width="1.8"/>
+        <text font-family="'Inter', sans-serif" font-size="10" font-weight="800" letter-spacing="1.4" fill="#1F3752">
+            <textPath href="#ogSealTop" startOffset="50%" text-anchor="middle">TECH INDRO</textPath>
+        </text>
+        <text font-family="'Inter', sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="#1F3752">
+            <textPath href="#ogSealBot" startOffset="50%" text-anchor="middle">★ BHARAT • 2026 ★</textPath>
+        </text>
+        <path d="M990,113 C1000,110 1009,116 1015,122 C1021,110 1031,103 1040,105 C1032,113 1026,122 1024,132 C1030,134 1035,137 1038,140 C1029,142 1021,141 1014,137 C1007,144 998,148 990,145 C997,139 1001,134 1002,128 C994,125 990,119 990,113 Z" fill="#1F3752"/>
     </g>
 
-    <!-- Bottom Floating Green Verification Badge -->
-    <g transform="translate(600, 545)" text-anchor="middle">
-        <rect x="-180" y="-16" width="360" height="32" rx="16" fill="#10b981" filter="drop-shadow(0 4px 10px rgba(16,185,129,0.35))"/>
-        <path d="M-155 0 L-150 5 L-140 -5" stroke="#ffffff" stroke-width="2.5" fill="none"/>
-        <text x="10" y="5" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.3">100% Cryptographically Verified (${escapeXml(certId)})</text>
+    <!-- Student Name, Course, Issue Date -->
+    <text x="600" y="256" class="heritage-serif" font-size="40" font-weight="800" fill="#0F172A" text-anchor="middle">${escapeXml(studentName)}</text>
+    <text x="600" y="294" font-family="'Inter', sans-serif" font-size="13.5" font-weight="600" fill="#1E293B" text-anchor="middle" letter-spacing="1">HAS SUCCESSFULLY COMPLETED THE CERTIFIED PRACTICAL COURSE IN</text>
+    <text x="600" y="330" font-family="'Inter', sans-serif" font-size="22" font-weight="800" fill="#0F172A" text-anchor="middle" letter-spacing="0.8">${escapeXml(String(courseName || 'Full Stack & System Engineering').toUpperCase())}</text>
+    <text x="600" y="362" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle" letter-spacing="1.2">DATE OF ISSUE: ${escapeXml(cleanDate.toUpperCase())}</text>
+
+    <!-- Bottom-Left Connected TECH INDRO Branding + Verification URL -->
+    <g text-anchor="start">
+        <text x="155" y="468" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#1E293B" letter-spacing="1.5">TE</text>
+        <path d="M225,452 C215,452 209,456 209,461 C209,466 215,470 225,469" fill="none" stroke="#EA7317" stroke-width="4" stroke-linecap="round"/>
+        <line x1="194" y1="461" x2="215" y2="461" stroke="#EA7317" stroke-width="2"/>
+        <path d="M241,450 L241,469 M265,450 L265,469 M244,459.5 L265,459.5" fill="none" stroke="#EA7317" stroke-width="4.2" stroke-linecap="round"/>
+        <line x1="241" y1="468" x2="243" y2="474" stroke="#EA7317" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="265" y1="468" x2="263" y2="474" stroke="#EA7317" stroke-width="3.6" stroke-linecap="round"/>
+        <text x="155" y="492" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#1E293B" letter-spacing="1.2">INDR</text>
+        <g mask="url(#ogLogoHole)"><g clip-path="url(#ogLogoO)">
+            <rect x="240" y="470" width="26" height="8" fill="#F97316"/>
+            <rect x="240" y="478" width="26" height="8" fill="#FFFFFF"/>
+            <rect x="240" y="486" width="26" height="8" fill="#16A34A"/>
+        </g></g>
+        <circle cx="253" cy="482" r="6" fill="none" stroke="#1D4ED8" stroke-width="1"/>
+        <text x="215" y="514" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1F3752" letter-spacing="1" text-anchor="middle">VERIFY AT TECHINDRO.COM/VERIFY</text>
+    </g>
+
+    <!-- Bottom-Center Crest -->
+    <g transform="translate(600, 495)">
+        <circle cx="0" cy="0" r="24" fill="#FBF9F2" stroke="#1F3752" stroke-width="2.2"/>
+        <circle cx="0" cy="0" r="18" fill="none" stroke="#1F3752" stroke-width="1"/>
+        <path d="M-14,-8 C-7,-10 -1,-6 3,-1 C7,-9 14,-14 20,-13 C15,-7 10,0 9,7 C13,9 16,11 18,13 C11,15 6,14 2,11 C-3,16 -10,19 -15,17 C-10,13 -7,8 -6,4 C-11,2 -14,-3 -14,-8 Z" fill="#1F3752"/>
+    </g>
+
+    <!-- Bottom-Right Founder Signature -->
+    <g transform="translate(960, 488)" text-anchor="middle">
+        <text x="0" y="-12" class="cursive-sig" font-size="32" fill="#17345E" font-weight="700">Shubham Patel</text>
+        <line x1="-95" y1="0" x2="95" y2="0" stroke="#1F3752" stroke-width="1.5"/>
+        <text x="0" y="18" font-family="'Inter', sans-serif" font-size="13" font-weight="800" fill="#0F172A" letter-spacing="1">SHUBHAM PATEL</text>
+        <text x="0" y="33" font-family="'Inter', sans-serif" font-size="10" font-weight="600" fill="#475F78" letter-spacing="0.8">FOUNDER &amp; LEAD ENGINEER</text>
+        <text x="0" y="47" font-family="'Inter', sans-serif" font-size="10" font-weight="700" fill="#1F3752" letter-spacing="1">TECHINDRO</text>
+    </g>
+
+    <!-- Verification Pill Footer -->
+    <g transform="translate(600, 566)" text-anchor="middle">
+        <rect x="-185" y="-15" width="370" height="30" rx="15" fill="#10B981"/>
+        <text x="0" y="5" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">✓ 100% Cryptographically Verified (${escapeXml(certId)})</text>
     </g>
 </svg>`;
 }
@@ -5389,9 +5421,9 @@ app.get('/api/certificate/og-image/:certId', async (req, res) => {
         if (!cert) {
             cert = {
                 certId,
-                studentName: req.query.studentName || 'Tech Indro Scholar',
-                courseName: req.query.courseName || 'Applied AI and Data Science Program',
-                issueDate: '2026',
+                studentName: req.query.studentName || '[Enter Your Name]',
+                courseName: req.query.courseName || 'Full Stack & System Engineering',
+                issueDate: req.query.issueDate || '[DD / MM / YYYY]',
                 honors: 'GRADE A+ HONORS',
                 aiScore: '98%'
             };

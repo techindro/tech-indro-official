@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech Indro - Official Verified Certificate</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/cert-heritage.css">
+    <script src="assets/js/cert-heritage.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -76,247 +78,28 @@
         }
 
         /* Certificate Frame Wrapper */
-        /* Certificate Frame Wrapper (Matches Hero Showcase Size: max-width 620px) */
         .cert-frame-shadow {
             width: 100%;
-            max-width: 620px;
-            box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.14), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
-            border-radius: 12px;
+            max-width: 780px;
+            box-shadow: 0 24px 52px -12px rgba(15, 23, 42, 0.22), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+            border-radius: 10px;
             margin-bottom: 2rem;
-            background-color: #ffffff;
-            border: 1px solid #E2E8F0;
+            background-color: #FBF9F2;
+            border: 1px solid #CBD5E1;
+            overflow: hidden;
             transition: box-shadow 0.3s ease;
         }
 
-        /* ── Exact MIT Burgundy Multi-Line Stepped Border ── */
+        /* ── Heritage Certificate Wrapper ── */
         .techindro-certificate {
             width: 100%;
-            background-color: #FFFFFF;
-            color: #111827;
-            padding: 8px;
             box-sizing: border-box;
-            border-radius: 4px;
-        }
-        .cert-border-outer {
-            border: 1.5px solid var(--mit-burgundy);
-            padding: 3px;
-            box-sizing: border-box;
-            background: #ffffff;
-        }
-        .cert-border-middle {
-            border: 2.5px solid var(--mit-burgundy);
-            padding: 3px;
-            box-sizing: border-box;
-        }
-        .cert-border-inner {
-            border: 1.5px solid var(--mit-burgundy);
-            box-sizing: border-box;
-            position: relative;
-            background: #ffffff;
-        }
-
-        /* 4 Stepped Corner Motifs */
-        .corner-square {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background-color: #ffffff;
-            border: 1.5px solid var(--mit-burgundy);
-            z-index: 10;
-        }
-        .corner-tl { top: -5px; left: -5px; }
-        .corner-tr { top: -5px; right: -5px; }
-        .corner-bl { bottom: -5px; left: -5px; }
-        .corner-br { bottom: -5px; right: -5px; }
-
-        .cert-body-content {
-            padding: 18px 22px 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        /* 1. Header: Logo + Professional Education */
-        .cert-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-        .cert-logo-img {
-            height: 32px;
-            width: auto;
-            object-fit: contain;
-        }
-        .pro-edu-box {
-            text-align: left;
-            line-height: 1.1;
-        }
-        .pro-text, .edu-text {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--mit-burgundy);
-            line-height: 1.1;
-            letter-spacing: -0.2px;
-        }
-
-        /* 2. Label */
-        .cert-certify-line {
-            font-size: 10px;
-            color: #475569;
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-
-        /* 3. Recipient Name */
-        .cert-student-name {
-            font-size: 1.7rem;
-            font-weight: 800;
-            color: #111827;
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            letter-spacing: -0.3px;
-            margin-bottom: 8px;
-        }
-
-        /* 4. Center Crimson Seal */
-        .cert-seal-box {
-            margin-bottom: 8px;
-        }
-        .seal-circle-outer {
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            border: 1.5px solid var(--mit-burgundy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2px;
-            box-sizing: border-box;
-        }
-        .seal-circle-middle {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            border: 0.8px dashed var(--mit-burgundy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5px;
-            box-sizing: border-box;
-        }
-        .seal-circle-inner {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: 1.2px solid var(--mit-burgundy);
-            background-color: #FFF8F8;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-sizing: border-box;
-            box-shadow: inset 0 0 5px rgba(139,30,45,0.06);
-        }
-        .seal-text-top {
-            font-size: 4.5px;
-            font-weight: 800;
-            color: var(--mit-burgundy);
-            letter-spacing: 0.6px;
-        }
-        .seal-symbol-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 1px 0;
-            line-height: 1;
-        }
-        .seal-svg-icon {
-            width: 11px;
-            height: 11px;
-            color: var(--mit-burgundy);
-            display: block;
-        }
-        .seal-text-bottom {
-            font-size: 3.5px;
-            font-weight: 700;
-            color: var(--mit-burgundy);
-            letter-spacing: 0.3px;
-        }
-
-        /* 5. Completion Label */
-        .cert-completed-line {
-            font-size: 10px;
-            color: #475569;
-            margin-bottom: 4px;
-            font-weight: 500;
-        }
-
-        /* 6. Course Title */
-        .cert-course-title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: #111827;
-            letter-spacing: -0.3px;
-            margin-bottom: 4px;
-        }
-
-        /* 7. Date */
-        .cert-date-line {
-            font-size: 10px;
-            color: #4B5563;
-            margin-bottom: 14px;
-            font-weight: 500;
-        }
-
-        /* 8. Signatures Row */
-        .cert-signatures-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            width: 100%;
-            padding: 0 16px;
-            box-sizing: border-box;
-        }
-        .cert-sig-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 140px;
-        }
-        .cert-handwritten-sig {
-            font-family: 'Dancing Script', 'Caveat', cursive;
-            font-size: 20px;
-            color: #1F2937;
-            margin-bottom: 1px;
-            transform: rotate(-2deg);
-            font-weight: 700;
-        }
-        .cert-dotted-divider {
-            width: 125px;
-            border-bottom: 1.2px dotted #6B7280;
-            margin-bottom: 3px;
-        }
-        .cert-signer-name {
-            font-size: 9.5px;
-            font-weight: 700;
-            color: #111827;
-        }
-        .cert-signer-role {
-            font-size: 8px;
-            color: #4B5563;
-        }
-        .cert-signer-org {
-            font-size: 7.5px;
-            color: #6B7280;
         }
 
         /* Actions & Verification Box */
         .cert-actions-card {
             width: 100%;
-            max-width: 620px;
+            max-width: 780px;
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
@@ -452,7 +235,7 @@
         /* ═══════════════════════════════════════════════════════════ */
         .cert-edit-toolbar {
             width: 100%;
-            max-width: 620px;
+            max-width: 780px;
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
@@ -608,6 +391,7 @@
             border-color: #0F172A;
             box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
         }
+        .theme-btn-heritage { background: #1F3752; }
         .theme-btn-burgundy { background: #8B1E2D; }
         .theme-btn-navy { background: #1E3A8A; }
         .theme-btn-emerald { background: #065F46; }
@@ -1440,7 +1224,8 @@
                         <i data-lucide="book-open"></i> Course Program:
                     </label>
                     <select id="courseSelectControl" class="studio-select" onchange="handleCourseSelectChange(this.value)">
-                        <option value="Applied AI and Data Science Program">Applied AI & Data Science Program</option>
+                        <option value="Full Stack & System Engineering">Full Stack &amp; System Engineering</option>
+                        <option value="Applied AI and Data Science Program">Applied AI &amp; Data Science Program</option>
                         <option value="Complete AI & Machine Learning Bootcamp">Complete AI & ML Bootcamp</option>
                         <option value="Full Stack Web Development with GenAI">Full Stack Web Dev with GenAI</option>
                         <option value="Autonomous Robotics & ISRO Space Tech">Autonomous Robotics & ISRO Space Tech</option>
@@ -1478,11 +1263,14 @@
                         <i data-lucide="palette"></i> Certificate Theme:
                     </label>
                     <div class="theme-pill-row">
-                        <button type="button" class="theme-pill-btn theme-btn-burgundy active" onclick="setCertTheme('burgundy')" id="themeBtnBurgundy">
-                            MIT Crimson
+                        <button type="button" class="theme-pill-btn theme-btn-heritage active" onclick="setCertTheme('heritage')" id="themeBtnHeritage">
+                            Heritage
+                        </button>
+                        <button type="button" class="theme-pill-btn theme-btn-burgundy" onclick="setCertTheme('burgundy')" id="themeBtnBurgundy">
+                            Crimson
                         </button>
                         <button type="button" class="theme-pill-btn theme-btn-navy" onclick="setCertTheme('navy')" id="themeBtnNavy">
-                            Royal Navy
+                            Navy
                         </button>
                         <button type="button" class="theme-pill-btn theme-btn-emerald" onclick="setCertTheme('emerald')" id="themeBtnEmerald">
                             Emerald
@@ -1528,162 +1316,76 @@
         </div>
 
         <div class="cert-frame-shadow">
-            <!-- ═══════════════════════════════════════════════════════ -->
-            <!-- EXACT MIT BURGUNDY STEPPED-BORDER CERTIFICATE          -->
-            <!-- ═══════════════════════════════════════════════════════ -->
-            <div class="techindro-certificate" id="certRenderNode">
-                
-                <div class="cert-border-outer">
-                    <div class="cert-border-middle">
-                        <div class="cert-border-inner">
-                            
-                            <!-- 4 Stepped Corner Motifs -->
-                            <div class="corner-square corner-tl"></div>
-                            <div class="corner-square corner-tr"></div>
-                            <div class="corner-square corner-bl"></div>
-                            <div class="corner-square corner-br"></div>
+            <!-- Heritage Engraved Guilloche Certificate (Bharat 2026 Official Design) -->
+            <div class="techindro-certificate ti-heritage-cert" id="certRenderNode" data-heritage-cert="studio">
+                <div data-heritage-bg></div>
 
-                            <!-- Honors Ribbon Badge (Top Right Corner) -->
-                            <div class="cert-ribbon-wrap" id="certRibbonWrap">
-                                <div class="cert-ribbon" id="certRibbonText">WITH DISTINCTION</div>
+                <!-- Honors Ribbon Badge -->
+                <div class="cert-ribbon-wrap" id="certRibbonWrap">
+                    <div class="cert-ribbon" id="certRibbonText">WITH DISTINCTION</div>
+                </div>
+
+                <div class="ti-cert-inner-stage">
+                    <!-- Top Header Row: MSME Left | Title Center | Bharat 2026 Seal Right -->
+                    <div class="ti-cert-top-row">
+                        <div class="ti-cert-msme-slot" data-heritage-msme></div>
+                        <div class="ti-cert-title-col">
+                            <div class="ti-cert-brand-top">Techindro</div>
+                            <div class="ti-cert-prog-sub">Certified Engineering &amp; Technology Program</div>
+                            <h2 class="ti-cert-main-heading">Certificate of Completion</h2>
+                            <div class="ti-cert-kicker">THIS IS TO CERTIFY THAT</div>
+                        </div>
+                        <div class="ti-cert-seal-slot" data-heritage-seal></div>
+                    </div>
+
+                    <!-- Center Content Row: Editable Name, Course, Date -->
+                    <div class="ti-cert-center-col">
+                        <div class="ti-cert-name-row">
+                            <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">[Enter Your Name]</div>
+                            <button type="button" class="name-inline-edit-btn no-cert-export" id="btnEditNameInline" onclick="focusStudentName()" title="Click to edit your name">
+                                <i data-lucide="edit-3" style="width: 12px; height: 12px;"></i> Edit Name
+                            </button>
+                        </div>
+
+                        <div class="ti-cert-body-phrase">HAS SUCCESSFULLY COMPLETED<br>THE CERTIFIED PRACTICAL COURSE IN</div>
+                        <div class="cert-course-title" id="viewCourseTitle" contenteditable="true" spellcheck="false" title="Click to edit course title directly">FULL STACK &amp; SYSTEM ENGINEERING</div>
+                        <div class="cert-date-line" id="viewCertDate" contenteditable="true" spellcheck="false" title="Click to edit date directly">DATE OF ISSUE: [DD / MM / YYYY]</div>
+
+                        <!-- Hidden AI Academic Citation & Neural Matrix compatibility nodes -->
+                        <div class="cert-citation-wrapper" id="certCitationWrapper">
+                            <div class="cert-citation-tag"><span>AI Academic Citation &amp; Commendation:</span></div>
+                            <div class="cert-citation-text" id="viewCertCitation" contenteditable="true" spellcheck="false">
+                                Demonstrated exceptional technical rigor in fine-tuning neural models, architecting scalable systems, and delivering production-ready engineering solutions certified by Tech Indro's AI Academic Board.
                             </div>
+                        </div>
+                        <div class="cert-ai-matrix" id="certAiMatrix">
+                            <div class="ai-matrix-col"><span class="matrix-score" id="matrixScoreVal">98.4%</span></div>
+                        </div>
+                    </div>
 
-                            <!-- Certificate Body Content -->
-                            <div class="cert-body-content">
-                                
-                                <!-- 1. Header: Logo + Professional Education -->
-                                <div class="cert-header-row">
-                                    <img src="assets/tech-indro-logo.png" alt="Tech Indro" class="cert-logo-img">
-                                    <div class="pro-edu-box">
-                                        <div class="pro-text">Professional</div>
-                                        <div class="edu-text">Education</div>
-                                    </div>
-                                </div>
-
-                                <!-- 2. "This is to certify that" -->
-                                <div class="cert-certify-line">This is to certify that</div>
-
-                                <!-- 3. Recipient Name (Manually Editable) -->
-                                <div class="cert-student-wrapper">
-                                    <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">[ Enter Your Name ]</div>
-                                    <button type="button" class="name-inline-edit-btn no-cert-export" id="btnEditNameInline" onclick="focusStudentName()" title="Click to edit your name">
-                                        <i data-lucide="edit-3" style="width: 12px; height: 12px;"></i> Edit Name
-                                    </button>
-                                </div>
-
-                                <!-- 4. Centered Seals Cluster: Official Emblem + AI Neural Seal -->
-                                <div class="cert-seals-cluster">
-                                    <div class="cert-seal-box">
-                                        <div class="seal-circle-outer">
-                                            <div class="seal-circle-middle">
-                                                <div class="seal-circle-inner">
-                                                    <div class="seal-text-top">TECH INDRO</div>
-                                                    <div class="seal-symbol-row">
-                                                        <svg class="seal-svg-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--mit-burgundy);">
-                                                            <path d="M3 9l9-7 9 7v2H3V9z"/>
-                                                            <path d="M4 11h16"/>
-                                                            <path d="M6 11v7"/>
-                                                            <path d="M10 11v7"/>
-                                                            <path d="M14 11v7"/>
-                                                            <path d="M18 11v7"/>
-                                                            <path d="M3 18h18"/>
-                                                            <path d="M2 21h20"/>
-                                                        </svg>
-                                                    </div>
-                                                    <div class="seal-text-bottom">OFFICIAL SEAL • VERIFIED</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Holographic AI Neural Seal -->
-                                    <div class="ai-neural-seal" title="AI-Audited & Cryptographically Verified by Shikshak AI Engine">
-                                        <i data-lucide="bot" style="width: 18px; height: 18px; color: #7C3AED;"></i>
-                                        <div class="ai-seal-title">AI AUDITED</div>
-                                        <div class="ai-seal-sub">SHIKSHAK ENGINE</div>
-                                    </div>
-                                </div>
-
-                                <!-- 5. "has successfully completed the" -->
-                                <div class="cert-completed-line">has successfully completed the</div>
-
-                                <!-- 6. Course Title (Directly Editable) -->
-                                <div class="cert-course-title" id="viewCourseTitle" contenteditable="true" spellcheck="false" title="Click to edit course title directly">Applied AI and Data Science Program</div>
-
-                                <!-- 7. Date (Directly Editable) -->
-                                <div class="cert-date-line" id="viewCertDate" contenteditable="true" spellcheck="false" title="Click to edit date directly">in July 2026</div>
-
-                                <!-- AI Academic Citation (Inline Editable) -->
-                                <div class="cert-citation-wrapper" id="certCitationWrapper">
-                                    <div class="cert-citation-tag">
-                                        <i data-lucide="sparkles" style="width: 10px; height: 10px;"></i>
-                                        <span>AI Academic Citation & Commendation:</span>
-                                    </div>
-                                    <div class="cert-citation-text" id="viewCertCitation" contenteditable="true" spellcheck="false" title="Click to edit citation directly">
-                                        Demonstrated exceptional technical rigor in fine-tuning neural models, architecting scalable systems, and delivering production-ready engineering solutions certified by Tech Indro's AI Academic Board.
-                                    </div>
-                                </div>
-
-                                <!-- AI Neural Competency Matrix Strip -->
-                                <div class="cert-ai-matrix" id="certAiMatrix">
-                                    <div class="ai-matrix-col">
-                                        <span class="matrix-score" id="matrixScoreVal">98.4%</span>
-                                        <span class="matrix-label">AI Skill Score</span>
-                                    </div>
-                                    <div class="ai-matrix-col">
-                                        <span class="matrix-score">Grade A+</span>
-                                        <span class="matrix-label">Neural Audit</span>
-                                    </div>
-                                    <div class="ai-matrix-col">
-                                        <span class="matrix-score">99.1%</span>
-                                        <span class="matrix-label">Code Integrity</span>
-                                    </div>
-                                    <div class="ai-matrix-col">
-                                        <span class="matrix-score">Shikshak v4.2</span>
-                                        <span class="matrix-label">AI Evaluator</span>
-                                    </div>
-                                </div>
-
-                                <!-- 8. Two Signatures Row with Dotted Lines -->
-                                <div class="cert-signatures-row">
-                                    <!-- Left Signatory: Founder & Lead Engineer -->
-                                    <div class="cert-sig-col">
-                                        <div class="cert-handwritten-sig">Shubham Patel</div>
-                                        <div class="cert-dotted-divider"></div>
-                                        <div class="cert-signer-name">Shubham Patel</div>
-                                        <div class="cert-signer-role">Founder & Lead Engineer</div>
-                                        <div class="cert-signer-org">Tech Indro</div>
-                                    </div>
-
-                                    <!-- Right Signatory: Academic Integrity & Ethics Board -->
-                                    <div class="cert-sig-col">
-                                        <div class="cert-handwritten-sig">Academic Board</div>
-                                        <div class="cert-dotted-divider"></div>
-                                        <div class="cert-signer-name">Tech Indro Academic Board</div>
-                                        <div class="cert-signer-role">Academic Integrity & Ethics</div>
-                                        <div class="cert-signer-org">Tech Indro</div>
-                                    </div>
-                                </div>
-
-                                <!-- 9. Scannable QR Code & Security Stamp Row -->
-                                <div class="cert-bottom-info-row">
-                                    <div class="cert-qr-block" onclick="openVerifyModal()" title="Scan or click to view official verification record">
-                                        <div class="cert-qr-target" id="certQrContainer"></div>
-                                        <div class="cert-qr-meta">
-                                            <div class="cert-qr-headline">Scan to Verify</div>
-                                            <div class="cert-qr-sub">Tamper-Proof Credential</div>
-                                        </div>
-                                    </div>
-                                    <div class="cert-id-watermark" id="certWatermark">
-                                        TI-REGISTRY • AUTHENTICATED • 2026
-                                    </div>
-                                </div>
-
+                    <!-- Bottom Row: Farmer Art + Tech Indro Logo + Verify QR | Lotus Crest | Shubham Patel Signature -->
+                    <div class="ti-cert-bottom-row">
+                        <div class="ti-cert-left-brand-block">
+                            <div class="ti-cert-farmer-slot" data-heritage-farmer></div>
+                            <div class="ti-cert-left-verify-row">
+                                <div class="ti-cert-logo-slot" data-heritage-logo></div>
+                                <div class="ti-cert-qr-inline" id="certQrContainer" onclick="openVerifyModal()" title="Scan or click to verify authentic credential"></div>
                             </div>
+                            <div class="ti-cert-verify-text">VERIFY AT TECHINDRO.COM/VERIFY</div>
+                            <div class="ti-cert-id-micro" id="certWatermark">TI-REGISTRY • AUTHENTICATED • 2026</div>
+                        </div>
+
+                        <div class="ti-cert-center-crest-slot" data-heritage-crest></div>
+
+                        <div class="ti-cert-right-sig-block">
+                            <div class="ti-cert-sig-script">Shubham Patel</div>
+                            <div class="ti-cert-sig-rule"></div>
+                            <div class="ti-cert-sig-name">SHUBHAM PATEL</div>
+                            <div class="ti-cert-sig-role">FOUNDER &amp; LEAD ENGINEER</div>
+                            <div class="ti-cert-sig-org">TECHINDRO</div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -1760,11 +1462,11 @@
             <table class="verify-info-table">
                 <tr>
                     <td>Recipient Name:</td>
-                    <td id="modalStudentName">[ Enter Your Name ]</td>
+                    <td id="modalStudentName">[Enter Your Name]</td>
                 </tr>
                 <tr>
                     <td>Program / Course:</td>
-                    <td id="modalCourseTitle">Applied AI and Data Science Program</td>
+                    <td id="modalCourseTitle">Full Stack &amp; System Engineering</td>
                 </tr>
                 <tr>
                     <td>Certificate ID:</td>
@@ -2011,9 +1713,13 @@
             return result;
         }
 
+        if (window.TechIndroHeritageCert) {
+            window.TechIndroHeritageCert.hydrate(document);
+        }
+
         // Dynamic Deterministic Certificate ID Generator
         function computeCertId(name, course) {
-            const seed = (name || '[ Enter Your Name ]').trim().toLowerCase() + '::' + (course || 'Tech Indro').trim().toLowerCase();
+            const seed = (name || '[Enter Your Name]').trim().toLowerCase() + '::' + (course || 'Tech Indro').trim().toLowerCase();
             let hash = 2166136261;
             for (let i = 0; i < seed.length; i++) {
                 hash ^= seed.charCodeAt(i);
@@ -2024,7 +1730,7 @@
         }
 
         // 2. Default & Saved Values
-        let defaultProfileName = "[ Enter Your Name ]";
+        let defaultProfileName = "[Enter Your Name]";
         try {
             const userObj = JSON.parse(localStorage.getItem('techIndroUser'));
             if (userObj && userObj.name) defaultProfileName = userObj.name;
@@ -2041,7 +1747,7 @@
         if (savedCourse && savedCourse.trim()) {
             paramCourse = savedCourse.trim();
         } else if (!paramCourse) {
-            paramCourse = "Applied AI and Data Science Program";
+            paramCourse = "Full Stack & System Engineering";
         }
 
         // Compute authentic dynamic ID if not passed in query
@@ -2050,10 +1756,18 @@
         }
 
         const savedDate = localStorage.getItem('techIndroCertDate');
-        let paramDate = savedDate || "July 2026";
+        let paramDate = savedDate || "[DD / MM / YYYY]";
 
         const savedHonors = localStorage.getItem('techIndroCertHonors') || "none";
-        const savedTheme = localStorage.getItem('techIndroCertTheme') || "burgundy";
+        let savedTheme = "heritage";
+        try {
+            if (localStorage.getItem('techIndroCertHeritageInit') !== '1') {
+                localStorage.setItem('techIndroCertTheme', 'heritage');
+                localStorage.setItem('techIndroCertHeritageInit', '1');
+            } else {
+                savedTheme = localStorage.getItem('techIndroCertTheme') || "heritage";
+            }
+        } catch (e) {}
 
         // Cryptographic SHA-256 Ledger Hash computation (100% Genuine, Zero Dummy Data)
         async function computeLedgerHash(certId, studentName, courseName, issueDate) {
@@ -2117,7 +1831,7 @@
 
         // Initialize DOM values
         if (studentEl) studentEl.innerText = paramStudent;
-        if (inputNameEl) inputNameEl.value = (paramStudent === '[ Enter Your Name ]') ? '' : paramStudent;
+        if (inputNameEl) inputNameEl.value = (paramStudent === '[Enter Your Name]' || paramStudent === '[ Enter Your Name ]') ? '' : paramStudent;
 
         if (courseEl) courseEl.innerText = paramCourse;
         if (courseSelectEl) {
@@ -2137,12 +1851,12 @@
         }
 
         function formatDisplayDate(val) {
-            const raw = (val || '').trim() || "July 2026";
-            return raw.toLowerCase().startsWith('in ') ? raw : `in ${raw}`;
+            const raw = (val || '').replace(/^DATE OF ISSUE:\s*/i, '').trim() || "[DD / MM / YYYY]";
+            return `DATE OF ISSUE: ${raw}`;
         }
 
         if (dateEl) dateEl.innerText = formatDisplayDate(paramDate);
-        if (dateInputEl) dateInputEl.value = paramDate;
+        if (dateInputEl) dateInputEl.value = paramDate === '[DD / MM / YYYY]' ? '' : paramDate;
 
         if (honorsSelectEl) honorsSelectEl.value = savedHonors;
         handleHonorsChange(savedHonors, false);
@@ -2183,8 +1897,8 @@
         // 4. Live Update Functions
         function updateStudentName(newName, source) {
             const trimmed = (newName || '').trim();
-            const isPlaceholder = !trimmed || trimmed === '[ Enter Your Name ]';
-            const displayName = isPlaceholder ? '[ Enter Your Name ]' : trimmed;
+            const isPlaceholder = !trimmed || trimmed === '[Enter Your Name]' || trimmed === '[ Enter Your Name ]';
+            const displayName = isPlaceholder ? '[Enter Your Name]' : trimmed;
             paramStudent = displayName;
 
             try {
@@ -2210,7 +1924,7 @@
         }
 
         function updateCourseTitle(newTitle, source) {
-            const trimmed = (newTitle || '').trim() || "Applied AI and Data Science Program";
+            const trimmed = (newTitle || '').trim() || "Full Stack & System Engineering";
             paramCourse = trimmed;
 
             try { localStorage.setItem('techIndroCertCourse', trimmed); } catch(e) {}
@@ -2245,12 +1959,15 @@
         }
 
         function handleDateChange(val) {
-            const trimmed = (val || '').trim() || "July 2026";
-            paramDate = trimmed;
-            try { localStorage.setItem('techIndroCertDate', trimmed); } catch(e) {}
-            if (dateEl) dateEl.innerText = formatDisplayDate(trimmed);
+            const clean = (val || '').replace(/^DATE OF ISSUE:\s*/i, '').trim() || "[DD / MM / YYYY]";
+            paramDate = clean;
+            try {
+                if (clean !== '[DD / MM / YYYY]') localStorage.setItem('techIndroCertDate', clean);
+                else localStorage.removeItem('techIndroCertDate');
+            } catch(e) {}
+            if (dateEl) dateEl.innerText = formatDisplayDate(clean);
             const modalDateEl = document.getElementById('modalIssueDate');
-            if (modalDateEl) modalDateEl.innerText = formatDisplayDate(trimmed);
+            if (modalDateEl) modalDateEl.innerText = clean;
             showSyncBadge('✓ Date Updated');
         }
 
@@ -2275,15 +1992,19 @@
         }
 
         function setCertTheme(themeName, showFeedback = true) {
-            document.body.setAttribute('data-theme', themeName);
-            try { localStorage.setItem('techIndroCertTheme', themeName); } catch(e) {}
+            const resolved = ['heritage', 'burgundy', 'navy', 'emerald'].includes(themeName) ? themeName : 'heritage';
+            document.body.setAttribute('data-theme', resolved);
+            if (showFeedback) {
+                try { localStorage.setItem('techIndroCertTheme', resolved); } catch(e) {}
+            }
 
             document.querySelectorAll('.theme-pill-btn').forEach(btn => btn.classList.remove('active'));
-            if (themeName === 'burgundy') document.getElementById('themeBtnBurgundy')?.classList.add('active');
-            if (themeName === 'navy') document.getElementById('themeBtnNavy')?.classList.add('active');
-            if (themeName === 'emerald') document.getElementById('themeBtnEmerald')?.classList.add('active');
+            if (resolved === 'heritage') document.getElementById('themeBtnHeritage')?.classList.add('active');
+            if (resolved === 'burgundy') document.getElementById('themeBtnBurgundy')?.classList.add('active');
+            if (resolved === 'navy') document.getElementById('themeBtnNavy')?.classList.add('active');
+            if (resolved === 'emerald') document.getElementById('themeBtnEmerald')?.classList.add('active');
 
-            if (showFeedback) showSyncBadge(`Theme: ${themeName.toUpperCase()}`);
+            if (showFeedback) showSyncBadge(`Theme: ${resolved.toUpperCase()}`);
         }
 
         let syncTimeout = null;
@@ -2307,7 +2028,8 @@
         }
         if (studentEl) {
             studentEl.addEventListener('focus', () => {
-                if (studentEl.innerText.trim() === '[ Enter Your Name ]') {
+                const txt = studentEl.innerText.trim();
+                if (txt === '[Enter Your Name]' || txt === '[ Enter Your Name ]') {
                     const sel = window.getSelection();
                     const range = document.createRange();
                     range.selectNodeContents(studentEl);
@@ -2364,12 +2086,15 @@
                     localStorage.removeItem('techIndroCertHonors');
                     localStorage.removeItem('techIndroCertTheme');
                 } catch(e) {}
-                updateStudentName(defaultProfileName, 'reset');
-                updateCourseTitle("Applied AI and Data Science Program", 'reset');
-                handleDateChange("July 2026");
+                updateStudentName('', 'reset');
+                updateCourseTitle("Full Stack & System Engineering", 'reset');
+                if (courseSelectEl) courseSelectEl.value = "Full Stack & System Engineering";
+                if (customCourseInputEl) customCourseInputEl.style.display = 'none';
+                handleDateChange("[DD / MM / YYYY]");
+                if (dateInputEl) dateInputEl.value = '';
                 if (honorsSelectEl) honorsSelectEl.value = 'none';
                 handleHonorsChange('none', false);
-                setCertTheme('burgundy', false);
+                setCertTheme('heritage', true);
                 showSyncBadge('Reset to Defaults');
             }
         }
@@ -2406,9 +2131,14 @@
             try {
                 const node = document.getElementById('certRenderNode');
                 const canvas = await html2canvas(node, {
-                    scale: 3, // Ultra-sharp 300dpi print quality
+                    scale: 2.5,
                     useCORS: true,
-                    backgroundColor: '#ffffff',
+                    backgroundColor: '#FBF9F2',
+                    windowWidth: 1200,
+                    onclone: (clonedDoc) => {
+                        const cNode = clonedDoc.getElementById('certRenderNode');
+                        if (cNode) cNode.classList.add('ti-cert-fixed-a4');
+                    },
                     ignoreElements: (element) => {
                         return element.classList && element.classList.contains('no-cert-export');
                     }
@@ -2458,7 +2188,12 @@
                 const canvas = await html2canvas(node, {
                     scale: 2.5,
                     useCORS: true,
-                    backgroundColor: '#ffffff',
+                    backgroundColor: '#FBF9F2',
+                    windowWidth: 1200,
+                    onclone: (clonedDoc) => {
+                        const cNode = clonedDoc.getElementById('certRenderNode');
+                        if (cNode) cNode.classList.add('ti-cert-fixed-a4');
+                    },
                     ignoreElements: (element) => {
                         return element.classList && element.classList.contains('no-cert-export');
                     }
