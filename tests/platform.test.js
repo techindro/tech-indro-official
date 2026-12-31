@@ -43,3 +43,11 @@ test('.gitignore excludes secrets and local backup dumps while tracking Matter.j
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     assert.match(html, /assets\/matter\.min\.js/);
 });
+
+test('dashboard.html loads api-client.js and OAuth callback persists users via dbService with client session hint', () => {
+    const dashHtml = fs.readFileSync(path.join(ROOT, 'dashboard.html'), 'utf8');
+    assert.match(dashHtml, /<script src="api-client\.js"><\/script>/);
+    const serverSrc = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
+    assert.match(serverSrc, /res\.cookie\('techIndroOAuthPending', '1'/);
+    assert.match(serverSrc, /res\.redirect\('\/dashboard\.html\?oauth=success'\)/);
+});

@@ -444,11 +444,16 @@
         </div>
         <div style="margin-top:8px;font-size:0.85rem;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;"><a href="about.html" style="color:inherit;opacity:0.85;text-decoration:none;">About</a><a href="privacy.html" style="color:inherit;opacity:0.85;text-decoration:none;">Privacy Policy</a><a href="terms.html" style="color:inherit;opacity:0.85;text-decoration:none;">Terms &amp; Conditions</a><a href="refund.html" style="color:inherit;opacity:0.85;text-decoration:none;">Refund Policy</a><a href="support.html" style="color:inherit;opacity:0.85;text-decoration:none;">Support</a></div>
 </footer>
+    <script src="api-client.js"></script>
     <script src="courses-data.js"></script>
     <script>
         lucide.createIcons();
 
-        function logout() {
+        async function logout() {
+            if (window.TechIndroAuth && typeof window.TechIndroAuth.logout === 'function') {
+                await window.TechIndroAuth.logout();
+                return;
+            }
             localStorage.removeItem('techIndroUser');
             alert('Logged out successfully!');
             window.location.href = "index.html";
@@ -918,24 +923,36 @@
     </style>
 
     <script>
+        function applyDashboardUserUI(u) {
+            if (!u) return;
+            if (u.name) {
+                const heading = document.getElementById('dashboardWelcomeHeading');
+                if (heading) {
+                    heading.textContent = `Welcome back, ${u.name}! `;
+                    const icon = document.createElement('i');
+                    icon.setAttribute('data-lucide', 'sparkles');
+                    icon.style.cssText = 'color: #ff6b35; width: 28px; height: 28px;';
+                    heading.appendChild(icon);
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+            if (u.avatar || u.photo) {
+                const av = document.getElementById('dashUserAvatar');
+                if (av) av.src = u.avatar || u.photo;
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 const rawUser = localStorage.getItem('techIndroUser') || localStorage.getItem('currentUser') || localStorage.getItem('user');
-                if (rawUser) {
-                    const u = JSON.parse(rawUser);
-                    if (u.name) {
-                        const heading = document.getElementById('dashboardWelcomeHeading');
-                        if (heading) {
-                            heading.innerHTML = `Welcome back, ${u.name}! <i data-lucide="sparkles" style="color: #ff6b35; width: 28px; height: 28px;"></i>`;
-                            if (window.lucide) lucide.createIcons();
-                        }
-                    }
-                    if (u.avatar || u.photo) {
-                        const av = document.getElementById('dashUserAvatar');
-                        if (av) av.src = u.avatar || u.photo;
-                    }
-                }
+                if (rawUser) applyDashboardUserUI(JSON.parse(rawUser));
             } catch (e) {}
+        });
+
+        window.addEventListener('techIndroAuthChange', (e) => {
+            if (e && e.detail && e.detail.user) {
+                applyDashboardUserUI(e.detail.user);
+            }
         });
 
         // Load Authenticated User's TSOC Points, Hours & Rank (Points ONLY — never show cash values)

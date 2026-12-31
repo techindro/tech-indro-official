@@ -127,10 +127,20 @@ window.TechIndroAuth = {
                 const data = await res.json();
                 if (data && data.user) {
                     this.setSession(data.user);
+                    this.identifyAnalyticsUser(data.user);
+                    document.cookie = 'techIndroOAuthPending=; Path=/; Max-Age=0; SameSite=Lax';
+                    try {
+                        const url = new URL(window.location.href);
+                        if (url.searchParams.has('oauth')) {
+                            url.searchParams.delete('oauth');
+                            window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+                        }
+                    } catch (e) {}
                     return data.user;
                 }
             } else if (res.status === 401) {
                 this.clearSession();
+                document.cookie = 'techIndroOAuthPending=; Path=/; Max-Age=0; SameSite=Lax';
             }
         } catch (e) {
             console.warn('[TechIndroAuth] Session check offline or skipped:', e.message);
@@ -162,8 +172,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Ensure CSRF token cookie is synchronized
     TechIndroAuth.ensureCsrfToken();
 
-    // Verify Session in Background
-    if (TechIndroAuth.isAuthenticated()) {
+    const hasOAuthHint =
+        window.location.search.includes('oauth=success') ||
+        /(^|;\s*)techIndroOAuthPending=/.test(document.cookie) ||
+        /\/dashboard(?:\.html)?$/i.test(window.location.pathname);
+
+    // Verify cookie-backed session on authenticated pages or immediately after OAuth callback redirect
+    if (TechIndroAuth.isAuthenticated() || hasOAuthHint) {
         TechIndroAuth.verifySession();
     }
 

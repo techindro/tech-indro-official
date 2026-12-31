@@ -1172,12 +1172,25 @@ app.post('/api/auth/2fa/disable', requireAuth, async (req, res) => {
 });
 
 // Get current user profile (JWT verification)
-app.get('/api/auth/me', requireAuth, (req, res) => {
+app.get('/api/auth/me', requireAuth, async (req, res) => {
     try {
-        const db = readDB();
-        const user = db.users.find(u => u.id === req.user.id || (u.email && u.email.toLowerCase() === req.user.email.toLowerCase()));
+        let user = await dbService.findUserById(req.user.id);
+        if (!user && req.user.email) {
+            user = await dbService.findUserByEmail(req.user.email);
+        }
         if (!user) {
-            return res.status(404).json({ error: 'User profile not found' });
+            const db = readDB();
+            user = (db.users || []).find(u => u.id === req.user.id || (u.email && req.user.email && u.email.toLowerCase() === req.user.email.toLowerCase()));
+        }
+        if (!user) {
+            // Fallback to verified JWT claims when serverless /tmp resets before an external DB is attached
+            user = {
+                id: req.user.id,
+                name: req.user.name || (req.user.email ? req.user.email.split('@')[0] : 'Tech Indro Learner'),
+                email: req.user.email || '',
+                role: req.user.role || 'student',
+                twoFactorEnabled: false
+            };
         }
         const { password: _, twoFactorSecret: __, pending2faSecret: ___, ...userWithoutPassword } = user;
         userWithoutPassword.role = userWithoutPassword.role || req.user.role || 'student';
@@ -1679,6 +1692,7 @@ async function handleOAuthCallback(req, res) {
     try {
         let email = '';
         let name = '';
+        let avatar = '';
 
         if (provider === 'google') {
             const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
@@ -1700,6 +1714,7 @@ async function handleOAuthCallback(req, res) {
             const uInfo = await userRes.json();
             email = (uInfo.email || '').toLowerCase();
             name = uInfo.name || email.split('@')[0];
+            avatar = uInfo.picture || '';
         } else if (provider === 'discord') {
             const tokenRes = await fetch('https://discord.com/api/oauth2/token', {
                 method: 'POST',
@@ -1774,26 +1789,45 @@ async function handleOAuthCallback(req, res) {
             return res.redirect('/login.html?oauthError=' + encodeURIComponent('Provider did not return a verified email address.'));
         }
 
-        const db = readDB();
-        if (!Array.isArray(db.users)) db.users = [];
-        let user = db.users.find(u => u.email && u.email.toLowerCase() === email);
+        let user = await dbService.findUserByEmail(email);
         if (!user) {
             const randomSecret = await bcrypt.hash(crypto.randomBytes(24).toString('hex'), 10);
-            user = {
+            user = await dbService.createUser({
                 id: Date.now().toString(),
                 name: sanitizeHtml(String(name).trim()),
                 email,
                 password: randomSecret,
                 role: 'student',
+                avatar: avatar || '',
+                provider,
                 oauthProvider: provider,
                 isVerified: true,
                 enrolledCourses: [],
                 points: 0,
                 createdAt: new Date().toISOString()
-            };
-            db.users.push(user);
-            writeDB(db);
+            });
+        } else if (avatar && !user.avatar) {
+            user.avatar = avatar;
+            await dbService.createUser(user).catch(() => {});
         }
+
+        // Keep local fallback snapshot in sync
+        const db = readDB();
+        if (!Array.isArray(db.users)) db.users = [];
+        const existingIdx = db.users.findIndex(u => u.id === user.id || (u.email && u.email.toLowerCase() === email));
+        if (existingIdx === -1) {
+            db.users.push(user);
+        } else {
+            db.users[existingIdx] = { ...db.users[existingIdx], ...user };
+        }
+        writeDB(db);
+
+        kafkaClient.publishEvent('techindro.users.activity', user.id, {
+            action: 'user.oauth_login',
+            email: user.email,
+            provider,
+            role: user.role || 'student'
+        }).catch(() => {});
 
         const { password: _, ...userSafe } = user;
         userSafe.role = userSafe.role || 'student';
@@ -1804,7 +1838,15 @@ async function handleOAuthCallback(req, res) {
             sameSite: 'lax',
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
-        return res.redirect('/dashboard.html');
+        // Client-readable hint so client pages hydrate techIndroUser from /api/auth/me after OAuth redirect
+        res.cookie('techIndroOAuthPending', '1', {
+            httpOnly: false,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
+            maxAge: 5 * 60 * 1000
+        });
+        return res.redirect('/dashboard.html?oauth=success');
     } catch (err) {
         console.error(`[OAuth ${provider}] Callback Error:`, err.message);
         return res.redirect('/login.html?oauthError=' + encodeURIComponent(`${provider} sign-in failed. Please try again.`));
