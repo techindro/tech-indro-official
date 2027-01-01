@@ -64,4 +64,19 @@ test('certificates use the exact uploaded certificate image asset, [Enter Your N
     const serverSrc = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
     assert.equal(/Satyam (Suryavanshi|Yaduvanshi|Raghuvanshi)/i.test(serverSrc), false);
     assert.equal(/Sangharsh\s+Singh/i.test(serverSrc), false);
+
+    // Direct Asset Swap theme switcher checks (zero CSS color filters on certificate image)
+    const certCss = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'cert-heritage.css'), 'utf8');
+    assert.equal(/hue-rotate|sepia\(|saturate\(/i.test(certCss), false, 'cert-heritage.css must not apply CSS color filters to certificate artwork');
+    assert.match(certCss, /filter:\s*none\s*!important/);
+
+    const certHtml = fs.readFileSync(path.join(ROOT, 'certificate.html'), 'utf8');
+    assert.match(certHtml, /id="certBgImage"/);
+    assert.match(certHtml, /const THEME_ASSETS\s*=/);
+    assert.match(certHtml, /\.\/certs\/cert-heritage\.png/);
+    assert.match(certHtml, /\.\/certs\/cert-crimson\.jpg/);
+    assert.match(certHtml, /\.\/certs\/cert-navy\.webp/);
+    assert.match(certHtml, /\.\/certs\/cert-emerald\.png/);
+    assert.match(certHtml, /preloadThemeAssets\(\)/);
+    assert.match(certHtml, /function applyTheme\(/);
 });

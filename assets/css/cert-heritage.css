@@ -15,6 +15,7 @@ body[data-theme="heritage"] {
     --cert-accent-light: rgba(31, 55, 82, 0.07);
 }
 
+body[data-theme="crimson"],
 body[data-theme="burgundy"] {
     --cert-ink: #7F1D2B;
     --cert-ink-dark: #1F1215;
@@ -515,13 +516,27 @@ body[data-theme="emerald"] {
    and cleanly masks only edited dynamic slots on user customization.
    ========================================================================== */
 .ti-photo-cert {
+    --photo-cert-paper: #FAFAF0;
     position: relative;
     width: 100%;
     aspect-ratio: 1600 / 1132;
     container-type: inline-size;
-    background: #FAF9F1;
+    background: var(--photo-cert-paper);
     overflow: hidden;
     line-height: 1;
+}
+
+body[data-theme="crimson"] .ti-photo-cert,
+body[data-theme="burgundy"] .ti-photo-cert {
+    --photo-cert-paper: #F5F3F6;
+}
+
+body[data-theme="navy"] .ti-photo-cert {
+    --photo-cert-paper: #F7F7F7;
+}
+
+body[data-theme="emerald"] .ti-photo-cert {
+    --photo-cert-paper: #F4F4F5;
 }
 
 .ti-photo-cert-fixed-a4 {
@@ -529,6 +544,15 @@ body[data-theme="emerald"] {
     height: 794px;
     aspect-ratio: auto;
     container-type: normal;
+}
+
+.ti-photo-cert,
+.ti-photo-cert-img,
+#certBgImage,
+.ti-photo-slot,
+.ti-photo-qr-wrap,
+.ti-photo-watermark {
+    filter: none !important;
 }
 
 .ti-photo-cert-img {
@@ -540,11 +564,6 @@ body[data-theme="emerald"] {
     -webkit-user-drag: none;
 }
 
-/* Subtle optional theme tint when non-default studio theme is selected */
-body[data-theme="burgundy"] .ti-photo-cert-img { filter: sepia(0.28) hue-rotate(-38deg) saturate(1.35); }
-body[data-theme="navy"] .ti-photo-cert-img { filter: saturate(1.35) contrast(1.03); }
-body[data-theme="emerald"] .ti-photo-cert-img { filter: sepia(0.25) hue-rotate(92deg) saturate(1.2); }
-
 .ti-photo-slot {
     position: absolute;
     display: flex;
@@ -553,7 +572,7 @@ body[data-theme="emerald"] .ti-photo-cert-img { filter: sepia(0.25) hue-rotate(9
     text-align: center;
     box-sizing: border-box;
     outline: none;
-    background: #FAF9F1;
+    background: var(--photo-cert-paper, #FAFAF0);
     color: #111827;
     border-radius: 3px;
     border: 1px dashed transparent;
@@ -574,7 +593,7 @@ body[data-theme="emerald"] .ti-photo-cert-img { filter: sepia(0.25) hue-rotate(9
 }
 
 .ti-photo-slot[contenteditable="true"]:focus {
-    background: #FAF9F1 !important;
+    background: var(--photo-cert-paper, #FAFAF0) !important;
     color: #111827 !important;
     border-color: #1F3752;
     box-shadow: 0 0 0 2px rgba(31, 55, 82, 0.15);
@@ -605,10 +624,10 @@ body[data-theme="emerald"] .ti-photo-cert-img { filter: sepia(0.25) hue-rotate(9
 }
 
 .ti-photo-date {
-    top: 65.0%;
-    left: 24%;
-    width: 52%;
-    height: 3.5%;
+    top: 64.9%;
+    left: 20.5%;
+    width: 59%;
+    height: 3.7%;
     font-family: 'Inter', sans-serif;
     font-size: 1.52cqw;
     font-weight: 600;

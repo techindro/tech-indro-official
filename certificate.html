@@ -392,6 +392,7 @@
             box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
         }
         .theme-btn-heritage { background: #1F3752; }
+        .theme-btn-crimson,
         .theme-btn-burgundy { background: #8B1E2D; }
         .theme-btn-navy { background: #1E3A8A; }
         .theme-btn-emerald { background: #065F46; }
@@ -1266,7 +1267,7 @@
                         <button type="button" class="theme-pill-btn theme-btn-heritage active" onclick="setCertTheme('heritage')" id="themeBtnHeritage">
                             Heritage
                         </button>
-                        <button type="button" class="theme-pill-btn theme-btn-burgundy" onclick="setCertTheme('burgundy')" id="themeBtnBurgundy">
+                        <button type="button" class="theme-pill-btn theme-btn-crimson" onclick="setCertTheme('crimson')" id="themeBtnCrimson">
                             Crimson
                         </button>
                         <button type="button" class="theme-pill-btn theme-btn-navy" onclick="setCertTheme('navy')" id="themeBtnNavy">
@@ -1316,9 +1317,9 @@
         </div>
 
         <div class="cert-frame-shadow">
-            <!-- Exact Official Tech Indro Certificate (100% original 1600x1132 artwork + seamless editable slots) -->
-            <div class="techindro-certificate ti-photo-cert" id="certRenderNode">
-                <img src="assets/tech-indro-certificate.jpg" alt="Tech Indro Official Verified Certificate" class="ti-photo-cert-img" />
+            <!-- Exact Official Tech Indro Certificate (100% original artwork + direct asset swap + seamless editable slots) -->
+            <div class="techindro-certificate ti-photo-cert" id="certRenderNode" style="filter: none;">
+                <img id="certBgImage" src="assets/tech-indro-certificate.jpg" alt="Tech Indro Official Verified Certificate" class="ti-photo-cert-img" style="filter: none;" />
 
                 <!-- Honors Ribbon Badge -->
                 <div class="cert-ribbon-wrap" id="certRibbonWrap">
@@ -1839,7 +1840,97 @@
         if (honorsSelectEl) honorsSelectEl.value = savedHonors;
         handleHonorsChange(savedHonors, false);
 
+        const DEFAULT_FALLBACK_CERT = 'assets/tech-indro-certificate.jpg';
+        const THEME_ASSETS = {
+            heritage: './certs/cert-heritage.png',
+            crimson:  './certs/cert-crimson.jpg',
+            navy:     './certs/cert-navy.webp',
+            emerald:  './certs/cert-emerald.png'
+        };
+        const THEME_KEY_ALIASES = { burgundy: 'crimson' };
+        const preloadedThemeImages = new Map();
+        const themeAssetStatus = {
+            heritage: 'pending',
+            crimson: 'pending',
+            navy: 'pending',
+            emerald: 'pending'
+        };
+
+        function normalizeThemeKey(themeKey) {
+            const mapped = THEME_KEY_ALIASES[themeKey] || themeKey;
+            return Object.prototype.hasOwnProperty.call(THEME_ASSETS, mapped) ? mapped : 'heritage';
+        }
+
+        function preloadThemeAssets() {
+            Object.entries(THEME_ASSETS).forEach(([key, assetPath]) => {
+                const img = new Image();
+                img.decoding = 'async';
+                img.onload = () => {
+                    themeAssetStatus[key] = 'ready';
+                    preloadedThemeImages.set(key, img);
+                    const activeKey = normalizeThemeKey(document.body.getAttribute('data-theme'));
+                    if (activeKey === key) {
+                        const certImg = document.getElementById('certBgImage');
+                        if (certImg && certImg.getAttribute('src') !== assetPath) {
+                            certImg.style.filter = 'none';
+                            certImg.src = assetPath;
+                        }
+                    }
+                };
+                img.onerror = () => {
+                    themeAssetStatus[key] = 'missing';
+                };
+                img.src = assetPath;
+            });
+        }
+
+        function applyTheme(themeKey) {
+            const resolved = normalizeThemeKey(themeKey);
+            const certImg = document.getElementById('certBgImage');
+            if (certImg) {
+                certImg.style.filter = 'none';
+                const targetSrc = THEME_ASSETS[resolved];
+                if (themeAssetStatus[resolved] === 'ready') {
+                    if (certImg.getAttribute('src') !== targetSrc) {
+                        certImg.src = targetSrc;
+                    }
+                } else if (themeAssetStatus[resolved] === 'missing') {
+                    if (certImg.getAttribute('src') !== DEFAULT_FALLBACK_CERT) {
+                        certImg.src = DEFAULT_FALLBACK_CERT;
+                    }
+                } else if (!certImg.getAttribute('src')) {
+                    certImg.src = DEFAULT_FALLBACK_CERT;
+                }
+            }
+            return resolved;
+        }
+
+        function setCertTheme(themeName, showFeedback = true) {
+            const resolved = normalizeThemeKey(themeName);
+            document.body.setAttribute('data-theme', resolved);
+            applyTheme(resolved);
+            if (showFeedback) {
+                try { localStorage.setItem('techIndroCertTheme', resolved); } catch(e) {}
+            }
+
+            document.querySelectorAll('.theme-pill-btn').forEach(btn => btn.classList.remove('active'));
+            if (resolved === 'heritage') document.getElementById('themeBtnHeritage')?.classList.add('active');
+            if (resolved === 'crimson') document.getElementById('themeBtnCrimson')?.classList.add('active');
+            if (resolved === 'navy') document.getElementById('themeBtnNavy')?.classList.add('active');
+            if (resolved === 'emerald') document.getElementById('themeBtnEmerald')?.classList.add('active');
+
+            if (showFeedback) {
+                if (themeAssetStatus[resolved] === 'missing') {
+                    showSyncBadge(`Missing ${THEME_ASSETS[resolved]} (default shown)`);
+                    showToast(`Add ${THEME_ASSETS[resolved]} to activate ${resolved.toUpperCase()} artwork (no CSS filter applied).`);
+                } else {
+                    showSyncBadge(`Theme: ${resolved.toUpperCase()}`);
+                }
+            }
+        }
+
         setCertTheme(savedTheme, false);
+        preloadThemeAssets();
 
         document.getElementById('viewCertId').innerText = `Verified Credential: ${paramCertId} • 100% Authentic (Click to Verify)`;
         document.getElementById('certWatermark').innerText = `TI-REGISTRY • AUTHENTICATED • ${paramCertId}`;
@@ -1970,22 +2061,6 @@
                 ribbonWrap.classList.remove('active');
                 if (showFeedback) showSyncBadge('Honors Removed');
             }
-        }
-
-        function setCertTheme(themeName, showFeedback = true) {
-            const resolved = ['heritage', 'burgundy', 'navy', 'emerald'].includes(themeName) ? themeName : 'heritage';
-            document.body.setAttribute('data-theme', resolved);
-            if (showFeedback) {
-                try { localStorage.setItem('techIndroCertTheme', resolved); } catch(e) {}
-            }
-
-            document.querySelectorAll('.theme-pill-btn').forEach(btn => btn.classList.remove('active'));
-            if (resolved === 'heritage') document.getElementById('themeBtnHeritage')?.classList.add('active');
-            if (resolved === 'burgundy') document.getElementById('themeBtnBurgundy')?.classList.add('active');
-            if (resolved === 'navy') document.getElementById('themeBtnNavy')?.classList.add('active');
-            if (resolved === 'emerald') document.getElementById('themeBtnEmerald')?.classList.add('active');
-
-            if (showFeedback) showSyncBadge(`Theme: ${resolved.toUpperCase()}`);
         }
 
         let syncTimeout = null;
