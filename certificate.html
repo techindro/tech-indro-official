@@ -1316,75 +1316,37 @@
         </div>
 
         <div class="cert-frame-shadow">
-            <!-- Heritage Engraved Guilloche Certificate (Bharat 2026 Official Design) -->
-            <div class="techindro-certificate ti-heritage-cert" id="certRenderNode" data-heritage-cert="studio">
-                <div data-heritage-bg></div>
+            <!-- Exact Official Tech Indro Certificate (100% original 1600x1132 artwork + seamless editable slots) -->
+            <div class="techindro-certificate ti-photo-cert" id="certRenderNode">
+                <img src="assets/tech-indro-certificate.jpg" alt="Tech Indro Official Verified Certificate" class="ti-photo-cert-img" />
 
                 <!-- Honors Ribbon Badge -->
                 <div class="cert-ribbon-wrap" id="certRibbonWrap">
                     <div class="cert-ribbon" id="certRibbonText">WITH DISTINCTION</div>
                 </div>
 
-                <div class="ti-cert-inner-stage">
-                    <!-- Top Header Row: MSME Left | Title Center | Bharat 2026 Seal Right -->
-                    <div class="ti-cert-top-row">
-                        <div class="ti-cert-msme-slot" data-heritage-msme></div>
-                        <div class="ti-cert-title-col">
-                            <div class="ti-cert-brand-top">Techindro</div>
-                            <div class="ti-cert-prog-sub">Certified Engineering &amp; Technology Program</div>
-                            <h2 class="ti-cert-main-heading">Certificate of Completion</h2>
-                            <div class="ti-cert-kicker">THIS IS TO CERTIFY THAT</div>
-                        </div>
-                        <div class="ti-cert-seal-slot" data-heritage-seal></div>
+                <!-- Dynamic Editable Slots (transparent on default so original image pixels shine untouched) -->
+                <div class="ti-photo-slot ti-photo-name is-placeholder" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">[Enter Your Name]</div>
+                <button type="button" class="name-inline-edit-btn ti-photo-edit-btn no-cert-export" id="btnEditNameInline" onclick="focusStudentName()" title="Click to edit your name">
+                    <i data-lucide="edit-3" style="width: 11px; height: 11px;"></i> Edit Name
+                </button>
+
+                <div class="ti-photo-slot ti-photo-course is-placeholder" id="viewCourseTitle" contenteditable="true" spellcheck="false" title="Click to edit course title directly">FULL STACK &amp; SYSTEM ENGINEERING</div>
+                <div class="ti-photo-slot ti-photo-date is-placeholder" id="viewCertDate" contenteditable="true" spellcheck="false" title="Click to edit date directly">DATE OF ISSUE: [DD / MM / YYYY]</div>
+
+                <!-- Scannable QR Verification Code (placed cleanly in open upper-right parchment) -->
+                <div class="ti-photo-qr-wrap" id="certQrContainer" onclick="openVerifyModal()" title="Scan or click to verify authentic credential"></div>
+                <div class="ti-photo-watermark" id="certWatermark">TI-REGISTRY • AUTHENTICATED • 2026</div>
+
+                <!-- Hidden AI Academic Citation & Neural Matrix compatibility nodes -->
+                <div class="cert-citation-wrapper" id="certCitationWrapper">
+                    <div class="cert-citation-tag"><span>AI Academic Citation &amp; Commendation:</span></div>
+                    <div class="cert-citation-text" id="viewCertCitation" contenteditable="true" spellcheck="false">
+                        Demonstrated exceptional technical rigor in fine-tuning neural models, architecting scalable systems, and delivering production-ready engineering solutions certified by Tech Indro's AI Academic Board.
                     </div>
-
-                    <!-- Center Content Row: Editable Name, Course, Date -->
-                    <div class="ti-cert-center-col">
-                        <div class="ti-cert-name-row">
-                            <div class="cert-student-name" id="viewStudentName" contenteditable="true" spellcheck="false" title="Click to edit name directly">[Enter Your Name]</div>
-                            <button type="button" class="name-inline-edit-btn no-cert-export" id="btnEditNameInline" onclick="focusStudentName()" title="Click to edit your name">
-                                <i data-lucide="edit-3" style="width: 12px; height: 12px;"></i> Edit Name
-                            </button>
-                        </div>
-
-                        <div class="ti-cert-body-phrase">HAS SUCCESSFULLY COMPLETED<br>THE CERTIFIED PRACTICAL COURSE IN</div>
-                        <div class="cert-course-title" id="viewCourseTitle" contenteditable="true" spellcheck="false" title="Click to edit course title directly">FULL STACK &amp; SYSTEM ENGINEERING</div>
-                        <div class="cert-date-line" id="viewCertDate" contenteditable="true" spellcheck="false" title="Click to edit date directly">DATE OF ISSUE: [DD / MM / YYYY]</div>
-
-                        <!-- Hidden AI Academic Citation & Neural Matrix compatibility nodes -->
-                        <div class="cert-citation-wrapper" id="certCitationWrapper">
-                            <div class="cert-citation-tag"><span>AI Academic Citation &amp; Commendation:</span></div>
-                            <div class="cert-citation-text" id="viewCertCitation" contenteditable="true" spellcheck="false">
-                                Demonstrated exceptional technical rigor in fine-tuning neural models, architecting scalable systems, and delivering production-ready engineering solutions certified by Tech Indro's AI Academic Board.
-                            </div>
-                        </div>
-                        <div class="cert-ai-matrix" id="certAiMatrix">
-                            <div class="ai-matrix-col"><span class="matrix-score" id="matrixScoreVal">98.4%</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Row: Farmer Art + Tech Indro Logo + Verify QR | Lotus Crest | Shubham Patel Signature -->
-                    <div class="ti-cert-bottom-row">
-                        <div class="ti-cert-left-brand-block">
-                            <div class="ti-cert-farmer-slot" data-heritage-farmer></div>
-                            <div class="ti-cert-left-verify-row">
-                                <div class="ti-cert-logo-slot" data-heritage-logo></div>
-                                <div class="ti-cert-qr-inline" id="certQrContainer" onclick="openVerifyModal()" title="Scan or click to verify authentic credential"></div>
-                            </div>
-                            <div class="ti-cert-verify-text">VERIFY AT TECHINDRO.COM/VERIFY</div>
-                            <div class="ti-cert-id-micro" id="certWatermark">TI-REGISTRY • AUTHENTICATED • 2026</div>
-                        </div>
-
-                        <div class="ti-cert-center-crest-slot" data-heritage-crest></div>
-
-                        <div class="ti-cert-right-sig-block">
-                            <div class="ti-cert-sig-script">Shubham Patel</div>
-                            <div class="ti-cert-sig-rule"></div>
-                            <div class="ti-cert-sig-name">SHUBHAM PATEL</div>
-                            <div class="ti-cert-sig-role">FOUNDER &amp; LEAD ENGINEER</div>
-                            <div class="ti-cert-sig-org">TECHINDRO</div>
-                        </div>
-                    </div>
+                </div>
+                <div class="cert-ai-matrix" id="certAiMatrix">
+                    <div class="ai-matrix-col"><span class="matrix-score" id="matrixScoreVal">98.4%</span></div>
                 </div>
             </div>
         </div>
@@ -1829,6 +1791,21 @@
         const dateInputEl = document.getElementById('dateInputControl');
         const honorsSelectEl = document.getElementById('honorsSelectControl');
 
+        function syncSlotPlaceholderState() {
+            if (studentEl) {
+                const s = (paramStudent || '').trim();
+                studentEl.classList.toggle('is-placeholder', !s || s === '[Enter Your Name]' || s === '[ Enter Your Name ]');
+            }
+            if (courseEl) {
+                const c = (paramCourse || '').trim().toLowerCase();
+                courseEl.classList.toggle('is-placeholder', !c || c === 'full stack & system engineering');
+            }
+            if (dateEl) {
+                const d = (paramDate || '').replace(/^DATE OF ISSUE:\s*/i, '').trim();
+                dateEl.classList.toggle('is-placeholder', !d || d === '[DD / MM / YYYY]');
+            }
+        }
+
         // Initialize DOM values
         if (studentEl) studentEl.innerText = paramStudent;
         if (inputNameEl) inputNameEl.value = (paramStudent === '[Enter Your Name]' || paramStudent === '[ Enter Your Name ]') ? '' : paramStudent;
@@ -1857,6 +1834,7 @@
 
         if (dateEl) dateEl.innerText = formatDisplayDate(paramDate);
         if (dateInputEl) dateInputEl.value = paramDate === '[DD / MM / YYYY]' ? '' : paramDate;
+        syncSlotPlaceholderState();
 
         if (honorsSelectEl) honorsSelectEl.value = savedHonors;
         handleHonorsChange(savedHonors, false);
@@ -1918,6 +1896,7 @@
 
             if (source !== 'editable' && studentEl) studentEl.innerText = displayName;
             if (source !== 'input' && inputNameEl) inputNameEl.value = isPlaceholder ? '' : displayName;
+            syncSlotPlaceholderState();
 
             updateQrCode();
             showSyncBadge(!isPlaceholder ? '✓ Name & QR Synced' : 'Live Synced');
@@ -1939,6 +1918,7 @@
             }
 
             if (source !== 'editable' && courseEl) courseEl.innerText = trimmed;
+            syncSlotPlaceholderState();
             updateQrCode();
             showSyncBadge('✓ Course & QR Synced');
         }
@@ -1968,6 +1948,7 @@
             if (dateEl) dateEl.innerText = formatDisplayDate(clean);
             const modalDateEl = document.getElementById('modalIssueDate');
             if (modalDateEl) modalDateEl.innerText = clean;
+            syncSlotPlaceholderState();
             showSyncBadge('✓ Date Updated');
         }
 
@@ -2137,7 +2118,7 @@
                     windowWidth: 1200,
                     onclone: (clonedDoc) => {
                         const cNode = clonedDoc.getElementById('certRenderNode');
-                        if (cNode) cNode.classList.add('ti-cert-fixed-a4');
+                        if (cNode) cNode.classList.add('ti-photo-cert-fixed-a4');
                     },
                     ignoreElements: (element) => {
                         return element.classList && element.classList.contains('no-cert-export');
@@ -2192,7 +2173,7 @@
                     windowWidth: 1200,
                     onclone: (clonedDoc) => {
                         const cNode = clonedDoc.getElementById('certRenderNode');
-                        if (cNode) cNode.classList.add('ti-cert-fixed-a4');
+                        if (cNode) cNode.classList.add('ti-photo-cert-fixed-a4');
                     },
                     ignoreElements: (element) => {
                         return element.classList && element.classList.contains('no-cert-export');

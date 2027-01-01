@@ -568,14 +568,20 @@
             userName = finalName;
             
             // Set dynamic data in template
-            document.getElementById('certUserName').innerText = userName;
-            document.getElementById('certCourseName').innerText = courseTitle;
+            const nameNode = document.getElementById('certUserName');
+            const courseNode = document.getElementById('certCourseName');
+            const dateNode = document.getElementById('certDate');
+            nameNode.innerText = userName;
+            nameNode.classList.remove('is-placeholder');
+            courseNode.innerText = (courseTitle || 'FULL STACK & SYSTEM ENGINEERING').toUpperCase();
+            courseNode.classList.toggle('is-placeholder', !courseTitle || courseTitle.trim().toLowerCase() === 'full stack & system engineering');
             
             const today = new Date();
             const dd = String(today.getDate()).padStart(2, '0');
             const mm = String(today.getMonth() + 1).padStart(2, '0');
             const yyyy = today.getFullYear();
-            document.getElementById('certDate').innerText = `DATE OF ISSUE: ${dd} / ${mm} / ${yyyy}`;
+            dateNode.innerText = `DATE OF ISSUE: ${dd} / ${mm} / ${yyyy}`;
+            dateNode.classList.remove('is-placeholder');
             
             // Show toast
             const btnEvent = window.event;
@@ -632,53 +638,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     
-    <!-- Hidden Certificate Template (Heritage Bharat Engraved Design 1123x794 A4) -->
+    <!-- Hidden Certificate Template (Exact Tech Indro Certificate Image 1123x794 A4) -->
     <div id="certificate-container">
-        <div class="techindro-certificate ti-heritage-cert ti-cert-fixed-a4" id="certTemplate" data-heritage-cert="dashboard">
-            <div data-heritage-bg></div>
-            <div class="ti-cert-inner-stage">
-                <div class="ti-cert-top-row">
-                    <div class="ti-cert-msme-slot" data-heritage-msme></div>
-                    <div class="ti-cert-title-col">
-                        <div class="ti-cert-brand-top">Techindro</div>
-                        <div class="ti-cert-prog-sub">Certified Engineering &amp; Technology Program</div>
-                        <div class="ti-cert-main-heading">Certificate of Completion</div>
-                        <div class="ti-cert-kicker">THIS IS TO CERTIFY THAT</div>
-                    </div>
-                    <div class="ti-cert-seal-slot" data-heritage-seal></div>
-                </div>
-
-                <div class="ti-cert-center-col">
-                    <div class="ti-cert-name-row">
-                        <div class="ti-cert-student-name" id="certUserName">[Enter Your Name]</div>
-                    </div>
-                    <div class="ti-cert-body-phrase">HAS SUCCESSFULLY COMPLETED<br>THE CERTIFIED PRACTICAL COURSE IN</div>
-                    <div class="ti-cert-course-title" id="certCourseName">FULL STACK &amp; SYSTEM ENGINEERING</div>
-                    <div class="ti-cert-date-label" id="certDate">DATE OF ISSUE: [DD / MM / YYYY]</div>
-                </div>
-
-                <div class="ti-cert-bottom-row">
-                    <div class="ti-cert-left-brand-block">
-                        <div class="ti-cert-farmer-slot" data-heritage-farmer></div>
-                        <div class="ti-cert-left-verify-row">
-                            <div class="ti-cert-logo-slot" data-heritage-logo></div>
-                        </div>
-                        <div class="ti-cert-verify-text">VERIFY AT TECHINDRO.COM/VERIFY</div>
-                    </div>
-
-                    <div class="ti-cert-center-crest-slot" data-heritage-crest></div>
-
-                    <div class="ti-cert-right-sig-block">
-                        <div class="ti-cert-sig-script">Shubham Patel</div>
-                        <div class="ti-cert-sig-rule"></div>
-                        <div class="ti-cert-sig-name">SHUBHAM PATEL</div>
-                        <div class="ti-cert-sig-role">FOUNDER &amp; LEAD ENGINEER</div>
-                        <div class="ti-cert-sig-org">TECHINDRO</div>
-                    </div>
-                </div>
-            </div>
+        <div class="techindro-certificate ti-photo-cert ti-photo-cert-fixed-a4" id="certTemplate">
+            <img src="assets/tech-indro-certificate.jpg" alt="Tech Indro Official Certificate" class="ti-photo-cert-img" />
+            <div class="ti-photo-slot ti-photo-name is-placeholder" id="certUserName">[Enter Your Name]</div>
+            <div class="ti-photo-slot ti-photo-course is-placeholder" id="certCourseName">FULL STACK &amp; SYSTEM ENGINEERING</div>
+            <div class="ti-photo-slot ti-photo-date is-placeholder" id="certDate">DATE OF ISSUE: [DD / MM / YYYY]</div>
         </div>
-        <script>if (window.TechIndroHeritageCert) window.TechIndroHeritageCert.hydrate(document);</script>
     </div>
     
     <style>

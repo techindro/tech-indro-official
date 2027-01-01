@@ -508,3 +508,198 @@ body[data-theme="emerald"] {
     .ti-cert-prog-sub { font-size: 1.48cqw; }
     .ti-cert-seal-slot svg { width: 8.2cqw; height: 8.2cqw; }
 }
+
+/* ==========================================================================
+   Exact Official Certificate Image Mode (1600x1132 / A4 Landscape 1.4134:1)
+   Preserves 100% original artwork pixels when placeholders are unchanged,
+   and cleanly masks only edited dynamic slots on user customization.
+   ========================================================================== */
+.ti-photo-cert {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1600 / 1132;
+    container-type: inline-size;
+    background: #FAF9F1;
+    overflow: hidden;
+    line-height: 1;
+}
+
+.ti-photo-cert-fixed-a4 {
+    width: 1123px;
+    height: 794px;
+    aspect-ratio: auto;
+    container-type: normal;
+}
+
+.ti-photo-cert-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Subtle optional theme tint when non-default studio theme is selected */
+body[data-theme="burgundy"] .ti-photo-cert-img { filter: sepia(0.28) hue-rotate(-38deg) saturate(1.35); }
+body[data-theme="navy"] .ti-photo-cert-img { filter: saturate(1.35) contrast(1.03); }
+body[data-theme="emerald"] .ti-photo-cert-img { filter: sepia(0.25) hue-rotate(92deg) saturate(1.2); }
+
+.ti-photo-slot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    outline: none;
+    background: #FAF9F1;
+    color: #111827;
+    border-radius: 3px;
+    border: 1px dashed transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Default unmodified slots remain transparent so original JPG pixels show 100% untouched */
+.ti-photo-slot.is-placeholder {
+    background: transparent !important;
+    color: transparent !important;
+}
+
+.ti-photo-slot[contenteditable="true"]:hover {
+    border-color: rgba(31, 55, 82, 0.45);
+    cursor: text;
+}
+
+.ti-photo-slot[contenteditable="true"]:focus {
+    background: #FAF9F1 !important;
+    color: #111827 !important;
+    border-color: #1F3752;
+    box-shadow: 0 0 0 2px rgba(31, 55, 82, 0.15);
+}
+
+/* Exact coordinates measured on 1600x1132 assets/tech-indro-certificate.jpg */
+.ti-photo-name {
+    top: 45.2%;
+    left: 22%;
+    width: 56%;
+    height: 8.6%;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4.55cqw;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.ti-photo-course {
+    top: 61.3%;
+    left: 22%;
+    width: 56%;
+    height: 3.6%;
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.72cqw;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.ti-photo-date {
+    top: 65.0%;
+    left: 24%;
+    width: 52%;
+    height: 3.5%;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.52cqw;
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.ti-photo-edit-btn {
+    position: absolute;
+    top: 47.4%;
+    right: 11.2%;
+    z-index: 8;
+    font-size: 0.95cqw !important;
+    padding: 0.3cqw 0.65cqw !important;
+    border-color: rgba(31, 55, 82, 0.32) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: #1F3752 !important;
+}
+
+.ti-photo-qr-wrap {
+    position: absolute;
+    top: 15.6%;
+    right: 10.6%;
+    z-index: 8;
+    background: #FFFFFF;
+    padding: 0.35cqw;
+    border-radius: 0.4cqw;
+    border: 1px solid rgba(31, 55, 82, 0.25);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+}
+
+.ti-photo-qr-wrap canvas,
+.ti-photo-qr-wrap img {
+    width: 5.2cqw !important;
+    height: 5.2cqw !important;
+    display: block;
+}
+
+.ti-photo-watermark {
+    position: absolute;
+    bottom: 12.6%;
+    left: 19.6%;
+    z-index: 7;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.65cqw;
+    font-weight: 600;
+    color: rgba(31, 55, 82, 0.72);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.ti-photo-cert .cert-ribbon-wrap {
+    position: absolute;
+    top: 11.2%;
+    left: 50%;
+    right: auto;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%);
+    z-index: 12;
+    overflow: visible;
+    display: none;
+}
+
+.ti-photo-cert .cert-ribbon-wrap.active {
+    display: block;
+}
+
+.ti-photo-cert .cert-ribbon {
+    position: static;
+    transform: none;
+    width: auto;
+    background: linear-gradient(135deg, #D97706, #F59E0B, #B45309);
+    color: #FFFFFF;
+    font-size: 0.95cqw;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    padding: 0.3cqw 1.4cqw;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+    white-space: nowrap;
+}
+
+/* Fixed A4 pixel dimensions for dashboard.html capture & certificate.html PDF/PNG export */
+.ti-photo-cert-fixed-a4 .ti-photo-name { font-size: 51px; }
+.ti-photo-cert-fixed-a4 .ti-photo-course { font-size: 19.5px; }
+.ti-photo-cert-fixed-a4 .ti-photo-date { font-size: 17px; }
+.ti-photo-cert-fixed-a4 .ti-photo-qr-wrap { padding: 4px; border-radius: 5px; }
+.ti-photo-cert-fixed-a4 .ti-photo-qr-wrap canvas,
+.ti-photo-cert-fixed-a4 .ti-photo-qr-wrap img { width: 58px !important; height: 58px !important; }
+.ti-photo-cert-fixed-a4 .ti-photo-watermark { font-size: 7.5px; }
+.ti-photo-cert-fixed-a4 .cert-ribbon { font-size: 11px; padding: 3.5px 16px; }
